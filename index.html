@@ -211,8 +211,8 @@ en: {
   long:'long', fully:'fully walked', walkedPct:(a,p)=>`${a} walked (${p}%)`, notWalked:'not walked yet', stretches:(a,b)=>`${a} of ${b} stretches`,
   markAll:'Mark whole street walked', unmarkAll:'Unmark whole street', markOne:(done,l)=>`${done?'Unmark':'Mark'} just this stretch (${l})`,
   histH:'History of this street', nameL:'Name:', sources:'Sources:', loadingS:'Loading…', noStory:"No reliable story about this street found yet, so it's left blank rather than guessed.",
-  notCovered:'Full histories cover Centro and Arganzuela (Legazpi) so far. More districts are coming.', searchWiki:'Search Wikipedia ↗',
-  noteOSM:'Name origin from OpenStreetMap and Wikidata, not from a source about the street itself.',
+  notCovered:d=>`Full histories cover ${d} so far. More districts are coming.`, searchWiki:'Search Wikipedia ↗',
+  noteOSM:'Name origin from OpenStreetMap and Wikidata, not from a source about the street itself.', noteWiki:'Name origin is a match on the name in Wikipedia, not from a source about the street itself.',
   cSince:y=>`On the city's official street register under this name since ${y}.`, cOld:'Earlier official names: ', cChanged:'changed in ', cRec:'City records:', src:'Source:',
   yourMadrid:'Your Madrid so far', ofLength:'of street length', ofKm:t=>`of ${t} km`, streetsDone:t=>`of ${t} streets done`, nothingYet:'Nothing marked yet. Tap any street on the map, then “Mark whole street walked”.',
   appH:'Phone app with live GPS', appHelp:'The phone app follows you as you walk and marks streets by itself. This link copies your progress and notes into it (photos stay here).', appOpen:'Open the phone app with my progress ↗', appWait:'Preparing your link…',
@@ -251,8 +251,8 @@ es: {
   long:'de largo', fully:'recorrida entera', walkedPct:(a,p)=>`${a} recorridos (${p} %)`, notWalked:'sin recorrer', stretches:(a,b)=>`${a} de ${b} tramos`,
   markAll:'Marcar la calle entera', unmarkAll:'Desmarcar la calle entera', markOne:(done,l)=>`${done?'Desmarcar':'Marcar'} solo este tramo (${l})`,
   histH:'Historia de esta calle', nameL:'Nombre:', sources:'Fuentes:', loadingS:'Cargando…', noStory:'Aún no hemos encontrado una historia fiable de esta calle, así que la dejamos en blanco en vez de inventarla.',
-  notCovered:'Por ahora hay historias completas de Centro y Arganzuela (Legazpi). Pronto llegarán más distritos.', searchWiki:'Buscar en Wikipedia ↗',
-  noteOSM:'Origen del nombre según OpenStreetMap y Wikidata, no según una fuente sobre la propia calle.',
+  notCovered:d=>`Por ahora hay historias completas de ${d}. Pronto llegarán más distritos.`, searchWiki:'Buscar en Wikipedia ↗',
+  noteOSM:'Origen del nombre según OpenStreetMap y Wikidata, no según una fuente sobre la propia calle.', noteWiki:'Origen del nombre por coincidencia con el nombre en Wikipedia, no según una fuente sobre la propia calle.',
   cSince:y=>`Figura con este nombre en el callejero oficial desde ${y}.`, cOld:'Nombres oficiales anteriores: ', cChanged:'cambió en ', cRec:'Registro municipal:', src:'Fuente:',
   yourMadrid:'Tu Madrid hasta ahora', ofLength:'de la longitud de calles', ofKm:t=>`de ${t} km`, streetsDone:t=>`de ${t} calles completas`, nothingYet:'Aún no has marcado nada. Toca una calle del mapa y luego «Marcar la calle entera».',
   appH:'App para el móvil con GPS en directo', appHelp:'La app del móvil te sigue mientras caminas y marca las calles sola. Este enlace copia tu progreso y tus notas en ella (las fotos se quedan aquí).', appOpen:'Abrir la app del móvil con mi progreso ↗', appWait:'Preparando tu enlace…',
@@ -636,7 +636,7 @@ function councilHtml(c){
   if(!parts.length) return '';
   return `<div class="council"><p><b>${T('cRec')}</b> ${parts.join(' ')}</p><p class="src">${T('src')} <a href="https://datos.madrid.es/dataset/213605-0-callejero-oficial-madrid" target="_blank" rel="noopener">Ayuntamiento de Madrid, Callejero oficial</a></p></div>`;
 }
-const histOf = name => { const h = HIST && HIST.streets[name]; if(!h) return null; const es = LANG==='es' && h.es; return {origin: es ? h.es.origin : h.origin, text: es ? h.es.text : h.text, note: h.note ? T('noteOSM') : '', src: h.src}; };
+const histOf = name => { const h = HIST && HIST.streets[name]; if(!h) return null; const es = LANG==='es' && h.es; return {origin: es ? h.es.origin : h.origin, text: es ? h.es.text : h.text, note: !h.note ? '' : /OpenStreetMap/.test(h.note) ? T('noteOSM') : /match on the name in Wikipedia/.test(h.note) ? T('noteWiki') : (es && h.es.note) || h.note, src: h.src}; };
 function histHtml(name, wiki){
   const more = `<a href="${wiki}" target="_blank" rel="noopener">${T('searchWiki')}</a>`;
   if(!HIST) return `<p>${T('loadingS')}</p>`;
@@ -645,7 +645,8 @@ function histHtml(name, wiki){
     ${h.note?`<p class="note">${esc(h.note)}</p>`:''}
     <p class="src">${T('sources')} ${h.src.map(([l,u])=>`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${esc(l)}</a>`).join(' · ')}</p>${c}`;
   if((HIST.covered||[]).includes(name)) return `${c}<p>${T('noStory')}</p>${more}`;
-  return `${c}<p>${T('notCovered')}</p>${more}`;
+  const ds = Array.isArray(HIST.districts) && HIST.districts.length ? HIST.districts : ['Centro','Arganzuela'];
+  return `${c}<p>${esc(T('notCovered', ds.length>1 ? ds.slice(0,-1).join(', ')+(LANG==='es'?' y ':' and ')+ds[ds.length-1] : ds[0]))}</p>${more}`;
 }
 
 // ---------- sheets ----------
