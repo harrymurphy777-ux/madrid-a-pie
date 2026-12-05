@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c8102e">
+<meta name="description" content="Walk every street in Madrid: mark them off, track walks with GPS and read each street's history.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Madrid a Pie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a personal walking log
+   IDEA a city plan you colour in, street by street, like a kid's map of the barrio
+   PICTURE the full street network of Madrid on canvas; walked streets turn Madrid red
+   COLOUR pale plaster ground, graphite streets, Madrid crimson for walked, tile blue for the selected street
+   TYPE Archivo 800 for the name and the big percentage, Inter for text
+   LAYOUT one screen: slim header with the % counter, map fills, bottom sheet for the chosen street */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#121418);--panel:light-dark(#ffffff,#1c1f25);--ink:light-dark(#16171a,#eef0f3);--mute:light-dark(#5d6168,#a2a8b2);--line:light-dark(#dcd8d0,#2c313a);--street:light-dark(#a9a49a,#4a505c);--major:light-dark(#7c776d,#6b7280);--walk:light-dark(#c8102e,#ff4d5e);--sel:light-dark(#1f5fbf,#6aa8ff);--edge:light-dark(#cfc9be,#2a2f38);--area:light-dark(#6a4c9c,#b9a2ee)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+header{display:flex;align-items:center;gap:14px;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:var(--panel);border-bottom:1px solid var(--line);position:relative;z-index:3}
+h1{font:800 22px/1.05 Archivo,system-ui,sans-serif;letter-spacing:-.02em;margin:0;white-space:nowrap}
+h1 span{color:var(--walk)}
+.search{flex:1;position:relative;max-width:420px}
+.search input{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 12px;font:16px Inter,system-ui,sans-serif}
+.search input:focus{outline:2px solid var(--sel);outline-offset:-1px}
+#results{position:absolute;left:0;right:0;top:44px;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:0;padding:4px;list-style:none;box-shadow:0 8px 24px rgb(0 0 0/.12);max-height:60vh;overflow:auto}
+#results li button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:none;border:0;padding:10px;border-radius:8px}
+#results li button:hover,#results li button:focus{background:var(--bg)}
+#results small{color:var(--mute);white-space:nowrap}
+.score{display:flex;align-items:baseline;gap:8px;background:none;border:0;padding:4px 0;margin-left:auto;text-align:right}
+.score b{font:800 30px/1 Archivo,system-ui,sans-serif;letter-spacing:-.02em;color:var(--walk);font-variant-numeric:tabular-nums}
+.score span{font-size:13px;color:var(--mute);line-height:1.2;max-width:9em}
+main{flex:1;position:relative;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.tools{position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:12px;display:flex;flex-direction:column;gap:8px;z-index:2}
+.tools button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:22px;line-height:1;box-shadow:0 2px 8px rgb(0 0 0/.08)}
+.legend{position:absolute;left:max(12px,env(safe-area-inset-left,0px));top:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--mute);display:flex;gap:12px;z-index:2}
+.legend b{font-weight:600;color:var(--area)}
+#areasBtn{font-size:20px}
+#gpxBtn{font:700 12px Inter,system-ui,sans-serif;letter-spacing:.02em;color:var(--sel)}
+.howto{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
+.howto li{margin-bottom:4px}
+#areasBtn[aria-pressed=false]{opacity:.55}
+#exploreBtn{color:var(--walk)}
+#langBtn{font:700 13px Inter,system-ui,sans-serif;letter-spacing:.04em}
+.link{background:none;border:0;padding:4px 0;color:var(--sel);font-weight:600}
+.picks li{padding:0}
+.picks button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:none;border:0;padding:9px 0;font-size:15px}
+.picks button:hover span,.picks button:focus span{color:var(--sel)}
+.picks small{color:var(--mute)}
+.areas .row2{width:100%;background:none;border:0;text-align:left;font:inherit;font-size:14px}
+.stops{list-style:none;margin:14px 0 0;padding:0}
+.stops button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 0}
+.stops b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--sel);color:#fff;font-size:12px;display:grid;place-items:center;margin-top:1px}
+.stops strong{display:block;font-weight:600}
+.stops small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+.notes{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.notes h3{font:700 16px Archivo,system-ui,sans-serif;margin:0 0 8px}
+.note-item{background:var(--bg);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.note-item p{margin:0;white-space:pre-wrap}
+.note-item div{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:13px}
+.note-item .link{color:var(--mute);font-size:18px;padding:0 4px}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.thumbs figure{margin:0;position:relative}
+.thumbs figure>button:first-child{display:block;width:100%;padding:0;border:0;background:var(--line);border-radius:8px;overflow:hidden;aspect-ratio:1}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs .del{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgb(0 0 0/.55);color:#fff;font-size:15px;line-height:1}
+#noteForm{margin-bottom:8px}
+#noteForm textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,system-ui,sans-serif;padding:8px 10px;margin-bottom:8px;resize:vertical}
+.btn[disabled]{opacity:.5;cursor:default}
+.streak{margin:0 0 10px;font-weight:600}
+.sub small{font:500 13px Inter,system-ui,sans-serif;color:var(--mute)}
+.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.badges div{display:flex;gap:8px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:8px;font-size:14px;line-height:1.3;color:var(--mute)}
+.badges div.got{color:var(--ink)}
+.badges b{flex:none}
+.badges small{display:block;color:var(--mute);font-size:12px}
+#lightbox{position:fixed;inset:0;z-index:10;background:rgb(0 0 0/.88);display:grid;place-items:center;padding:16px}
+#lightbox img{max-width:100%;max-height:100%;border-radius:8px}
+#liveBar{position:absolute;left:max(12px,env(safe-area-inset-left,0px));right:max(68px,calc(56px + env(safe-area-inset-right,0px)));bottom:calc(44px + env(safe-area-inset-bottom,0px));z-index:3;display:flex;gap:8px;align-items:center;pointer-events:none}
+#liveBar>*{pointer-events:auto}
+#liveBar>.btn{flex:0 0 auto;box-shadow:0 4px 14px rgb(0 0 0/.18)}
+#liveBar.on{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 4px 14px rgb(0 0 0/.14)}
+#liveBar.on>div{flex:1;line-height:1.25}
+#liveBar.on b{display:flex;align-items:center;gap:6px;font-size:15px}
+#liveBar.on span{font-size:13px;color:var(--mute)}
+#liveBar.on .btn{flex:0 0 auto;min-height:42px;padding:6px 12px}
+#liveBar.on #liveCenter{font-size:20px;padding:6px 10px}
+.pulse{width:10px;height:10px;border-radius:50%;background:var(--walk);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+#locBtn{font-size:22px;color:var(--sel)}
+@media(max-height:640px){.tools{gap:5px}.tools button{width:40px;height:40px}}
+.areas{list-style:none;margin:0 0 10px;padding:0}
+.areas details{border-bottom:1px solid var(--line)}
+.areas summary{display:grid;grid-template-columns:minmax(0,1fr) 70px 52px;gap:10px;align-items:center;padding:9px 0;cursor:pointer;font-size:15px}
+.areas .row2{display:grid;grid-template-columns:minmax(0,1fr) 70px 52px;gap:10px;align-items:center;padding:6px 0 6px 14px;font-size:14px;color:var(--mute)}
+.areas .mini{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.areas .mini i{display:block;height:100%;background:var(--walk)}
+.areas b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.sheet h3.sub{font:700 16px Archivo,system-ui,sans-serif;margin:16px 0 4px}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+#status{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);padding:24px}
+#status b{display:block;font:800 28px Archivo,system-ui,sans-serif;color:var(--ink);margin-bottom:6px}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:4;background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgb(0 0 0/.12);padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));max-height:70%;overflow:auto}
+@media(min-width:760px){.sheet{left:auto;right:16px;bottom:16px;width:380px;border-radius:16px;border:1px solid var(--line);max-height:calc(100% - 32px)}}
+.sheet-head{display:flex;gap:12px;align-items:flex-start}
+.sheet h2{font:800 clamp(22px,5vw,28px)/1.08 Archivo,system-ui,sans-serif;letter-spacing:-.02em;margin:0;flex:1}
+.x{border:0;background:var(--bg);width:36px;height:36px;border-radius:50%;font-size:20px;flex:none}
+.meta{color:var(--mute);margin:6px 0 12px;font-size:15px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--walk);border-radius:4px;transition:width .3s}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1 1 150px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600;padding:8px 12px}
+.btn.main{background:var(--walk);border-color:var(--walk);color:#fff}
+.btn.sel{border-color:var(--sel);color:var(--sel)}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+a.btn[aria-disabled]{opacity:.6;pointer-events:none}
+.hist{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.hist h3{font:700 16px Archivo,system-ui,sans-serif;margin:0 0 4px}
+.hist p{margin:0 0 6px;color:var(--mute);font-size:15px}
+.hist a{color:var(--sel);font-weight:600}
+.hist .story{color:var(--ink);font-size:16px;margin:0 0 8px}
+.hist .origin{color:var(--ink);font-size:15px;background:var(--bg);border-radius:8px;padding:8px 10px;margin:6px 0 10px}
+.hist .note{font-size:14px;font-style:italic}
+.hist .src{font-size:13px;margin-top:8px}
+.hist .council{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.hist .council p{font-size:15px;margin:0 0 4px;color:var(--ink)}
+.hist .council p.src{color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+.stats div{background:var(--bg);border-radius:10px;padding:10px}
+.stats b{display:block;font:800 22px/1.1 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--mute)}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.log time{color:var(--mute);white-space:nowrap;font-size:13px;flex:none}
+.help{color:var(--mute);font-size:14px;margin:12px 0 0}
+#toast{position:absolute;left:max(12px,env(safe-area-inset-left,0px));top:12px;z-index:5;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 14px;display:flex;gap:10px;align-items:center;font-size:15px;max-width:calc(100% - 84px)}
+#toast button{background:none;border:0;color:var(--walk);font-weight:700;padding:6px 8px}
+#save{position:absolute;left:max(12px,env(safe-area-inset-left,0px));bottom:12px;font-size:13px;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 8px;z-index:1}
+@media(max-width:600px){h1{font-size:18px}.score b{font-size:24px}.score span{display:none}.legend{display:none}header{gap:10px}}
+@media(max-width:380px){h1 span.long{display:none}}
+.probe{position:absolute;width:0;height:0;overflow:hidden}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Madrid <span>a&nbsp;pie</span></h1>
+  <div class="search">
+    <input id="q" type="search" placeholder="Find a street" autocomplete="off" aria-label="Find a street">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="score" id="scoreBtn" aria-label="Your progress"><b id="pct">0%</b><span id="pctSub">of Madrid's streets walked</span></button>
+</header>
+<main id="main">
+  <canvas id="map" aria-label="Map of Madrid's streets. Tap a street to choose it."></canvas>
+  <div id="status"><div><b>Loading Madrid…</b><span id="loadTxt">Fetching 8,800 streets</span></div></div>
+  <div class="legend"><span><i style="background:var(--walk)"></i><span id="lgW">Walked</span></span><span><i style="background:var(--street)"></i><span id="lgN">Not yet</span></span><span id="areaLegend"><i style="background:var(--area)"></i><b id="areaMode">Districts</b></span></div>
+  <div class="tools">
+    <button id="zin" aria-label="Zoom in">+</button>
+    <button id="zout" aria-label="Zoom out">−</button>
+    <button id="home" aria-label="Show all of Madrid">⌂</button>
+    <button id="areasBtn" aria-label="Borders: districts" title="Borders">▦</button>
+    <button id="gpxBtn" aria-label="Import a walk (GPX file)" title="Import a walk">GPX</button>
+    <button id="locBtn" aria-label="Show where I am">◎</button>
+    <button id="exploreBtn" aria-label="Explore" title="Explore">★</button>
+    <button id="langBtn" aria-label="Cambiar a español">ES</button>
+    <input id="gpxFile" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml" multiple hidden>
+  </div>
+  <div id="save" hidden></div>
+  <div id="liveBar"></div>
+  <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+  <div id="toast" hidden><span id="toastTxt"></span><button id="undo">Undo</button></div>
+  <section class="sheet" id="sheet" hidden></section>
+  <div id="lightbox" hidden><img id="lbImg" alt=""></div>
+</main>
+<div class="probe"><i id="c-street" style="color:var(--street)"></i><i id="c-major" style="color:var(--major)"></i><i id="c-walk" style="color:var(--walk)"></i><i id="c-sel" style="color:var(--sel)"></i><i id="c-edge" style="color:var(--edge)"></i><i id="c-bg" style="color:var(--bg)"></i><i id="c-ink" style="color:var(--ink)"></i><i id="c-area" style="color:var(--area)"></i></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const LAT0 = 40.41678, KX = Math.cos(LAT0*Math.PI/180)*111320/1e5, KY = 110540/1e5;
+const BOUNDARY = [[-18516,15407,-18327,14968,-18002,14706,-18103,14407,-17830,14286,-17164,14203,-17003,14079,-16900,13663,-16527,13142,-16565,13065,-16187,12661,-16009,12246,-15915,11785,-15432,11333,-15391,11108,-14990,10763,-15059,10458,-14750,10087,-14843,9870,-14958,9780,-15022,9521,-14909,9355,-13828,9098,-13330,8910,-13485,8603,-13561,8260,-13064,7730,-12937,7107,-13042,6730,-13287,6408,-13369,5875,-13239,5803,-13433,5414,-13456,5086,-13056,4768,-12525,4953,-12337,4925,-12116,4795,-11373,4748,-11145,4679,-10913,4686,-10763,4803,-10057,4679,-9618,4300,-9203,4117,-9148,4025,-9181,3962,-8926,3713,-8965,3645,-8859,3513,-8722,3094,-8627,3119,-8628,2902,-8503,2897,-8632,2559,-8092,2757,-7241,2667,-6704,2728,-6699,1265,-7533,749,-7657,512,-7761,79,-7458,-915,-7256,-1274,-7055,-1467,-7077,-1647,-7386,-1764,-7432,-1912,-7589,-1993,-7769,-2260,-8560,-2436,-8480,-2281,-9000,-2315,-9268,-2452,-10047,-2472,-10707,-2398,-11687,-2016,-13037,-2072,-11899,-3625,-10950,-4695,-10673,-5306,-10314,-5033,-9902,-5340,-9161,-5488,-8411,-5803,-7671,-5489,-6982,-5617,-6807,-5728,-6736,-5692,-5392,-5952,-1710,-5123,-2138,-8208,-1633,-8565,-1103,-8823,-881,-9292,49,-9458,762,-9450,1077,-9659,1480,-9465,1899,-9415,2258,-9220,2385,-9036,2519,-8987,2962,-9041,3334,-9170,3619,-9050,3999,-8775,4249,-8905,4606,-8877,4638,-8839,4555,-8834,5084,-8537,5147,-8579,5466,-8337,6582,-9039,7151,-9494,7613,-9709,7886,-9798,7938,-9700,8493,-9821,8831,-9962,9128,-10221,9713,-10358,10509,-10480,11367,-10443,12483,-10330,12757,-10219,12599,-10213,12453,-10092,11998,-10098,11872,-9843,11940,-9419,12129,-9049,12503,-8836,13224,-8218,13470,-7653,14171,-6977,14305,-6759,14486,-6665,14611,-6411,14867,-6272,14678,-6169,14954,-6013,14887,-5962,13857,-5670,14508,-5088,15309,-3962,16345,-2976,17015,-2516,17171,-2536,17464,-2739,17690,-2699,18122,-2491,18340,-2468,18401,-1885,18546,-1463,18447,-1035,18473,-785,18121,-266,17260,330,17356,-207,17100,-267,16862,-237,16758,-426,16612,-436,16551,-535,16413,-519,16403,-635,15453,-447,15039,-511,14496,-363,13976,-324,13091,-502,12625,-316,12426,56,12854,880,12631,923,12747,1290,12682,1305,12466,1636,12467,1685,12869,1731,12785,1996,12999,2089,13524,1943,13850,2097,14383,2139,15183,2485,16218,2687,16282,2781,16586,2747,16539,2823,16821,2793,16880,2817,16830,2970,17178,3015,17074,3138,16923,3577,17160,3787,17500,3789,17698,3914,17448,4193,17413,4426,17487,4670,17870,5096,17848,5225,17719,5350,16978,5547,16900,6345,16651,6803,16685,6965,16284,7175,16194,7740,15954,7893,15317,8115,15062,8295,15038,8568,14857,8638,14866,9179,14953,9455,14216,9391,14210,9437,13885,9527,13168,9559,12785,9359,12586,9358,12081,9170,11908,8994,11462,8771,11046,8463,10558,8449,10357,8503,10150,8448,9803,8725,9744,8892,8869,9420,8604,9331,8288,9335,8104,9224,7844,9265,7050,9076,5894,9111,5601,9356,5142,9441,4793,9638,4600,9460,4512,9518,4119,10316,3981,10309,3774,10470,3792,10793,3561,10832,3166,10757,2660,11020,3283,11532,3443,11752,3191,12028,2977,12117,2801,12409,2700,12470,2565,12682,2523,13000,2200,13319,2073,13543,2172,13634,1800,14311,1427,15190,1453,15377,1309,15230,1200,15300,1117,15477,894,15694,733,15766,644,15929,287,16169,1133,16346,1508,16573,1790,16606,3652,17530,4076,17550,4461,17481,4813,17210,5245,16213,5403,16070,5897,16045,6681,15835,7245,15826,7829,15665,8751,16408,9274,16593,9656,16834,9863,17148,10171,17387,10163,17520,9908,17811,9847,17985,8805,18487,8606,19426,8279,19639,8072,19950,7744,20077,7614,20062,7532,20137,7456,20399,7481,20647,7360,20931,7361,21188,7048,21483,6702,22054,6557,22187,5990,22174,5499,22527,4957,22695,4516,22553,4264,22363,3631,21432,3526,21153,3707,20316,2984,19973,2432,19424,1782,19073,1562,18807,1181,18006,721,17322,-431,16693,-1690,16543,-2604,16831,-3346,16929,-3440,16969,-3703,17387,-4203,17543,-4636,17565,-4918,17800,-5467,17930,-6438,18289,-7447,18495,-7784,18402,-7970,18498,-8124,18369,-8611,18221,-9151,18313,-9298,18309,-9531,18171,-9954,18209,-9652,18805,-9674,18913,-10234,19113,-10241,19273,-10444,19239,-10581,19309,-10900,19136,-10631,18979,-10222,18309,-10879,18010,-11065,17864,-11895,17761,-12441,17779,-12954,17674,-13390,17458,-13785,17588,-13963,17561,-14649,17369,-15115,17122,-15614,17140,-15975,17272,-16218,17500,-16359,17538,-17013,17436,-17210,17340,-17306,17184,-17990,16849,-17964,16575,-18038,16451,-17994,16232,-18197,15733,-18461,15545,-18516,15407]];
+
+// ---------- language ----------
+let LANG = 'en'; try{ LANG = localStorage.getItem('madrid-a-pie-lang') === 'es' ? 'es' : 'en'; }catch(e){}
+const STR = {
+en: {
+  savedPhone:'Saved on this phone', startWalk:'Start walk', finish:'Finish', walking:'Walking', paused:'Walk paused', carryOn:'Carry on',
+  liveStats:(d,n)=>`${d} · ${n} street${n===1?'':'s'}`, gpsWait:'Finding you…', gpsWeak:a=>`Weak GPS signal (±${a} m)`, noGps:'This phone can’t share its location with the app.',
+  gpsDenied:'Location is blocked for this app. Turn it on in your browser’s site settings, then try again.', locate:'Show where I am',
+  keepOpen:'Keep the app open on screen while you walk. Phones pause GPS for web apps in the background, so the screen stays on until you tap Finish.',
+  walkDoneH:'Walk finished', walkDoneSub:(d,n,k)=>`${d} by GPS · ${n} streets matched · ${k} new to you`, walkNothing:'No streets matched yet. The app marks a stretch once you’ve walked most of it.',
+  liveWalk:d=>`Walk on ${d}`, nearMe:'Unwalked streets near you', imported:n=>`Progress moved over: ${n} stretches`, importBad:'That progress link didn’t work. Ask Claude for a new one.',
+  backupH:'Keep your progress safe', backupHelp:'Your walks are saved on this phone only. Save a backup file now and then, for example to Google Drive.', backup:'Save a backup file', restore:'Restore from a file', restored:'Backup restored',
+  photoOff:'Photos are saved on this phone.', resumeQ:'You have an unfinished walk.',
+  find:'Find a street', ofMadrid:"of Madrid's streets walked", loading:'Loading Madrid…', fetching:mb=>`Fetching streets · ${mb} MB`, loadFail:'Couldn’t load the map', loadFailSub:'Check your connection and reopen the page.',
+  walkedL:'Walked', notYet:'Not yet', modes:['Borders off','Districts','Barrios'], undo:'Undo', close:'Close', noStreet:'No street by that name',
+  zin:'Zoom in', zout:'Zoom out', home:'Show all of Madrid', gpxAria:'Import a walk (GPX file)', exploreAria:'Explore: story walks, streets near you, notes', langAria:'Cambiar a español',
+  marked:'Marked ', unmarked:'Unmarked ', stretch:' (stretch)',
+  long:'long', fully:'fully walked', walkedPct:(a,p)=>`${a} walked (${p}%)`, notWalked:'not walked yet', stretches:(a,b)=>`${a} of ${b} stretches`,
+  markAll:'Mark whole street walked', unmarkAll:'Unmark whole street', markOne:(done,l)=>`${done?'Unmark':'Mark'} just this stretch (${l})`,
+  histH:'History of this street', nameL:'Name:', sources:'Sources:', loadingS:'Loading…', noStory:"No reliable story about this street found yet, so it's left blank rather than guessed.",
+  notCovered:'Full histories cover Centro and Arganzuela (Legazpi) so far. More districts are coming.', searchWiki:'Search Wikipedia ↗',
+  noteOSM:'Name origin from OpenStreetMap and Wikidata, not from a source about the street itself.',
+  cSince:y=>`On the city's official street register under this name since ${y}.`, cOld:'Earlier official names: ', cChanged:'changed in ', cRec:'City records:', src:'Source:',
+  yourMadrid:'Your Madrid so far', ofLength:'of street length', ofKm:t=>`of ${t} km`, streetsDone:t=>`of ${t} streets done`, nothingYet:'Nothing marked yet. Tap any street on the map, then “Mark whole street walked”.',
+  appH:'Phone app with live GPS', appHelp:'The phone app follows you as you walk and marks streets by itself. This link copies your progress and notes into it (photos stay here).', appOpen:'Open the phone app with my progress ↗', appWait:'Preparing your link…',
+  tipStretch:'Tip: on a long street like Calle de Alcalá, tap the part you walked and use “Mark just this stretch”.', byDistrict:'By district', tapBarrio:'Tap a district to see its barrios, and a barrio to see what’s left to walk there.',
+  barrioIn:(d,l)=>`Barrio in ${d} · ${l} of streets`, ofX:n=>`of ${n} walked`, walkedHere:'walked here', leftH:n=>`Still to walk in ${n}`, leftNone:'You’ve walked every street here. ¡Enhorabuena!', tapArea:'Tap a street to mark it. Use ▦ to switch between district and barrio borders.', toWalk:l=>`${l} to walk`, partly:'partly walked',
+  walkTitle:'Import a walk', yourWalk:'Your walk', gpsWalked:'walked (GPS)', matched:'streets matched', newToYou:'new to you', markNew:n=>`Mark ${n} new stretches walked`, allAlready:'All already walked', cancel:'Cancel', already:'(already)',
+  gpxHelp:'Matched where your route stayed within about 20 m of a street for most of a stretch. The dashed blue line is your GPS track. You can still unmark anything afterwards.',
+  gpxNone:'Your track didn’t follow any streets on the map. Is it a walk inside Madrid?', gpxNoPts:'There were no GPS points in that file.', gpxBad:'That file couldn’t be read. Please choose a .gpx file.',
+  walkOn:(d,n)=>`Walk${d?' on '+d:''} (${n} streets)`,
+  howto:`<ol class="howto"><li>Install <b>GPSLogger</b> (free, by mendhak) from the Play Store or F-Droid.</li><li>In its settings, make sure <b>Log to GPX</b> is on.</li><li>Tap Start before your walk and Stop when you're done.</li><li>In GPSLogger, use <b>Share</b> on the walk's file and save it to your phone (Downloads) or Google Drive.</li><li>Here, tap <b>GPX</b> and pick that file. You can pick several walks at once.</li></ol>`,
+  saveAcct:'Saved to your account', saveDev:'Saved on this device only', saving:'Saving…', saveWait:'Can’t reach your account yet, saving on this device',
+  explore:'Explore', storyWalks:'Story walks', storyIntro:'Self-guided routes that link streets with a story. Follow the blue line and tap a stop to read about it.',
+  nearH:'Unwalked streets near the middle of the map', nearHelp:'Move the map so the place you are is in the middle, then open this again.', nearNone:'Every street within 700 m of the middle of the map is walked.', away:m=>`${m} away`,
+  notesH:'Your notes and photos', notesNone:'Nothing yet. Open any street to add a note or a photo.',
+  walkMeta:(l,n,p)=>`${l} · ${n} streets with stories · ${p} walked`, walkFrom:(a,b)=>`${a} → ${b}`, markWalk:'Mark this walk as walked', walkDone:'You’ve walked all of this route', walkHelp:'The route uses streets from the map. Stops are streets on the route that have a story or a name origin.', backWalk:'← Back to the walk', storyWalk:t=>`Story walk: ${t}`,
+  notesSec:'Your notes', addNote:'Add a note', addPhoto:'Add a photo', save:'Save', notePh:'What did you notice here?', delNote:'Delete note', delPhoto:'Delete photo', photoUp:'Uploading photo…', photoFail:'The photo couldn’t be saved. Please try again.', photoOff:'Photos need the app opened from your Claude account.', noteSaved:'Note saved', photoSaved:'Photo saved', deleted:'Deleted',
+  ms:'Milestones', streakD:n=>`${n}-day streak`, streakW:n=>n===1?'1 week':`${n} weeks in a row`, thisWeek:l=>`${l} this week`, streakNone:'Mark a walk today to start a streak.', msNew:t=>`🏅 Milestone: ${t}`,
+  M:{ s1:'First street marked', st10:'10 streets complete', st50:'50 streets complete', st100:'100 streets complete', st500:'500 streets complete', st1000:'1,000 streets complete',
+      k1:'1 km walked', k5:'5 km walked', k10:'10 km walked', k25:'25 km walked', k50:'50 km walked', k100:'100 km walked', k250:'250 km walked', k500:'500 km walked',
+      b25:'A barrio a quarter walked', b50:'A barrio half walked', b100:'First full barrio', home50:'Half of Legazpi walked', home100:'All of Legazpi walked', d5:'Walked in 5 districts', d21:'Walked in all 21 districts',
+      w1:'First story walk complete', wall:'Every story walk complete', sd3:'3-day streak', sd7:'7-day streak', sw4:'4 weeks in a row', sw12:'12 weeks in a row' }
+},
+es: {
+  savedPhone:'Guardado en este móvil', startWalk:'Empezar paseo', finish:'Terminar', walking:'Paseando', paused:'Paseo en pausa', carryOn:'Seguir',
+  liveStats:(d,n)=>`${d} · ${n} calle${n===1?'':'s'}`, gpsWait:'Buscando tu posición…', gpsWeak:a=>`Señal GPS débil (±${a} m)`, noGps:'Este móvil no puede compartir su ubicación con la app.',
+  gpsDenied:'La ubicación está bloqueada para esta app. Actívala en los ajustes del sitio del navegador y vuelve a intentarlo.', locate:'Mostrar dónde estoy',
+  keepOpen:'Deja la app abierta en pantalla mientras caminas. Los móviles pausan el GPS de las apps web en segundo plano, así que la pantalla se queda encendida hasta que pulses Terminar.',
+  walkDoneH:'Paseo terminado', walkDoneSub:(d,n,k)=>`${d} por GPS · ${n} calles detectadas · ${k} nuevos para ti`, walkNothing:'Aún no se ha detectado ninguna calle. La app marca un tramo cuando has recorrido casi todo.',
+  liveWalk:d=>`Paseo del ${d}`, nearMe:'Calles sin recorrer cerca de ti', imported:n=>`Progreso traspasado: ${n} tramos`, importBad:'Ese enlace de progreso no funcionó. Pide uno nuevo a Claude.',
+  backupH:'Protege tu progreso', backupHelp:'Tus paseos se guardan solo en este móvil. Guarda de vez en cuando una copia, por ejemplo en Google Drive.', backup:'Guardar una copia', restore:'Restaurar desde un archivo', restored:'Copia restaurada',
+  photoOff:'Las fotos se guardan en este móvil.', resumeQ:'Tienes un paseo sin terminar.',
+  find:'Busca una calle', ofMadrid:'de las calles de Madrid recorridas', loading:'Cargando Madrid…', fetching:mb=>`Descargando calles · ${mb} MB`, loadFail:'No se pudo cargar el mapa', loadFailSub:'Comprueba tu conexión y vuelve a abrir la página.',
+  walkedL:'Recorrida', notYet:'Pendiente', modes:['Sin límites','Distritos','Barrios'], undo:'Deshacer', close:'Cerrar', noStreet:'No hay ninguna calle con ese nombre',
+  zin:'Acercar', zout:'Alejar', home:'Ver todo Madrid', gpxAria:'Importar un paseo (archivo GPX)', exploreAria:'Explorar: paseos con historia, calles cerca, notas', langAria:'Switch to English',
+  marked:'Marcada: ', unmarked:'Desmarcada: ', stretch:' (tramo)',
+  long:'de largo', fully:'recorrida entera', walkedPct:(a,p)=>`${a} recorridos (${p} %)`, notWalked:'sin recorrer', stretches:(a,b)=>`${a} de ${b} tramos`,
+  markAll:'Marcar la calle entera', unmarkAll:'Desmarcar la calle entera', markOne:(done,l)=>`${done?'Desmarcar':'Marcar'} solo este tramo (${l})`,
+  histH:'Historia de esta calle', nameL:'Nombre:', sources:'Fuentes:', loadingS:'Cargando…', noStory:'Aún no hemos encontrado una historia fiable de esta calle, así que la dejamos en blanco en vez de inventarla.',
+  notCovered:'Por ahora hay historias completas de Centro y Arganzuela (Legazpi). Pronto llegarán más distritos.', searchWiki:'Buscar en Wikipedia ↗',
+  noteOSM:'Origen del nombre según OpenStreetMap y Wikidata, no según una fuente sobre la propia calle.',
+  cSince:y=>`Figura con este nombre en el callejero oficial desde ${y}.`, cOld:'Nombres oficiales anteriores: ', cChanged:'cambió en ', cRec:'Registro municipal:', src:'Fuente:',
+  yourMadrid:'Tu Madrid hasta ahora', ofLength:'de la longitud de calles', ofKm:t=>`de ${t} km`, streetsDone:t=>`de ${t} calles completas`, nothingYet:'Aún no has marcado nada. Toca una calle del mapa y luego «Marcar la calle entera».',
+  appH:'App para el móvil con GPS en directo', appHelp:'La app del móvil te sigue mientras caminas y marca las calles sola. Este enlace copia tu progreso y tus notas en ella (las fotos se quedan aquí).', appOpen:'Abrir la app del móvil con mi progreso ↗', appWait:'Preparando tu enlace…',
+  tipStretch:'Consejo: en una calle larga como la de Alcalá, toca la parte que recorriste y usa «Marcar solo este tramo».', byDistrict:'Por distrito', tapBarrio:'Toca un distrito para ver sus barrios, y un barrio para ver lo que te queda por recorrer.',
+  barrioIn:(d,l)=>`Barrio de ${d} · ${l} de calles`, ofX:n=>`de ${n} recorrido`, walkedHere:'recorridos aquí', leftH:n=>`Te queda por recorrer en ${n}`, leftNone:'Has recorrido todas las calles de aquí. ¡Enhorabuena!', tapArea:'Toca una calle para marcarla. Usa ▦ para alternar entre límites de distritos y de barrios.', toWalk:l=>`faltan ${l}`, partly:'recorrida en parte',
+  walkTitle:'Importar un paseo', yourWalk:'Tu paseo', gpsWalked:'recorridos (GPS)', matched:'calles detectadas', newToYou:'nuevos para ti', markNew:n=>`Marcar ${n} tramos nuevos`, allAlready:'Ya estaba todo recorrido', cancel:'Cancelar', already:'(ya recorrida)',
+  gpxHelp:'Se detecta una calle cuando tu ruta pasó a menos de unos 20 m durante casi todo un tramo. La línea azul discontinua es tu recorrido GPS. Después puedes desmarcar lo que quieras.',
+  gpxNone:'Tu recorrido no sigue ninguna calle del mapa. ¿Es un paseo dentro de Madrid?', gpxNoPts:'Ese archivo no tiene puntos GPS.', gpxBad:'No se pudo leer ese archivo. Elige un archivo .gpx.',
+  walkOn:(d,n)=>`Paseo${d?' del '+d:''} (${n} calles)`,
+  howto:`<ol class="howto"><li>Instala <b>GPSLogger</b> (gratis, de mendhak) desde Play Store o F-Droid.</li><li>En sus ajustes, activa <b>Log to GPX</b>.</li><li>Pulsa Start antes de salir y Stop al terminar.</li><li>En GPSLogger, usa <b>Compartir</b> en el archivo del paseo y guárdalo en el móvil (Descargas) o en Google Drive.</li><li>Aquí, toca <b>GPX</b> y elige ese archivo. Puedes elegir varios paseos a la vez.</li></ol>`,
+  saveAcct:'Guardado en tu cuenta', saveDev:'Guardado solo en este dispositivo', saving:'Guardando…', saveWait:'Aún no se puede acceder a tu cuenta; se guarda en este dispositivo',
+  explore:'Explorar', storyWalks:'Paseos con historia', storyIntro:'Rutas para hacer por tu cuenta que enlazan calles con historia. Sigue la línea azul y toca una parada para leer sobre ella.',
+  nearH:'Calles sin recorrer cerca del centro del mapa', nearHelp:'Mueve el mapa para que el sitio donde estás quede en el centro y vuelve a abrir esto.', nearNone:'Todas las calles a menos de 700 m del centro del mapa están recorridas.', away:m=>`a ${m}`,
+  notesH:'Tus notas y fotos', notesNone:'Nada todavía. Abre cualquier calle para añadir una nota o una foto.',
+  walkMeta:(l,n,p)=>`${l} · ${n} calles con historia · ${p} recorrido`, walkFrom:(a,b)=>`${a} → ${b}`, markWalk:'Marcar este paseo como recorrido', walkDone:'Has recorrido toda esta ruta', walkHelp:'La ruta usa calles del mapa. Las paradas son calles de la ruta con historia o con origen del nombre.', backWalk:'← Volver al paseo', storyWalk:t=>`Paseo con historia: ${t}`,
+  notesSec:'Tus notas', addNote:'Añadir una nota', addPhoto:'Añadir una foto', save:'Guardar', notePh:'¿Qué te llamó la atención aquí?', delNote:'Borrar nota', delPhoto:'Borrar foto', photoUp:'Subiendo la foto…', photoFail:'No se pudo guardar la foto. Inténtalo de nuevo.', photoOff:'Para las fotos hay que abrir la app desde tu cuenta de Claude.', noteSaved:'Nota guardada', photoSaved:'Foto guardada', deleted:'Borrado',
+  ms:'Logros', streakD:n=>`Racha de ${n} día${n===1?'':'s'}`, streakW:n=>n===1?'1 semana':`${n} semanas seguidas`, thisWeek:l=>`${l} esta semana`, streakNone:'Marca un paseo hoy para empezar una racha.', msNew:t=>`🏅 Logro: ${t}`,
+  M:{ s1:'Primera calle marcada', st10:'10 calles completas', st50:'50 calles completas', st100:'100 calles completas', st500:'500 calles completas', st1000:'1.000 calles completas',
+      k1:'1 km recorrido', k5:'5 km recorridos', k10:'10 km recorridos', k25:'25 km recorridos', k50:'50 km recorridos', k100:'100 km recorridos', k250:'250 km recorridos', k500:'500 km recorridos',
+      b25:'Un barrio recorrido en una cuarta parte', b50:'Un barrio recorrido a medias', b100:'Primer barrio completo', home50:'Medio Legazpi recorrido', home100:'Legazpi entero recorrido', d5:'Paseos en 5 distritos', d21:'Paseos en los 21 distritos',
+      w1:'Primer paseo con historia completo', wall:'Todos los paseos con historia completos', sd3:'Racha de 3 días', sd7:'Racha de 7 días', sw4:'4 semanas seguidas', sw12:'12 semanas seguidas' }
+}};
+const T = (k, ...a) => { const v = STR[LANG][k] !== undefined ? STR[LANG][k] : STR.en[k]; return typeof v === 'function' ? v(...a) : v; };
+const dateFmt = (t, o) => new Date(t).toLocaleDateString(LANG==='es'?'es-ES':'en-GB', o||{day:'numeric',month:'short'});
+let reopen = null;   // re-renders the open sheet (used when the language changes)
+function applyLang(){
+  document.documentElement.lang = LANG;
+  $('q').placeholder = T('find'); $('q').setAttribute('aria-label', T('find')); $('pctSub').textContent = T('ofMadrid');
+  $('lgW').textContent = T('walkedL'); $('lgN').textContent = T('notYet'); $('areaMode').textContent = T('modes')[areaMode]; $('undo').textContent = T('undo');
+  $('zin').setAttribute('aria-label', T('zin')); $('zout').setAttribute('aria-label', T('zout')); $('home').setAttribute('aria-label', T('home'));
+  $('gpxBtn').setAttribute('aria-label', T('gpxAria')); $('exploreBtn').setAttribute('aria-label', T('exploreAria'));
+  $('locBtn').setAttribute('aria-label', T('locate')); if($('liveBar')) liveBar();
+  $('langBtn').textContent = LANG==='es' ? 'EN' : 'ES'; $('langBtn').setAttribute('aria-label', T('langAria'));
+  $('areasBtn').setAttribute('aria-label', T('modes')[areaMode]);
+}
+$('langBtn').onclick = () => { LANG = LANG==='es' ? 'en' : 'es'; try{ localStorage.setItem('madrid-a-pie-lang', LANG); }catch(e){} applyLang(); if(!sheet.hidden && reopen) reopen(); };
+
+// ---------- data ----------
+let streets = [];   // {name, cls, ways:[wayIdx], len, key}
+let ways = [];      // {id, street, pts:Float32Array (x,y metres, y down), len}
+const wayById = new Map();
+let totalLen = 0;
+let walked = new Set();   // OSM way ids
+let log = [];             // [time, label, metres]
+let ms = {};              // milestone id -> time earned
+let sel = null, selWay = null;
+
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+
+async function load(){
+  const res = await fetch('streets.json');
+  const reader = res.body.getReader(); const chunks = []; let got = 0;
+  for(;;){ const {done, value} = await reader.read(); if(done) break; chunks.push(value); got += value.length; $('loadTxt').textContent = T('fetching', (got/1e6).toFixed(1)); }
+  const raw = JSON.parse(new TextDecoder().decode(await new Blob(chunks).arrayBuffer()));
+  raw.forEach(([name, cls, ws], si) => {
+    const st = {name, cls, ways:[], len:0, key:norm(name)};
+    ws.forEach(w => {
+      const n = (w.length-1)/2, pts = new Float32Array(n*2);
+      let x = w[1], y = w[2], len = 0;
+      for(let k=0;k<n;k++){
+        if(k){ x += w[1+k*2]; y += w[2+k*2]; }
+        pts[k*2] = x*KX; pts[k*2+1] = -y*KY;
+        if(k) len += Math.hypot(pts[k*2]-pts[k*2-2], pts[k*2+1]-pts[k*2-1]);
+      }
+      const way = {id:w[0], street:si, pts, len};
+      st.ways.push(ways.length); wayById.set(w[0], ways.length); ways.push(way);
+      st.len += len;
+    });
+    totalLen += st.len; streets.push(st);
+  });
+  buildGrid(); buildPaths();
+}
+
+// ---------- spatial grid for taps ----------
+const CELL = 60; const grid = new Map();
+function buildGrid(){
+  ways.forEach((w, wi) => {
+    const p = w.pts;
+    for(let k=0;k+3<p.length;k+=2){
+      const x0=Math.floor(Math.min(p[k],p[k+2])/CELL), x1=Math.floor(Math.max(p[k],p[k+2])/CELL);
+      const y0=Math.floor(Math.min(p[k+1],p[k+3])/CELL), y1=Math.floor(Math.max(p[k+1],p[k+3])/CELL);
+      for(let gx=x0;gx<=x1;gx++) for(let gy=y0;gy<=y1;gy++){
+        const key = gx*100000+gy; let a = grid.get(key); if(!a){a=[];grid.set(key,a);} if(a[a.length-1]!==wi) a.push(wi);
+      }
+    }
+  });
+}
+function segDist(px,py,ax,ay,bx,by){
+  const dx=bx-ax, dy=by-ay, L=dx*dx+dy*dy; let t = L ? ((px-ax)*dx+(py-ay)*dy)/L : 0; t=Math.max(0,Math.min(1,t));
+  return Math.hypot(px-ax-t*dx, py-ay-t*dy);
+}
+function hit(wx, wy, r){
+  let best=null, bd=r;
+  const g0x=Math.floor((wx-r)/CELL), g1x=Math.floor((wx+r)/CELL), g0y=Math.floor((wy-r)/CELL), g1y=Math.floor((wy+r)/CELL);
+  for(let gx=g0x;gx<=g1x;gx++) for(let gy=g0y;gy<=g1y;gy++){
+    const a = grid.get(gx*100000+gy); if(!a) continue;
+    for(const wi of a){ const p=ways[wi].pts; for(let k=0;k+3<p.length;k+=2){ const d=segDist(wx,wy,p[k],p[k+1],p[k+2],p[k+3]); if(d<bd){bd=d;best=wi;} } }
+  }
+  return best;
+}
+
+// ---------- rendering ----------
+const cv = $('map'), ctx = cv.getContext('2d');
+let W=0, H=0, dpr=1, view = {cx:0, cy:0, s:0.05};
+let paths = {};
+let C = {};
+function readColors(){ for(const k of ['street','major','walk','sel','edge','bg','ink','area']) C[k] = getComputedStyle($('c-'+k)).color; }
+function addWay(path, w){ const p=w.pts; path.moveTo(p[0],p[1]); for(let k=2;k<p.length;k+=2) path.lineTo(p[k],p[k+1]); }
+function buildPaths(){
+  const P = {minor:new Path2D(), major:new Path2D(), wMinor:new Path2D(), wMajor:new Path2D()};
+  ways.forEach(w => { const major = streets[w.street].cls===0; const done = walked.has(w.id); addWay(P[done ? (major?'wMajor':'wMinor') : (major?'major':'minor')], w); });
+  const b = new Path2D(); BOUNDARY.forEach(r => { b.moveTo(r[0]*KX, -r[1]*KY); for(let k=2;k<r.length;k+=2) b.lineTo(r[k]*KX, -r[k+1]*KY); b.closePath(); });
+  P.boundary = b; paths = P; draw();
+}
+function resize(){
+  const r = cv.getBoundingClientRect(); dpr = Math.min(devicePixelRatio||1, 2.5);
+  W = r.width; H = r.height; cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); draw();
+}
+function fitAll(){ // Madrid is about 25 km across
+  const xs=[], ys=[]; BOUNDARY.forEach(r=>{ for(let k=0;k<r.length;k+=2){ xs.push(r[k]*KX); ys.push(-r[k+1]*KY);} });
+  fitBox(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), true);
+}
+// Fit a world box into view; on phones leave the bottom of the screen for the sheet.
+function fitBox(x0, y0, x1, y1, whole){
+  const w = Math.max(x1-x0, 60), h = Math.max(y1-y0, 60), phone = W < 760 && !whole;
+  const s = Math.max(0.02, Math.min(6, Math.min(W*0.85/w, H*(phone?0.27:0.85)/h)));
+  view = {s, cx:(x0+x1)/2, cy:(y0+y1)/2 + (phone ? H*0.34/s : 0)}; draw();
+}
+let raf = 0; function draw(){ if(!raf) raf = requestAnimationFrame(paint); }
+function paint(){
+  raf = 0; if(!W) return;
+  ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle = C.bg; ctx.fillRect(0,0,cv.width,cv.height);
+  if(!paths.minor) return;
+  const s = view.s;
+  ctx.setTransform(dpr*s,0,0,dpr*s, dpr*(W/2-view.cx*s), dpr*(H/2-view.cy*s));
+  ctx.lineCap='round'; ctx.lineJoin='round';
+  const px = v => v/s;
+  const zoomW = Math.max(0.5, Math.min(4, s*2.2));   // street width in px grows with zoom
+  ctx.strokeStyle = C.edge; ctx.lineWidth = px(1.5); ctx.setLineDash([px(6),px(5)]); ctx.stroke(paths.boundary); ctx.setLineDash([]);
+  if(selArea !== null && AREAS){ const B = AREAS.barrios[selArea]; if(!B.path){ B.path = new Path2D(); ringsPath(B.path, B.r); } ctx.fillStyle = C.area; ctx.globalAlpha = .08; ctx.fill(B.path, 'evenodd'); ctx.globalAlpha = 1; }
+  ctx.strokeStyle = C.street; ctx.lineWidth = px(zoomW*0.8); ctx.stroke(paths.minor);
+  ctx.strokeStyle = C.major; ctx.lineWidth = px(zoomW*1.3); ctx.stroke(paths.major);
+  ctx.strokeStyle = C.walk; ctx.lineWidth = px(Math.max(1.6, zoomW*1.25)); ctx.stroke(paths.wMinor);
+  ctx.lineWidth = px(Math.max(2.2, zoomW*1.7)); ctx.stroke(paths.wMajor);
+  if(WALK){ ctx.strokeStyle = C.bg; ctx.lineWidth = px(Math.max(7, zoomW*3)); ctx.stroke(WALK.path); ctx.strokeStyle = C.sel; ctx.globalAlpha = .85; ctx.lineWidth = px(Math.max(4, zoomW*1.9)); ctx.stroke(WALK.path); ctx.globalAlpha = 1; }
+  if(LIVE && LIVE.track.length > 1){ ctx.strokeStyle = C.sel; ctx.lineWidth = px(3.5); ctx.globalAlpha = .8; ctx.stroke(livePath()); ctx.globalAlpha = 1; }
+  if(GPX && GPX.path){ ctx.strokeStyle = C.sel; ctx.lineWidth = px(3); ctx.setLineDash([px(8),px(6)]); ctx.stroke(GPX.path); ctx.setLineDash([]); }
+  if(AREAS && areaMode){
+    ctx.strokeStyle = C.area; ctx.globalAlpha = .9;
+    if(areaMode===2){ ctx.lineWidth = px(1.2); ctx.setLineDash([px(5),px(4)]); ctx.stroke(AREAS.bPath); ctx.setLineDash([]); }
+    ctx.lineWidth = px(2.4); ctx.stroke(AREAS.dPath); ctx.globalAlpha = 1;
+  }
+  if(selArea !== null && AREAS){ ctx.strokeStyle = C.area; ctx.lineWidth = px(3); ctx.stroke(AREAS.barrios[selArea].path); }
+  if(sel!==null){
+    const p = new Path2D(); streets[sel].ways.forEach(wi => addWay(p, ways[wi]));
+    ctx.strokeStyle = C.bg; ctx.lineWidth = px(Math.max(7, zoomW*3.2)); ctx.stroke(p);
+    ctx.strokeStyle = C.sel; ctx.lineWidth = px(Math.max(4, zoomW*2.2)); ctx.stroke(p);
+    const walkedP = new Path2D(); streets[sel].ways.forEach(wi => { if(walked.has(ways[wi].id)) addWay(walkedP, ways[wi]); });
+    ctx.strokeStyle = C.walk; ctx.lineWidth = px(Math.max(2, zoomW*1.2)); ctx.stroke(walkedP);
+    if(selWay!==null){ const q=new Path2D(); addWay(q, ways[selWay]); ctx.setLineDash([px(2),px(6)]); ctx.strokeStyle=C.bg; ctx.lineWidth=px(Math.max(2,zoomW*0.9)); ctx.stroke(q); ctx.setLineDash([]); }
+  }
+  if(s > 0.9) labels();
+  if(AREAS && areaMode) areaLabels();
+  noteDots();
+  if(WALK) walkStops();
+  if(ME) meDot();
+}
+function labels(){
+  // name the longest stretch of each visible street, along its longest segment
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.font = '600 13px Inter, system-ui, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.lineWidth = 4; ctx.strokeStyle = C.bg; ctx.fillStyle = C.ink; ctx.lineJoin='round';
+  const s=view.s, ox=W/2-view.cx*s, oy=H/2-view.cy*s, boxes=[], seen=new Set();
+  const g0x=Math.floor(-ox/s/CELL), g1x=Math.floor((W-ox)/s/CELL), g0y=Math.floor(-oy/s/CELL), g1y=Math.floor((H-oy)/s/CELL);
+  if((g1x-g0x)*(g1y-g0y) > 6000) return;
+  const cand=[];
+  for(let gx=g0x;gx<=g1x;gx++) for(let gy=g0y;gy<=g1y;gy++){ const a=grid.get(gx*100000+gy); if(a) for(const wi of a){ if(!seen.has(wi)){ seen.add(wi); cand.push(wi);} } }
+  cand.sort((a,b)=>ways[b].len-ways[a].len);
+  const named=new Set(); let n=0;
+  for(const wi of cand){
+    const w=ways[wi]; if(named.has(w.street)) continue; const p=w.pts;
+    let bk=0, bl=0; for(let k=0;k+3<p.length;k+=2){ const l=Math.hypot(p[k+2]-p[k],p[k+3]-p[k+1]); if(l>bl){bl=l;bk=k;} }
+    const name=streets[w.street].name, tw=ctx.measureText(name).width;
+    if(bl*s < tw+16) continue;
+    const mx=(p[bk]+p[bk+2])/2*s+ox, my=(p[bk+1]+p[bk+3])/2*s+oy;
+    if(mx<0||my<0||mx>W||my>H) continue;
+    let ang=Math.atan2(p[bk+3]-p[bk+1], p[bk+2]-p[bk]); if(ang>Math.PI/2) ang-=Math.PI; if(ang<-Math.PI/2) ang+=Math.PI;
+    const r=Math.max(tw,20)/2+4, box=[mx-r,my-r*Math.abs(Math.sin(ang))-9,mx+r,my+r*Math.abs(Math.sin(ang))+9];
+    if(boxes.some(b=>!(box[2]<b[0]||box[0]>b[2]||box[3]<b[1]||box[1]>b[3]))) continue;
+    boxes.push(box); named.add(w.street);
+    ctx.save(); ctx.translate(mx,my); ctx.rotate(ang); ctx.strokeText(name,0,0); ctx.fillText(name,0,0); ctx.restore();
+    if(++n>70) break;
+  }
+}
+
+// ---------- gestures ----------
+const pts = new Map(); let down=null, pinch=null;
+const toWorld = (x,y) => [view.cx+(x-W/2)/view.s, view.cy+(y-H/2)/view.s];
+function zoomAt(x,y,f){ const [wx,wy]=toWorld(x,y); view.s=Math.max(0.02,Math.min(12,view.s*f)); view.cx=wx-(x-W/2)/view.s; view.cy=wy-(y-H/2)/view.s; draw(); }
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); const r=cv.getBoundingClientRect(); pts.set(e.pointerId,[e.clientX-r.left,e.clientY-r.top]);
+  if(pts.size===1) down={x:e.clientX,y:e.clientY,t:performance.now(),moved:false}; else { down&&(down.moved=true); pinch=null; } });
+cv.addEventListener('pointermove', e => { if(!pts.has(e.pointerId)) return; const r=cv.getBoundingClientRect(); const prev=pts.get(e.pointerId), cur=[e.clientX-r.left,e.clientY-r.top]; pts.set(e.pointerId,cur);
+  if(pts.size===1){ if(down && Math.hypot(e.clientX-down.x,e.clientY-down.y)>8) down.moved=true; if(down&&down.moved){ if(LIVE) LIVE.follow = false; view.cx-=(cur[0]-prev[0])/view.s; view.cy-=(cur[1]-prev[1])/view.s; draw(); } }
+  else if(pts.size===2){ const [a,b]=[...pts.values()]; const d=Math.hypot(a[0]-b[0],a[1]-b[1]), m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+    if(LIVE) LIVE.follow = false; if(pinch){ zoomAt(m[0],m[1],d/pinch.d); view.cx-=(m[0]-pinch.m[0])/view.s; view.cy-=(m[1]-pinch.m[1])/view.s; } pinch={d,m}; } });
+const up = e => { if(!pts.has(e.pointerId)) return; const r=cv.getBoundingClientRect(); pts.delete(e.pointerId); if(pts.size<2) pinch=null;
+  if(pts.size===0 && down && !down.moved && performance.now()-down.t<500){ const sx=e.clientX-r.left, sy=e.clientY-r.top, [wx,wy]=toWorld(sx,sy);
+    const stop = WALK ? stopAt(sx, sy) : -1;
+    if(stop>=0){ const si = streetByName(WALK.stops[stop].n); if(si>=0) choose(si); }
+    else { const wi=hit(wx,wy,16/view.s+3); if(wi!==null) choose(ways[wi].street, wi); else { const bi = areaMode ? barrioAt(wx,wy) : -1; if(bi>=0) showArea(bi); else closeSheet(); } } }
+  if(pts.size===0) down=null; };
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', e=>{pts.delete(e.pointerId); pinch=null; down=null;});
+cv.addEventListener('wheel', e => { e.preventDefault(); const r=cv.getBoundingClientRect(); zoomAt(e.clientX-r.left,e.clientY-r.top, Math.exp(-e.deltaY*0.0015)); }, {passive:false});
+$('zin').onclick=()=>zoomAt(W/2,H/2,1.6); $('zout').onclick=()=>zoomAt(W/2,H/2,1/1.6); $('home').onclick=fitAll;
+
+// ---------- marking ----------
+const km = m => { const t = m>=1000 ? (m/1000).toFixed(m>=10000?0:1)+' km' : Math.round(m)+' m'; return LANG==='es' ? t.replace('.',',') : t; };
+function streetWalked(si){ let l=0; for(const wi of streets[si].ways) if(walked.has(ways[wi].id)) l+=ways[wi].len; return l; }
+let last = null;
+function setWalked(ids, on, label, when){
+  const before = ids.filter(id=>walked.has(id));
+  ids.forEach(id => on ? walked.add(id) : walked.delete(id));
+  last = {ids, before};
+  if(on){ const m = ids.reduce((a,id)=>a+ways[wayById.get(id)].len,0); log.unshift([when||Date.now(), label, Math.round(m)]); log.sort((a,b)=>b[0]-a[0]); log = log.slice(0,400); }
+  buildPaths(); score(); if(reopen && !sheet.hidden) reopen(); save();
+  toast((on?T('marked'):T('unmarked'))+label);
+  if(on) checkMilestones(false);
+}
+$('undo').onclick = () => { if(!last) return; last.ids.forEach(id=>walked.delete(id)); last.before.forEach(id=>walked.add(id)); last=null; $('toast').hidden=true; buildPaths(); score(); if(reopen && !sheet.hidden) reopen(); save(); };
+let tt=0; function toast(t, undo=true){ $('undo').hidden=!undo; $('toastTxt').textContent=t; $('toast').hidden=false; clearTimeout(tt); tt=setTimeout(()=>$('toast').hidden=true, 4000); }
+
+function score(){
+  areaStats();
+  let l=0, done=0; walked.forEach(id=>{ const wi=wayById.get(id); if(wi!==undefined) l+=ways[wi].len; });
+  streets.forEach((s,si)=>{ if(s.ways.every(wi=>walked.has(ways[wi].id))) done++; });
+  const p = totalLen ? l/totalLen*100 : 0;
+  $('pct').textContent = (p>0&&p<0.1 ? '<0.1' : p<10 ? p.toFixed(1) : Math.round(p)) + '%';
+  return {l, done, p};
+}
+
+// ---------- matching a line (GPS track or story walk) to streets ----------
+function matchWays(segs){
+  const R = 22, TC = 20, cells = new Map(), gcells = new Map(), path = new Path2D(); let trackLen = 0, x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  const addPt = (x,y) => { const gx=Math.floor(x/CELL), gy=Math.floor(y/CELL); gcells.set(gx*100000+gy,[gx,gy]); const k = Math.floor(x/TC)*100000+Math.floor(y/TC); let a=cells.get(k); if(!a){a=[];cells.set(k,a);} a.push(x,y); x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y); };
+  segs.forEach(seg => { path.moveTo(seg[0][0], seg[0][1]); addPt(seg[0][0], seg[0][1]);
+    for(let i=1;i<seg.length;i++){ const [ax,ay]=seg[i-1], [bx,by]=seg[i], d=Math.hypot(bx-ax,by-ay);
+      if(d>150){ path.moveTo(bx,by); addPt(bx,by); continue; }   // GPS gap: don't join
+      path.lineTo(bx,by); trackLen += d; const n=Math.ceil(d/5); for(let k=1;k<=n;k++) addPt(ax+(bx-ax)*k/n, ay+(by-ay)*k/n); } });
+  const near = (x,y) => { const cx=Math.floor(x/TC), cy=Math.floor(y/TC); for(let i=-1;i<=1;i++) for(let j=-1;j<=1;j++){ const a=cells.get((cx+i)*100000+cy+j); if(a) for(let k=0;k<a.length;k+=2) if(Math.hypot(a[k]-x,a[k+1]-y)<R) return true; } return false; };
+  const cand = new Set();
+  gcells.forEach(([gx,gy]) => { for(let i=-1;i<=1;i++) for(let j=-1;j<=1;j++){ const a=grid.get((gx+i)*100000+gy+j); if(a) a.forEach(w=>cand.add(w)); } });
+  const hitWays = [];
+  // Ignore the first/last 25 m of each stretch, so crossing a street at a junction doesn't count as walking it.
+  cand.forEach(wi => { const w = ways[wi], p = w.pts; let tot=0, cov=0, itot=0, icov=0, along=0;
+    for(let k=0;k+3<p.length;k+=2){ const d=Math.hypot(p[k+2]-p[k],p[k+3]-p[k+1]), n=Math.max(1,Math.round(d/8));
+      for(let m=(k?1:0);m<=n;m++){ const a=along+d*m/n, h=near(p[k]+(p[k+2]-p[k])*m/n, p[k+1]+(p[k+3]-p[k+1])*m/n);
+        tot++; if(h) cov++; if(a>25 && a<w.len-25){ itot++; if(h) icov++; } }
+      along+=d; }
+    if(itot>=3 ? icov/itot >= 0.6 : (tot && cov/tot >= 0.85)) hitWays.push(wi); });
+  return {path, trackLen, ways: hitWays, box:[x0,y0,x1,y1]};
+}
+
+// ---------- GPX import ----------
+let GPX = null;
+const LON0 = -3.70379;
+const toXY = (lat, lon) => [(lon-LON0)*1e5*KX, -(lat-LAT0)*1e5*KY];
+$('gpxBtn').onclick = () => $('gpxFile').click();
+$('gpxFile').onchange = async e => {
+  const files = [...e.target.files]; e.target.value = '';
+  if(!files.length) return;
+  try{
+    const segs = []; let first = null;
+    for(const f of files){
+      const doc = new DOMParser().parseFromString(await f.text(), 'application/xml');
+      if(doc.getElementsByTagName('parsererror').length) throw new Error('bad');
+      const groups = [...doc.getElementsByTagNameNS('*','trkseg'), ...doc.getElementsByTagNameNS('*','rte')];
+      const lists = groups.length ? groups.map(g => [...g.getElementsByTagNameNS('*', g.localName==='rte' ? 'rtept' : 'trkpt')]) : [[...doc.getElementsByTagNameNS('*','trkpt')]];
+      lists.forEach(list => { const seg = []; list.forEach(pt => { const la=+pt.getAttribute('lat'), lo=+pt.getAttribute('lon'); if(isFinite(la)&&isFinite(lo)&&la&&lo) seg.push(toXY(la,lo));
+        if(!first){ const t = pt.getElementsByTagNameNS('*','time')[0]; if(t) first = new Date(t.textContent); } }); if(seg.length) segs.push(seg); });
+    }
+    if(!segs.length) return gpxSheet(null, T('gpxNoPts'));
+    const m = matchWays(segs); WALK = null; selArea = null;
+    GPX = {path:m.path, when:first, trackLen:m.trackLen, nFiles:files.length, ways:m.ways};
+    fitBox(...m.box); gpxSheet(GPX);
+  }catch(err){ console.error(err); gpxSheet(null, T('gpxBad')); }
+};
+function gpxSheet(g, err){
+  sel=null; selWay=null; reopen = () => gpxSheet(g, err);
+  if(!g){ openSheet(T('walkTitle'), `<p class="meta">${esc(err||'')}</p>${T('howto')}`, closeGpx); return; }
+  const byStreet = new Map(); let newLen = 0, newIds = [];
+  g.ways.forEach(wi => { const w = ways[wi], isNew = !walked.has(w.id); if(isNew){ newLen += w.len; newIds.push(w.id); }
+    const e = byStreet.get(w.street) || {len:0, isNew:false}; e.len += w.len; e.isNew = e.isNew || isNew; byStreet.set(w.street, e); });
+  const list = [...byStreet].sort((a,b)=>b[1].len-a[1].len);
+  const okDate = g.when && !isNaN(g.when), dateTxt = okDate ? dateFmt(g.when, {day:'numeric',month:'short',year:'numeric'}) : '';
+  g.ids = newIds; g.label = T('walkOn', dateTxt, byStreet.size);
+  openSheet(T('yourWalk')+(dateTxt?' · '+dateTxt:''), `<div class="stats"><div><b>${km(g.trackLen)}</b><span>${T('gpsWalked')}</span></div><div><b>${byStreet.size}</b><span>${T('matched')}</span></div><div><b>${km(newLen)}</b><span>${T('newToYou')}</span></div></div>
+    ${list.length ? `<div class="row"><button class="btn main" id="gpxOk" ${newIds.length?'':'disabled'}>${newIds.length?T('markNew', newIds.length):T('allAlready')}</button><button class="btn" id="gpxNo">${T('cancel')}</button></div>
+    <ul class="log" style="margin-top:12px">${list.slice(0,60).map(([si,e])=>`<li><span>${esc(streets[si].name)}${e.isNew?'':' <small>'+T('already')+'</small>'}</span><time>${km(e.len)}</time></li>`).join('')}</ul>
+    <p class="help">${T('gpxHelp')}</p>` : `<p class="meta">${T('gpxNone')}</p>${T('howto')}`}`, closeGpx);
+  if($('gpxNo')) $('gpxNo').onclick=closeGpx;
+  if($('gpxOk')) $('gpxOk').onclick=()=>{ const ids=g.ids, label=g.label, when=okDate && g.when < Date.now() ? +g.when : undefined; GPX=null; closeSheet(); setWalked(ids, true, label, when); };
+}
+function closeGpx(){ GPX=null; closeSheet(); }
+
+// ---------- districts & barrios ----------
+let AREAS = null, areaMode = 1, selArea = null; // areaMode: 0 off, 1 districts, 2 districts + barrios
+try{ const m = localStorage.getItem('madrid-a-pie-areas'); if(m!==null) areaMode = +m; }catch(e){}
+function setMode(m){ areaMode = m; try{ localStorage.setItem('madrid-a-pie-areas', m); }catch(e){}
+  $('areasBtn').setAttribute('aria-pressed', m? 'true':'false'); $('areasBtn').setAttribute('aria-label', T('modes')[m]);
+  $('areaLegend').hidden = !m; $('areaMode').textContent = T('modes')[m]; draw(); }
+$('areasBtn').onclick = () => { setMode((areaMode+1)%3); toast(T('modes')[areaMode], false); };
+function ringsPath(path, rings){ rings.forEach(r => { path.moveTo(r[0]*KX, -r[1]*KY); for(let k=2;k<r.length;k+=2) path.lineTo(r[k]*KX, -r[k+1]*KY); path.closePath(); }); }
+async function loadAreas(){
+  const d = await (await fetch('areas.json')).json();
+  const dPath = new Path2D(), bPath = new Path2D();
+  const prepA = a => { a.rw = a.r.map(r => { const o = new Float32Array(r.length); for(let k=0;k<r.length;k+=2){ o[k]=r[k]*KX; o[k+1]=-r[k+1]*KY; } return o; });
+    let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; a.rw.forEach(r=>{ for(let k=0;k<r.length;k+=2){ x0=Math.min(x0,r[k]);x1=Math.max(x1,r[k]);y0=Math.min(y0,r[k+1]);y1=Math.max(y1,r[k+1]); } });
+    a.box=[x0,y0,x1,y1]; a.lx=a.l[0]*KX; a.ly=-a.l[1]*KY; a.len=0; a.wlen=0; };
+  d.districts.forEach(a => { prepA(a); ringsPath(dPath, a.r); });
+  d.barrios.forEach(a => { prepA(a); ringsPath(bPath, a.r); });
+  d.wayBarrio.forEach((b, wi) => { if(b>=0 && ways[wi]){ d.barrios[b].len += ways[wi].len; d.districts[d.barrios[b].d].len += ways[wi].len; } });
+  AREAS = {...d, dPath, bPath}; areaStats(); setMode(areaMode); checkMilestones(true);
+}
+function areaStats(){
+  if(!AREAS) return; AREAS.barrios.forEach(a=>a.wlen=0); AREAS.districts.forEach(a=>a.wlen=0);
+  walked.forEach(id => { const wi = wayById.get(id); if(wi===undefined) return; const b = AREAS.wayBarrio[wi]; if(b>=0){ const B=AREAS.barrios[b]; B.wlen += ways[wi].len; AREAS.districts[B.d].wlen += ways[wi].len; } });
+}
+function inRings(x, y, rings){ let inside=false; for(const r of rings){ for(let i=0,j=r.length-2;i<r.length;j=i,i+=2){ const xi=r[i],yi=r[i+1],xj=r[j],yj=r[j+1]; if(((yi>y)!==(yj>y)) && x < (xj-xi)*(y-yi)/(yj-yi)+xi) inside=!inside; } } return inside; }
+function barrioAt(x, y){ if(!AREAS) return -1; return AREAS.barrios.findIndex(a => x>=a.box[0]&&x<=a.box[2]&&y>=a.box[1]&&y<=a.box[3]&&inRings(x,y,a.rw)); }
+const pct = a => a.len ? a.wlen/a.len*100 : 0;
+const pctTxt = v => v<=0 ? '0%' : (v>0&&v<0.1 ? '<0.1' : (v<10? v.toFixed(1) : Math.round(v)).toString().replace('.', LANG==='es'?',':'.'))+'%';
+function areaLabels(){
+  const s=view.s; ctx.setTransform(dpr,0,0,dpr,0,0); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round'; ctx.strokeStyle=C.bg; ctx.fillStyle=C.area;
+  const ox=W/2-view.cx*s, oy=H/2-view.cy*s;
+  const boxes=[];
+  const put = (list, font, minS, maxS) => { if(s<minS||s>maxS) return; ctx.font=font; ctx.lineWidth=4;
+    [...list].sort((a,b)=>b.len-a.len).forEach(a => { const x=a.lx*s+ox, y=a.ly*s+oy; if(x<-80||y<-20||x>W+80||y>H+20) return; const tw=ctx.measureText(a.n).width, bw=(a.box[2]-a.box[0])*s; if(bw < tw*0.6) return;
+      const bx=[x-tw/2-3,y-10,x+tw/2+3,y+10]; if(boxes.some(b=>!(bx[2]<b[0]||bx[0]>b[2]||bx[3]<b[1]||bx[1]>b[3]))) return; boxes.push(bx); ctx.strokeText(a.n,x,y); ctx.fillText(a.n,x,y); }); };
+  if(areaMode===2) put(AREAS.barrios, '600 12px Inter, system-ui, sans-serif', 0.22, 1.4);
+  put(AREAS.districts, '800 14px Archivo, system-ui, sans-serif', 0, areaMode===2 ? 0.22 : 0.9);
+}
+// Streets with something left to walk, from a set of way indexes; sorted by `order`.
+function leftList(wis, order){
+  const by = new Map();
+  wis.forEach(([wi, d]) => { const w = ways[wi]; let e = by.get(w.street); if(!e){ e = {si:w.street, left:0, done:0, d:1e9}; by.set(w.street, e); }
+    if(walked.has(w.id)) e.done += w.len; else e.left += w.len; e.d = Math.min(e.d, d); });
+  return [...by.values()].filter(e => e.left > 5).sort(order);
+}
+const leftRows = (list, sub) => `<ul class="log picks">${list.map(e=>`<li><button data-si="${e.si}"><span>${esc(streets[e.si].name)}${e.done?` <small>· ${T('partly')}</small>`:''}</span><time>${sub(e)}</time></button></li>`).join('')}</ul>`;
+function wirePicks(){ sheet.querySelectorAll('.picks button[data-si]').forEach(b => b.onclick = () => { const si=+b.dataset.si; flyTo(si); choose(si); }); }
+function showArea(bi, fly){
+  const B = AREAS.barrios[bi], D = AREAS.districts[B.d];
+  sel=null; selWay=null; selArea = bi; WALK = null; GPX = null; reopen = () => showArea(bi);
+  if(fly) fitBox(...B.box);
+  const wis = []; AREAS.wayBarrio.forEach((b, wi) => { if(b===bi) wis.push([wi, 0]); });
+  const left = leftList(wis, (a,b)=>b.left-a.left);
+  openSheet(B.n, `<p class="meta">${esc(T('barrioIn', D.n, km(B.len)))}</p>
+    <div class="stats"><div><b>${pctTxt(pct(B))}</b><span>${esc(T('ofX', B.n))}</span></div><div><b>${km(B.wlen)}</b><span>${T('walkedHere')}</span></div><div><b>${pctTxt(pct(D))}</b><span>${esc(T('ofX', D.n))}</span></div></div>
+    <div class="bar"><i style="width:${Math.min(100,pct(B)).toFixed(1)}%"></i></div>
+    <h3 class="sub">${esc(T('leftH', B.n))}</h3>
+    ${left.length ? leftRows(left.slice(0,40), e=>T('toWalk', km(e.left))) : `<p class="help">${T('leftNone')}</p>`}
+    <p class="help">${T('tapArea')}</p>`);
+  wirePicks(); draw();
+}
+function areasList(){
+  if(!AREAS) return '';
+  const ds = AREAS.districts.map((d,i)=>({d,i})).sort((a,b)=>pct(b.d)-pct(a.d)||a.d.n.localeCompare(b.d.n));
+  const row = a => `<span>${esc(a.n)}</span><span class="mini"><i style="width:${Math.min(100,pct(a)).toFixed(1)}%"></i></span><b>${pctTxt(pct(a))}</b>`;
+  return `<h3 class="sub">${T('byDistrict')}</h3><p class="help" style="margin-top:0">${T('tapBarrio')}</p><div class="areas">${ds.map(({d,i}) => `<details><summary>${row(d)}</summary>${AREAS.barrios.map((b,bi)=>({b,bi})).filter(x=>x.b.d===i).sort((x,y)=>pct(y.b)-pct(x.b)||x.b.n.localeCompare(y.b.n)).map(({b,bi})=>`<button class="row2" data-bi="${bi}">${row(b)}</button>`).join('')}</details>`).join('')}</div>`;
+}
+
+// ---------- history ----------
+let HIST = null;
+fetch('history.json').then(r=>r.json()).then(d=>{ HIST=d; if(sel!==null) renderSheet(); if(WALK && !sheet.hidden && reopen) reopen(); }).catch(()=>{ HIST={streets:{},covered:[],council:{}}; });
+const safeUrl = u => /^https:\/\//.test(u) ? u : '#';
+function councilHtml(c){
+  if(!c) return '';
+  const parts=[];
+  if(c.since) parts.push(esc(T('cSince', c.since)));
+  if(c.old && c.old.length) parts.push(T('cOld')+c.old.map(([n,f,t])=>`${esc(n)} (${f&&f!==t?esc(f)+'–'+esc(t):T('cChanged')+esc(t)})`).join(', ')+'.');
+  if(!parts.length) return '';
+  return `<div class="council"><p><b>${T('cRec')}</b> ${parts.join(' ')}</p><p class="src">${T('src')} <a href="https://datos.madrid.es/dataset/213605-0-callejero-oficial-madrid" target="_blank" rel="noopener">Ayuntamiento de Madrid, Callejero oficial</a></p></div>`;
+}
+const histOf = name => { const h = HIST && HIST.streets[name]; if(!h) return null; const es = LANG==='es' && h.es; return {origin: es ? h.es.origin : h.origin, text: es ? h.es.text : h.text, note: h.note ? T('noteOSM') : '', src: h.src}; };
+function histHtml(name, wiki){
+  const more = `<a href="${wiki}" target="_blank" rel="noopener">${T('searchWiki')}</a>`;
+  if(!HIST) return `<p>${T('loadingS')}</p>`;
+  const h = histOf(name), c = councilHtml((HIST.council||{})[name]);
+  if(h) return `${h.origin?`<p class="origin"><b>${T('nameL')}</b> ${esc(h.origin)}</p>`:''}${h.text?h.text.split('\n').map(t=>`<p class="story">${esc(t)}</p>`).join(''):''}
+    ${h.note?`<p class="note">${esc(h.note)}</p>`:''}
+    <p class="src">${T('sources')} ${h.src.map(([l,u])=>`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${esc(l)}</a>`).join(' · ')}</p>${c}`;
+  if((HIST.covered||[]).includes(name)) return `${c}<p>${T('noStory')}</p>${more}`;
+  return `${c}<p>${T('notCovered')}</p>${more}`;
+}
+
+// ---------- sheets ----------
+const sheet = $('sheet');
+function openSheet(title, body, onClose){
+  sheet.innerHTML = `<div class="sheet-head"><h2>${esc(title)}</h2><button class="x" id="close" aria-label="${T('close')}">×</button></div>${body}`;
+  sheet.hidden = false; $('close').onclick = onClose || closeSheet;
+}
+function choose(si, wi){ sel=si; selWay = (wi!==undefined && streets[si].ways.length>1) ? wi : null; selArea = null; renderSheet(); draw(); }
+function closeSheet(){ sel=null; selWay=null; selArea=null; WALK=null; GPX=null; reopen=null; sheet.hidden=true; draw(); }
+function renderSheet(){
+  reopen = renderSheet;
+  const st=streets[sel], wl=streetWalked(sel), frac=wl/st.len, all=frac>0.999;
+  const nw=st.ways.length, nDone=st.ways.filter(wi=>walked.has(ways[wi].id)).length;
+  const stretch = selWay!==null ? ways[selWay] : null, sDone = stretch && walked.has(stretch.id);
+  const wiki = 'https://es.wikipedia.org/w/index.php?search='+encodeURIComponent(st.name+' Madrid');
+  openSheet(st.name, `${WALK?`<button class="link" id="backWalk">${T('backWalk')}</button>`:''}
+    <p class="meta">${km(st.len)} ${T('long')} · ${all?T('fully'):wl?T('walkedPct', km(wl), Math.round(frac*100)):T('notWalked')}${nw>1?' · '+T('stretches', nDone, nw):''}</p>
+    <div class="bar"><i style="width:${(frac*100).toFixed(1)}%"></i></div>
+    <div class="row">
+      <button class="btn ${all?'':'main'}" id="mAll">${all?T('unmarkAll'):T('markAll')}</button>
+      ${stretch?`<button class="btn sel" id="mOne">${T('markOne', sDone, km(stretch.len))}</button>`:''}
+    </div>
+    ${notesHtml(st.name)}
+    <div class="hist"><h3>${T('histH')}</h3>${histHtml(st.name, wiki)}</div>`);
+  $('mAll').onclick=()=>setWalked(st.ways.map(wi=>ways[wi].id), !all, st.name);
+  if(stretch) $('mOne').onclick=()=>setWalked([stretch.id], !sDone, st.name+T('stretch'));
+  if($('backWalk')) $('backWalk').onclick=()=>{ sel=null; selWay=null; showWalk(WALK, false); };
+  wireNotes(st.name);
+}
+$('scoreBtn').onclick = () => {
+  sel=null; selWay=null; selArea=null; WALK=null; GPX=null; draw(); reopen = () => $('scoreBtn').onclick();
+  const {l, done, p} = score();
+  openSheet(T('yourMadrid'), `<div class="stats"><div><b>${(p.toFixed(p<10?2:1)).replace('.', LANG==='es'?',':'.')}%</b><span>${T('ofLength')}</span></div><div><b>${km(l)}</b><span>${T('ofKm', Math.round(totalLen/1000).toLocaleString(LANG==='es'?'es-ES':'en-GB'))}</span></div><div><b>${done.toLocaleString(LANG==='es'?'es-ES':'en-GB')}</b><span>${T('streetsDone', streets.length.toLocaleString(LANG==='es'?'es-ES':'en-GB'))}</span></div></div>
+    ${streakHtml()}
+    ${log.length?`<ul class="log">${log.slice(0,30).map(e=>`<li><span>${esc(e[1])}</span><time>${dateFmt(e[0])} · ${km(e[2])}</time></li>`).join('')}</ul>`:`<p class="help">${T('nothingYet')}</p>`}
+    ${badgesHtml()}
+    ${areasList()}
+    <p class="help">${T('tipStretch')}</p>
+    <h3 class="sub">${T('backupH')}</h3><p class="help" style="margin-top:0">${T('backupHelp')}</p>
+    <div class="row"><button class="btn" id="bkSave">${T('backup')}</button><button class="btn" id="bkLoad">${T('restore')}</button></div>
+    ${APP_URL.startsWith('https://') ? `<h3 class="sub">${T('appH')}</h3><p class="help" style="margin-top:0">${T('appHelp')}</p><div class="row"><a class="btn main" id="appLink" target="_blank" rel="noopener" aria-disabled="true">${T('appWait')}</a></div>` : ''}`);
+  $('bkSave').onclick = backupFile; $('bkLoad').onclick = () => $('restoreFile').click();
+  if($('appLink')) appLink().then(u => { const a = $('appLink'); if(a && u){ a.href = u; a.textContent = T('appOpen'); a.removeAttribute('aria-disabled'); } }).catch(e=>console.error(e));
+  sheet.querySelectorAll('.row2[data-bi]').forEach(b => b.onclick = () => showArea(+b.dataset.bi, true));
+};
+
+// ---------- explore: story walks, nearby streets, notes ----------
+let WALKS = [], WALK = null;
+fetch('walks.json').then(r=>r.json()).then(d => {
+  WALKS = d.map(w => { const pts = []; let x = w.pts[0], y = w.pts[1]; pts.push([x,y]); for(let k=2;k<w.pts.length;k+=2){ x+=w.pts[k]; y+=w.pts[k+1]; pts.push([x,y]); }
+    const path = new Path2D(); path.moveTo(pts[0][0], pts[0][1]); pts.forEach(p=>path.lineTo(p[0],p[1]));
+    let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; pts.forEach(([a,b])=>{x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,b);y1=Math.max(y1,b);});
+    return {...w, line:pts, path, box:[x0,y0,x1,y1], ways:null}; });
+  if(ways.length) checkMilestones(true);
+}).catch(e=>console.error(e));
+const walkWays = w => { if(!w.ways && ways.length) w.ways = matchWays([w.line]).ways; return w.ways || []; };
+const walkPct = w => { const ws = walkWays(w); let a=0, b=0; ws.forEach(wi=>{ b+=ways[wi].len; if(walked.has(ways[wi].id)) a+=ways[wi].len; }); return b ? a/b*100 : 0; };
+const walkTitle = w => T('walkFrom', w.start, w.end);
+function streetByName(n){ const i = streets.findIndex(s=>s.name===n); return i; }
+const firstSentence = t => { if(!t) return ''; const m = t.match(/^.{20,}?[.!?](\s|$)/); return m ? m[0].trim() : t; };
+function showWalk(w, fly=true){
+  sel=null; selWay=null; selArea=null; GPX=null; WALK=w; reopen = () => showWalk(w, false);
+  if(fly) fitBox(...w.box);
+  const p = walkPct(w), todo = walkWays(w).map(wi=>ways[wi].id).filter(id=>!walked.has(id));
+  openSheet(walkTitle(w), `<p class="meta">${esc(T('walkMeta', km(w.len), w.stops.length, pctTxt(p)))}</p>
+    <div class="bar"><i style="width:${Math.min(100,p).toFixed(1)}%"></i></div>
+    <div class="row"><button class="btn main" id="wMark" ${todo.length?'':'disabled'}>${todo.length?T('markWalk'):T('walkDone')}</button></div>
+    <ol class="stops">${w.stops.map((s,i)=>{ const h = histOf(s.n); const line = h ? (h.origin || firstSentence(h.text)) : ''; return `<li><button data-i="${i}"><b>${i+1}</b><span><strong>${esc(s.n)}</strong>${line?`<small>${esc(line)}</small>`:''}</span></button></li>`; }).join('')}</ol>
+    <p class="help">${T('walkHelp')}</p>`);
+  $('wMark').onclick = () => setWalked(todo, true, T('storyWalk', walkTitle(w)));
+  sheet.querySelectorAll('.stops button').forEach(b => b.onclick = () => { const s = w.stops[+b.dataset.i], si = streetByName(s.n); if(si<0) return; view.cx = s.x; view.cy = s.y + (W<760 ? H*0.34/view.s : 0); choose(si); });
+  draw();
+}
+function walkStops(){
+  const s=view.s, ox=W/2-view.cx*s, oy=H/2-view.cy*s; ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.font='700 12px Inter, system-ui, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  WALK.stops.forEach((st,i) => { const x=st.x*s+ox, y=st.y*s+oy; if(x<-20||y<-20||x>W+20||y>H+20) return;
+    ctx.beginPath(); ctx.arc(x,y,11,0,Math.PI*2); ctx.fillStyle=C.sel; ctx.fill(); ctx.lineWidth=2; ctx.strokeStyle=C.bg; ctx.stroke(); ctx.fillStyle='#fff'; ctx.fillText(String(i+1), x, y+0.5); });
+}
+function stopAt(sx, sy){ const s=view.s, ox=W/2-view.cx*s, oy=H/2-view.cy*s; let best=-1, bd=16; WALK.stops.forEach((st,i)=>{ const d=Math.hypot(st.x*s+ox-sx, st.y*s+oy-sy); if(d<bd){bd=d;best=i;} }); return best; }
+function nearby(){
+  const fresh = ME && Date.now()-ME.t < 120000, R = 700, cx = fresh ? ME.x : view.cx, cy = fresh ? ME.y : view.cy, wis = [], seen = new Set();
+  for(let gx=Math.floor((cx-R)/CELL); gx<=Math.floor((cx+R)/CELL); gx++) for(let gy=Math.floor((cy-R)/CELL); gy<=Math.floor((cy+R)/CELL); gy++){
+    const a = grid.get(gx*100000+gy); if(a) a.forEach(wi => { if(seen.has(wi)) return; seen.add(wi); const p = ways[wi].pts; let d=1e9; for(let k=0;k+3<p.length;k+=2) d=Math.min(d, segDist(cx,cy,p[k],p[k+1],p[k+2],p[k+3])); if(d<=R) wis.push([wi,d]); }); }
+  return leftList(wis, (a,b)=>a.d-b.d);
+}
+$('exploreBtn').onclick = () => {
+  sel=null; selWay=null; selArea=null; GPX=null; WALK=null; draw(); reopen = () => $('exploreBtn').onclick();
+  const near = nearby().slice(0,12), noted = Object.keys(NOTES).filter(n => (NOTES[n].n||[]).length || (NOTES[n].p||[]).length).sort();
+  openSheet(T('explore'), `<h3 class="sub" style="margin-top:4px">${T('storyWalks')}</h3><p class="help" style="margin-top:0">${T('storyIntro')}</p>
+    <ul class="log picks">${WALKS.map((w,i)=>`<li><button data-w="${i}"><span>${esc(walkTitle(w))}<small> · ${esc(w.district)}</small></span><time>${km(w.len)} · ${pctTxt(walkPct(w))}</time></button></li>`).join('')}</ul>
+    <h3 class="sub">${ME && Date.now()-ME.t < 120000 ? T('nearMe') : T('nearH')}</h3>
+    ${near.length ? leftRows(near, e=>`${T('away', km(e.d))} · ${T('toWalk', km(e.left))}`) : `<p class="help">${T('nearNone')}</p>`}
+    <p class="help">${T('nearHelp')}</p>
+    <h3 class="sub">${T('notesH')}</h3>
+    ${noted.length ? `<ul class="log picks">${noted.map(n=>{ const si=streetByName(n); return si<0?'':`<li><button data-si="${si}"><span>${esc(n)}</span><time>${(NOTES[n].n||[]).length?'✎ '+(NOTES[n].n||[]).length:''} ${(NOTES[n].p||[]).length?'▣ '+(NOTES[n].p||[]).length:''}</time></button></li>`; }).join('')}</ul>` : `<p class="help">${T('notesNone')}</p>`}
+    <div class="row" style="margin-top:14px"><button class="btn" id="langRow">${LANG==='es'?'Switch to English':'Ver en español'}</button></div>`);
+  $('langRow').onclick = () => $('langBtn').onclick();
+  sheet.querySelectorAll('button[data-w]').forEach(b => b.onclick = () => showWalk(WALKS[+b.dataset.w]));
+  wirePicks();
+};
+
+// ---------- notes and photos ----------
+let NOTES = {};   // street name -> {n:[[time,text]], p:[[time,assetId,url]]}
+let notesRef = null, notesUpdated = 0;
+const idb = (() => { let dbp; const open = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open('madrid-a-pie', 1); r.onupgradeneeded = () => r.result.createObjectStore('photos'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const tx = (mode, fn) => open().then(db => new Promise((res, rej) => { const t = db.transaction('photos', mode); const q = fn(t.objectStore('photos')); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }));
+  return {put:(k,v)=>tx('readwrite',s=>s.put(v,k)), get:k=>tx('readonly',s=>s.get(k)), del:k=>tx('readwrite',s=>s.delete(k))}; })();
+const ASSETS = { upload: async blob => { const id = 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); await idb.put(id, blob); return {id, url:''}; }, delete: id => idb.del(id) };
+const photoUrls = new Map();
+async function fillPhotos(){
+  for(const img of sheet.querySelectorAll('img[data-pid]')){ const id = img.dataset.pid; let u = photoUrls.get(id);
+    if(!u){ try{ const blob = await idb.get(id); if(blob){ u = URL.createObjectURL(blob); photoUrls.set(id, u); } }catch(e){} }
+    if(u) img.src = u; }
+}
+try{ const d = JSON.parse(localStorage.getItem('madrid-a-pie-notes')||'null'); if(d && d.items){ NOTES = d.items; notesUpdated = d.updated||0; } }catch(e){}
+function saveNotes(){
+  notesUpdated = Date.now(); const body = {items:NOTES, updated:notesUpdated};
+  try{ localStorage.setItem('madrid-a-pie-notes', JSON.stringify(body)); }catch(e){}
+  if(notesRef) notesRef.set(body).catch(()=>{});
+  draw();
+}
+const photoSrc = p => photoUrls.get(p[1]) || '';
+function notesHtml(name){
+  const e = NOTES[name] || {}, ns = e.n || [], ps = e.p || [];
+  return `<div class="notes"><h3>${T('notesSec')}</h3>
+    ${ns.map((n,i)=>`<div class="note-item"><p>${esc(n[1])}</p><div><time>${dateFmt(n[0],{day:'numeric',month:'short',year:'numeric'})}</time><button class="link" data-dn="${i}" aria-label="${T('delNote')}">×</button></div></div>`).join('')}
+    ${ps.length?`<div class="thumbs">${ps.map((p,i)=>`<figure><button data-op="${i}"><img data-pid="${esc(p[1])}" alt=""></button><button class="del" data-dp="${i}" aria-label="${T('delPhoto')}">×</button></figure>`).join('')}</div>`:''}
+    <div id="noteForm" hidden><textarea id="noteTxt" rows="3" maxlength="2000" placeholder="${T('notePh')}"></textarea><div class="row"><button class="btn main" id="noteSave">${T('save')}</button><button class="btn" id="noteCancel">${T('cancel')}</button></div></div>
+    <div class="row" id="noteBtns"><button class="btn" id="noteAdd">✎ ${T('addNote')}</button><button class="btn" id="photoAdd" ${ASSETS?'':'disabled'}>▣ ${T('addPhoto')}</button></div>
+    ${ASSETS?'':`<p class="help" style="margin-top:6px">${T('photoOff')}</p>`}
+    <input type="file" id="photoFile" accept="image/*" hidden></div>`;
+}
+function wireNotes(name){
+  const ent = () => NOTES[name] || (NOTES[name] = {n:[], p:[]});
+  fillPhotos();
+  $('noteAdd').onclick = () => { $('noteForm').hidden = false; $('noteBtns').hidden = true; $('noteTxt').focus(); };
+  $('noteCancel').onclick = () => { $('noteForm').hidden = true; $('noteBtns').hidden = false; };
+  $('noteSave').onclick = () => { const t = $('noteTxt').value.trim(); if(!t) return; const e = ent(); e.n = e.n || []; e.n.push([Date.now(), t]); saveNotes(); renderSheet(); toast(T('noteSaved'), false); };
+  sheet.querySelectorAll('[data-dn]').forEach(b => b.onclick = () => { const e = ent(); e.n.splice(+b.dataset.dn, 1); saveNotes(); renderSheet(); toast(T('deleted'), false); });
+  sheet.querySelectorAll('[data-op]').forEach(b => b.onclick = () => { const p = ent().p[+b.dataset.op]; $('lbImg').src = photoSrc(p); $('lightbox').hidden = false; });
+  sheet.querySelectorAll('[data-dp]').forEach(b => b.onclick = async () => { const e = ent(), p = e.p[+b.dataset.dp]; e.p.splice(+b.dataset.dp, 1); saveNotes(); renderSheet(); toast(T('deleted'), false); try{ if(ASSETS) await ASSETS.delete(p[1]); }catch(err){} });
+  $('photoAdd').onclick = () => $('photoFile').click();
+  $('photoFile').onchange = async ev => {
+    const f = ev.target.files[0]; ev.target.value = ''; if(!f || !ASSETS) return;
+    toast(T('photoUp'), false);
+    try{
+      const blob = await shrink(f); const r = await ASSETS.upload(blob);
+      const e = ent(); e.p = e.p || []; e.p.push([Date.now(), r.id, r.url]); saveNotes(); if(sel!==null && streets[sel].name===name) renderSheet(); toast(T('photoSaved'), false);
+    }catch(err){ console.error(err); toast(T('photoFail'), false); }
+  };
+}
+async function shrink(f){   // phone photos are big: keep the longest side at 1600 px, JPEG
+  try{
+    const bmp = await createImageBitmap(f, {imageOrientation:'from-image'}); const k = Math.min(1, 1600/Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width*k); c.height = Math.round(bmp.height*k); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    return await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('blob')), 'image/jpeg', 0.82));
+  }catch(e){ return f; }
+}
+$('lightbox').onclick = () => { $('lightbox').hidden = true; $('lbImg').removeAttribute('src'); };
+function noteDots(){
+  if(view.s < 0.25) return; const names = Object.keys(NOTES); if(!names.length) return;
+  const s=view.s, ox=W/2-view.cx*s, oy=H/2-view.cy*s; ctx.setTransform(dpr,0,0,dpr,0,0);
+  names.forEach(n => { const e = NOTES[n]; if(!((e.n||[]).length || (e.p||[]).length)) return; const si = streetByName(n); if(si<0) return;
+    let best = streets[si].ways[0]; streets[si].ways.forEach(wi => { if(ways[wi].len > ways[best].len) best = wi; }); const p = ways[best].pts, k = Math.floor(p.length/4)*2;
+    const x = p[k]*s+ox, y = p[k+1]*s+oy; if(x<-10||y<-10||x>W+10||y>H+10) return;
+    ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI*2); ctx.fillStyle = C.bg; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = C.area; ctx.stroke(); });
+}
+
+// ---------- milestones and streaks ----------
+const dayKey = t => { const d = new Date(t); return d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate(); };
+const weekKey = t => { const d = new Date(t); d.setHours(0,0,0,0); d.setDate(d.getDate() - ((d.getDay()+6)%7)); return +d; };   // Monday of that week
+function streaks(){
+  const days = new Set(log.map(e=>dayKey(e[0]))), weeks = new Set(log.map(e=>weekKey(e[0])));
+  let d = 0; const t = new Date(); if(!days.has(dayKey(t))) t.setDate(t.getDate()-1);
+  while(days.has(dayKey(t))){ d++; t.setDate(t.getDate()-1); }
+  let w = 0, wk = weekKey(Date.now()); if(!weeks.has(wk)) wk = weekKey(wk - 3*864e5);
+  while(weeks.has(wk)){ w++; wk = weekKey(wk - 3*864e5); }
+  const thisWeek = log.filter(e=>weekKey(e[0])===weekKey(Date.now())).reduce((a,e)=>a+e[2],0);
+  return {d, w, thisWeek, best: Math.max(d, 0)};
+}
+const MS = [
+  ['s1', x=>x.n>0], ['st10', x=>x.done>=10], ['st50', x=>x.done>=50], ['st100', x=>x.done>=100], ['st500', x=>x.done>=500], ['st1000', x=>x.done>=1000],
+  ['k1', x=>x.km>=1], ['k5', x=>x.km>=5], ['k10', x=>x.km>=10], ['k25', x=>x.km>=25], ['k50', x=>x.km>=50], ['k100', x=>x.km>=100], ['k250', x=>x.km>=250], ['k500', x=>x.km>=500],
+  ['b25', x=>x.bMax>=25], ['b50', x=>x.bMax>=50], ['b100', x=>x.bMax>=99.5], ['home50', x=>x.home>=50], ['home100', x=>x.home>=99.5], ['d5', x=>x.dists>=5], ['d21', x=>x.dists>=21],
+  ['w1', x=>x.walks>=1], ['wall', x=>x.walksAll], ['sd3', x=>x.sd>=3], ['sd7', x=>x.sd>=7], ['sw4', x=>x.sw>=4], ['sw12', x=>x.sw>=12],
+];
+function msStats(){
+  const {l, done} = score(), st = streaks();
+  const x = {n: walked.size, done, km: l/1000, bMax: 0, home: 0, dists: 0, walks: 0, walksAll: false, sd: st.d, sw: st.w};
+  if(AREAS){ AREAS.barrios.forEach(b => { if(b.len > 300) x.bMax = Math.max(x.bMax, pct(b)); if(b.n==='Legazpi') x.home = pct(b); }); x.dists = AREAS.districts.filter(d=>d.wlen>0).length; }
+  if(WALKS.length && ways.length){ x.walks = WALKS.filter(w=>walkPct(w)>=90).length; x.walksAll = x.walks===WALKS.length; }
+  return x;
+}
+function checkMilestones(silent){
+  if(!ways.length) return; const x = msStats(), now = Date.now(), fresh = [];
+  MS.forEach(([id, test]) => { if(!ms[id] && test(x)){ ms[id] = now; fresh.push(id); } });
+  if(!fresh.length) return;
+  if(!silent) save();   // quiet checks on load don't save, so stale local data never overwrites the account
+  if(!silent) setTimeout(() => toast(T('msNew', fresh.map(id=>T('M')[id]).join(' · ')), false), 1600);
+}
+function streakHtml(){
+  const st = streaks();
+  return `<p class="streak">${st.d||st.w ? [st.d?'🔥 '+T('streakD', st.d):'', st.w?T('streakW', st.w):'', st.thisWeek?T('thisWeek', km(st.thisWeek)):''].filter(Boolean).join(' · ') : T('streakNone')}</p>`;
+}
+function badgesHtml(){
+  const names = T('M'), got = MS.filter(([id])=>ms[id]).length;
+  return `<h3 class="sub">${T('ms')} <small>${got}/${MS.length}</small></h3><div class="badges">${MS.map(([id])=>`<div class="${ms[id]?'got':''}"><b>${ms[id]?'🏅':'○'}</b><span>${esc(names[id])}${ms[id]?`<small>${dateFmt(ms[id])}</small>`:''}</span></div>`).join('')}</div>`;
+}
+
+// ---------- hand progress over to the phone app ----------
+const APP_URL = '';
+async function appLink(){
+  const notes = {}; Object.entries(NOTES).forEach(([n,e]) => { if((e.n||[]).length) notes[n] = {n:e.n}; });
+  const bytes = new TextEncoder().encode(JSON.stringify({walked:encode(), log, ms, notes}));
+  const out = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
+  let b = ''; out.forEach(x => b += String.fromCharCode(x));
+  return APP_URL + '#import=' + btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+
+// ---------- search ----------
+const q=$('q'), results=$('results');
+q.addEventListener('input', () => {
+  const t=norm(q.value.trim()); if(t.length<2){ results.hidden=true; return; }
+  const seen=new Set(), hits=[];
+  const ranked=[];
+  streets.forEach((s,i)=>{ const at=s.key.indexOf(t); if(at<0) return; const r = s.key===t?0 : at===0?1 : /[\s'-]/.test(s.key[at-1])?2 : 3; ranked.push([r, s.key.length, -s.len, i]); });
+  ranked.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]);
+  for(const r of ranked){ const i=r[3]; if(seen.has(streets[i].name)) continue; seen.add(streets[i].name); hits.push(i); if(hits.length>=8) break; }
+  results.innerHTML = hits.length ? hits.map(i=>`<li><button data-i="${i}"><span>${esc(streets[i].name)}</span><small>${km(streets[i].len)}</small></button></li>`).join('') : `<li style="padding:10px;color:var(--mute)">${T('noStreet')}</li>`;
+  results.hidden=false;
+});
+results.addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; const si=+b.dataset.i; results.hidden=true; q.value=''; q.blur(); WALK=null; flyTo(si); choose(si); });
+function flyTo(si){ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; streets[si].ways.forEach(wi=>{const p=ways[wi].pts; for(let k=0;k<p.length;k+=2){x0=Math.min(x0,p[k]);x1=Math.max(x1,p[k]);y0=Math.min(y0,p[k+1]);y1=Math.max(y1,p[k+1]);}});
+  const sc=Math.max(0.3,Math.min(4, Math.min(W*0.8/(x1-x0+1), H*0.4/(y1-y0+1))));
+  view={s:sc, cx:(x0+x1)/2, cy:(y0+y1)/2 + (W<760 ? H*0.22/sc : 0)}; draw(); }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ results.hidden=true; if(!$('lightbox').hidden) $('lightbox').onclick(); else closeSheet(); } });
+
+// ---------- saving ----------
+const LS='madrid-a-pie-v1';
+const encode = () => { const a=[...walked].sort((x,y)=>x-y); let p=0; return a.map(v=>{const d=(v-p).toString(36); p=v; return d;}).join(','); };
+const decode = s => { const out=new Set(); let p=0; if(s) s.split(',').forEach(d=>{ p+=parseInt(d,36); out.add(p); }); return out; };
+let ref=null, saving=false, again=false, saveT=0, updated=0;
+function payload(){ return {walked:encode(), log, updated, ms}; }
+function save(){
+  updated=Date.now();
+  try{ localStorage.setItem(LS, JSON.stringify(payload())); }catch(e){}
+  clearTimeout(saveT); saveT=setTimeout(flush, 1200);
+}
+async function flush(){
+  if(!ref) return; if(saving){ again=true; return; }  // (no account storage in the phone app)
+  saving=true; showSave(T('saving'));
+  try{ await ref.set(payload()); showSave(T('saveAcct')); }catch(e){ showSave(T('saveDev')); }
+  saving=false; if(again){ again=false; flush(); }
+}
+function showSave(t){ const el=$('save'); el.textContent=t; el.hidden=false; }
+function apply(d){ walked=decode(d.walked); log=Array.isArray(d.log)?d.log:[]; ms=(d.ms && typeof d.ms==='object')?d.ms:{}; updated=d.updated||0; buildPaths(); score(); if(reopen && !sheet.hidden) reopen(); }
+function loadLocal(){ try{ const d=JSON.parse(localStorage.getItem(LS)||'null'); if(d) apply(d); }catch(e){} }
+
+// ---------- live GPS walking (phone app) ----------
+let LIVE = null, ME = null, liveTimer = 0, lastLivePath = null;
+const LIVE_LS = 'madrid-a-pie-live';
+function livePath(){
+  if(lastLivePath && lastLivePath.n === LIVE.track.length) return lastLivePath.p;
+  const p = new Path2D(); let prev = null;
+  LIVE.track.forEach(q => { if(!prev || Math.hypot(q[0]-prev[0], q[1]-prev[1]) > 150 || q[2]-prev[2] > 120000) p.moveTo(q[0], q[1]); else p.lineTo(q[0], q[1]); prev = q; });
+  lastLivePath = {n: LIVE.track.length, p}; return p;
+}
+function meDot(){
+  const s=view.s, x=(ME.x-view.cx)*s+W/2, y=(ME.y-view.cy)*s+H/2; ctx.setTransform(dpr,0,0,dpr,0,0);
+  const r = Math.max(8, Math.min(ME.acc, 200)*s);
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fillStyle = C.sel; ctx.globalAlpha = .13; ctx.fill(); ctx.globalAlpha = 1;
+  ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI*2); ctx.fillStyle = C.sel; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke();
+}
+function persistLive(){ try{ if(LIVE) localStorage.setItem(LIVE_LS, JSON.stringify({track:LIVE.track, ids:LIVE.ids, start:LIVE.start, km:LIVE.km})); else localStorage.removeItem(LIVE_LS); }catch(e){} }
+function gpsOn(){
+  if(!('geolocation' in navigator)){ toast(T('noGps'), false); return false; }
+  if(LIVE && LIVE.watch != null) return true;
+  const id = navigator.geolocation.watchPosition(onPos, onPosErr, {enableHighAccuracy:true, maximumAge:3000, timeout:30000});
+  if(LIVE) LIVE.watch = id; return true;
+}
+function onPos(p){
+  const {latitude, longitude, accuracy} = p.coords, [x, y] = toXY(latitude, longitude);
+  ME = {x, y, acc:accuracy, t:Date.now()};
+  if(LIVE){
+    if(accuracy <= 35){ const tr = LIVE.track, q = tr[tr.length-1];
+      if(!q || Math.hypot(x-q[0], y-q[1]) >= 4){ tr.push([Math.round(x*10)/10, Math.round(y*10)/10, Date.now()]); LIVE.dirty = true; if(tr.length % 10 === 0) persistLive(); } }
+    if(LIVE.follow){ view.cx = x; view.cy = y + (!sheet.hidden && W < 760 ? H*0.34/view.s : 0); if(view.s < 1.2) view.s = 2.4; }
+    liveBar();
+  }
+  draw();
+}
+function onPosErr(e){ if(e.code === 1){ toast(T('gpsDenied'), false); if(LIVE) stopLive(false); } }
+async function wake(){ try{ if(LIVE && !LIVE.lock && 'wakeLock' in navigator && document.visibilityState === 'visible'){ LIVE.lock = await navigator.wakeLock.request('screen'); LIVE.lock.addEventListener('release', () => { if(LIVE) LIVE.lock = null; }); } }catch(e){} }
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') wake(); else persistLive(); });
+function startLive(prev){
+  LIVE = prev || {track:[], ids:[], start:Date.now(), km:0}; LIVE.follow = true; LIVE.watch = null; LIVE.dirty = true;
+  if(!gpsOn()){ LIVE = null; return; }
+  wake(); persistLive(); clearInterval(liveTimer); liveTimer = setInterval(liveMatch, 8000);
+  if(ME){ view.cx = ME.x; view.cy = ME.y; if(view.s < 1.2) view.s = 2.4; }
+  liveBar(); draw();
+}
+function liveSegs(){
+  const segs = []; let cur = [], prev = null;
+  LIVE.track.forEach(q => { if(prev && (Math.hypot(q[0]-prev[0], q[1]-prev[1]) > 150 || q[2]-prev[2] > 120000)){ if(cur.length) segs.push(cur); cur = []; } cur.push([q[0], q[1]]); prev = q; });
+  if(cur.length) segs.push(cur); return segs;
+}
+function liveMatch(){
+  if(!LIVE || !LIVE.dirty || LIVE.track.length < 2) return; LIVE.dirty = false;
+  const m = matchWays(liveSegs()), fresh = [];
+  LIVE.km = m.trackLen;
+  m.ways.forEach(wi => { const id = ways[wi].id; if(!LIVE.ids.includes(id)){ LIVE.ids.push(id); if(!walked.has(id)){ walked.add(id); fresh.push(wi); } } });
+  if(fresh.length){ buildPaths(); score(); save(); if(reopen && !sheet.hidden && sel !== null) reopen();
+    const names = [...new Set(fresh.map(wi => streets[ways[wi].street].name))]; toast('✓ '+names.slice(0,3).join(', ')+(names.length>3?' …':''), false); checkMilestones(false); }
+  persistLive(); liveBar();
+}
+function stopLive(summary=true){
+  if(!LIVE) return; liveMatch();
+  if(LIVE.watch != null) navigator.geolocation.clearWatch(LIVE.watch);
+  try{ if(LIVE.lock) LIVE.lock.release(); }catch(e){}
+  clearInterval(liveTimer);
+  const L = LIVE; LIVE = null; persistLive(); liveBar(); draw();
+  const newIds = L.ids.filter(id => !L.before || !L.before.includes(id));
+  if(L.ids.length){
+    const m = L.ids.reduce((a,id)=>{ const wi = wayById.get(id); return a + (wi===undefined ? 0 : ways[wi].len); }, 0);
+    log.unshift([L.start, T('liveWalk', dateFmt(L.start, {day:'numeric', month:'short'})), Math.round(m)]); log.sort((a,b)=>b[0]-a[0]); log = log.slice(0,400); save(); checkMilestones(false);
+  }
+  if(summary) walkSummary(L);
+}
+function walkSummary(L){
+  sel=null; selWay=null; selArea=null; WALK=null; GPX=null; reopen = () => walkSummary(L);
+  const by = new Map(); L.ids.forEach(id => { const wi = wayById.get(id); if(wi===undefined) return; const st = ways[wi].street; by.set(st, (by.get(st)||0) + ways[wi].len); });
+  const list = [...by].sort((a,b)=>b[1]-a[1]), total = [...by.values()].reduce((a,b)=>a+b, 0);
+  openSheet(T('walkDoneH'), `<p class="meta">${esc(T('walkDoneSub', km(L.km||0), by.size, km(total)))}</p>
+    ${list.length ? `<ul class="log picks">${list.map(([si,l])=>`<li><button data-si="${si}"><span>${esc(streets[si].name)}</span><time>${km(l)}</time></button></li>`).join('')}</ul>` : `<p class="help">${T('walkNothing')}</p>`}`);
+  wirePicks();
+}
+function liveBar(){
+  const bar = $('liveBar');
+  if(!LIVE){ bar.innerHTML = `<button class="btn main" id="liveGo">▶ ${T('startWalk')}</button>`; $('liveGo').onclick = () => startLive(); bar.classList.remove('on'); return; }
+  const fresh = ME && Date.now()-ME.t < 15000;
+  const status = !fresh ? T('gpsWait') : ME.acc > 35 ? T('gpsWeak', Math.round(ME.acc)) : T('liveStats', km(LIVE.km||0), new Set(LIVE.ids.map(id=>{ const wi=wayById.get(id); return wi===undefined ? -1 : ways[wi].street; })).size);
+  bar.classList.add('on');
+  bar.innerHTML = `<div><b><i class="pulse"></i>${T('walking')}</b><span>${esc(status)}</span></div><button class="btn" id="liveCenter" aria-label="${T('locate')}">◎</button><button class="btn main" id="liveStop">■ ${T('finish')}</button>`;
+  $('liveStop').onclick = () => stopLive(true);
+  $('liveCenter').onclick = () => { LIVE.follow = true; if(ME){ view.cx = ME.x; view.cy = ME.y; draw(); } };
+}
+function resumeLive(){
+  try{ const d = JSON.parse(localStorage.getItem(LIVE_LS)||'null'); if(d && Array.isArray(d.track) && Date.now()-d.start < 12*3600e3){ startLive({track:d.track, ids:d.ids||[], start:d.start, km:d.km||0}); toast(T('resumeQ'), false); } else localStorage.removeItem(LIVE_LS); }catch(e){}
+  liveBar();
+}
+$('locBtn').onclick = () => {
+  if(!('geolocation' in navigator)) return toast(T('noGps'), false);
+  if(LIVE){ LIVE.follow = true; if(ME){ view.cx = ME.x; view.cy = ME.y; draw(); } return; }
+  toast(T('gpsWait'), false);
+  navigator.geolocation.getCurrentPosition(p => { onPos(p); view.cx = ME.x; view.cy = ME.y + (!sheet.hidden && W < 760 ? H*0.34/view.s : 0); if(view.s < 1.5) view.s = 2.4; $('toast').hidden = true; draw(); }, onPosErr, {enableHighAccuracy:true, timeout:20000, maximumAge:10000});
+};
+
+// ---------- moving progress in, and backups ----------
+const b64u = { enc: bytes => { let s=''; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); },
+  dec: str => { const s = atob(str.replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from(s, c => c.charCodeAt(0)); } };
+async function inflate(str){ const ds = new DecompressionStream('deflate-raw'); const stream = new Blob([b64u.dec(str)]).stream().pipeThrough(ds); return await new Response(stream).text(); }
+function mergeIn(d){
+  const before = walked.size; decode(d.walked).forEach(id => walked.add(id));
+  const seen = new Set(log.map(e => e[0]+'|'+e[1])); (Array.isArray(d.log)?d.log:[]).forEach(e => { if(Array.isArray(e) && !seen.has(e[0]+'|'+e[1])){ log.push(e); seen.add(e[0]+'|'+e[1]); } });
+  log.sort((a,b)=>b[0]-a[0]); log = log.slice(0,400);
+  if(d.ms && typeof d.ms === 'object') Object.entries(d.ms).forEach(([k,t]) => { if(typeof t === 'number' && (!ms[k] || t < ms[k])) ms[k] = t; });
+  if(d.notes && typeof d.notes === 'object') Object.entries(d.notes).forEach(([name, e]) => { const mine = NOTES[name] || (NOTES[name] = {n:[], p:[]}); mine.n = mine.n || []; const have = new Set(mine.n.map(n=>n[0]));
+    (e.n||[]).forEach(n => { if(Array.isArray(n) && typeof n[1] === 'string' && !have.has(n[0])) mine.n.push([n[0], n[1]]); }); });
+  buildPaths(); score(); save(); saveNotes(); checkMilestones(true); if(reopen && !sheet.hidden) reopen();
+  return walked.size - before;
+}
+async function importFromHash(){
+  const m = location.hash.match(/^#import=([A-Za-z0-9_-]+)$/); if(!m) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  try{ const added = mergeIn(JSON.parse(await inflate(m[1]))); toast(T('imported', added), false); }catch(e){ console.error(e); toast(T('importBad'), false); }
+}
+function backupFile(){
+  const data = JSON.stringify({app:'madrid-a-pie', saved:Date.now(), walked:encode(), log, ms, notes:NOTES});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type:'application/json'}));
+  a.download = 'madrid-a-pie-backup-' + new Date().toISOString().slice(0,10) + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+$('restoreFile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if(!f) return;
+  try{ const d = JSON.parse(await f.text()); if(d.app !== 'madrid-a-pie') throw new Error('not ours'); mergeIn(d); toast(T('restored'), false); }catch(err){ toast(T('importBad'), false); } };
+if('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+// ---------- boot ----------
+readColors(); applyLang();
+$('status').innerHTML = `<div><b>${T('loading')}</b><span id="loadTxt">${T('fetching','0.0')}</span></div>`;
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ()=>{ readColors(); draw(); });
+new MutationObserver(()=>{ readColors(); draw(); }).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+new ResizeObserver(resize).observe(cv);
+resize();
+load().then(() => {
+  loadAreas().catch(e=>console.error(e));
+  $('status').hidden = true; fitAll(); zoomAt(W/2+(0-view.cx)*view.s, H/2+(0-view.cy)*view.s, 3.2); view.cx=0; view.cy=0; draw(); loadLocal(); score(); checkMilestones(true); showSave(T('savedPhone')); importFromHash(); resumeLive(); if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+}).catch(e => { $('status').innerHTML = `<div><b>${T('loadFail')}</b>${T('loadFailSub')}</div>`; console.error(e); });
+}
+</script>
+
+</body>
+</html>
