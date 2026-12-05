@@ -646,6 +646,7 @@ function histHtml(name, wiki){
     <p class="src">${T('sources')} ${h.src.map(([l,u])=>`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${esc(l)}</a>`).join(' · ')}</p>${c}`;
   if((HIST.covered||[]).includes(name)) return `${c}<p>${T('noStory')}</p>${more}`;
   const ds = Array.isArray(HIST.districts) && HIST.districts.length ? HIST.districts : ['Centro','Arganzuela'];
+  if(ds.length >= 21) return `${c}<p>${T('noStory')}</p>${more}`;
   return `${c}<p>${esc(T('notCovered', ds.length>1 ? ds.slice(0,-1).join(', ')+(LANG==='es'?' y ':' and ')+ds[ds.length-1] : ds[0]))}</p>${more}`;
 }
 
