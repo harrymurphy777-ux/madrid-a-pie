@@ -1,0 +1,1800 @@
+{
+"note": {
+"text": "Madrid's current map of districts and barrios comes from the division agreed by the city council on 27 March 1987, in force from 1 July 1988. Earlier divisions include those of 1863, 1902, 1955 and 1970. Later changes to individual barrios are noted where sources record them.",
+"es": "El mapa actual de distritos y barrios de Madrid procede de la división acordada por el Pleno el 27 de marzo de 1987, en vigor desde el 1 de julio de 1988. Entre las divisiones anteriores están las de 1863, 1902, 1955 y 1970. Los cambios posteriores en cada barrio se indican cuando las fuentes los recogen.",
+"src": [
+[
+"Wikipedia: Organización político-administrativa de Madrid",
+"https://es.wikipedia.org/wiki/Organizaci%C3%B3n_pol%C3%ADtico-administrativa_de_Madrid"
+]
+]
+},
+"districts": {
+"Arganzuela": {
+"origin": "Most likely from a hamlet settled by people from Arganda, called by the diminutive \"Arganzuela\"; this is the version most historians accept.",
+"text": "A rural, rather wild stretch beside the Manzanares in the Golden Age, very close to the court, and often mentioned by writers of the time.",
+"es": {
+"origin": "Lo más probable es que venga de un caserío poblado por vecinos de Arganda, llamado con el diminutivo «Arganzuela»; es la versión más aceptada por los historiadores.",
+"text": "En el Siglo de Oro era un territorio rural y algo inhóspito junto al Manzanares, muy cerca de la Corte, citado por muchos autores de la época."
+},
+"src": [
+[
+"Wikipedia: Arganzuela",
+"https://es.wikipedia.org/wiki/Arganzuela"
+]
+]
+},
+"Barajas": {
+"origin": "Named after the old town of Barajas.",
+"text": "Barajas was its own municipality until it joined Madrid on 31 March 1950; the old town is today's Casco Histórico barrio.",
+"created": "The city council agreed to create the district on 27 March 1987; its first session was held on 13 July 1988.",
+"es": {
+"origin": "Toma el nombre del antiguo municipio de Barajas.",
+"text": "Barajas fue municipio propio hasta integrarse en Madrid el 31 de marzo de 1950; el antiguo pueblo es hoy el barrio del Casco Histórico.",
+"created": "El Pleno acordó crear el distrito el 27 de marzo de 1987; la sesión constitutiva se celebró el 13 de julio de 1988."
+},
+"src": [
+[
+"Wikipedia: Barajas",
+"https://es.wikipedia.org/wiki/Barajas"
+]
+]
+},
+"Carabanchel": {
+"origin": "Named after the old towns of Carabanchel Bajo and Carabanchel Alto. Where the word itself comes from is much disputed.",
+"text": "The two Carabanchels were annexed to Madrid in 1948. It is now Madrid's most populous district.",
+"es": {
+"origin": "Toma el nombre de los antiguos municipios de Carabanchel Bajo y Carabanchel Alto. El origen del topónimo es muy discutido.",
+"text": "Los dos Carabancheles se anexionaron a Madrid en 1948. Hoy es el distrito más poblado de la capital."
+},
+"src": [
+[
+"Wikipedia: Carabanchel",
+"https://es.wikipedia.org/wiki/Carabanchel"
+]
+]
+},
+"Centro": {
+"origin": "\"Centre\": the oldest part of the city.",
+"text": "The Muslim town of Maǧrīṭ (Magerit) passed to Christian hands in 1085 and received the title of villa in 1123. Much of the old \"Madrid de los Austrias\" lies here.",
+"es": {
+"origin": "«Centro»: la zona más antigua de la ciudad.",
+"text": "La población musulmana de Maǧrīṭ (Magerit) pasó a manos cristianas en 1085 y recibió el título de villa en 1123. Aquí está buena parte del Madrid de los Austrias."
+},
+"src": [
+[
+"Wikipedia: Centro (Madrid)",
+"https://es.wikipedia.org/wiki/Centro_%28Madrid%29"
+]
+]
+},
+"Chamartín": {
+"origin": "From the old village of Chamartín de la Rosa.",
+"text": "The village belonged mostly to the Dukes of Pastrana-Infantado, who in 1880 gave land to the Jesuits for the Colegio de Nuestra Señora del Recuerdo.",
+"created": "Annexed to Madrid on 5 June 1948.",
+"es": {
+"origin": "Del antiguo pueblo de Chamartín de la Rosa.",
+"text": "El pueblo perteneció en su mayor parte a los duques de Pastrana-Infantado, que en 1880 cedieron terrenos a los jesuitas para el Colegio de Nuestra Señora del Recuerdo.",
+"created": "Anexionado a Madrid el 5 de junio de 1948."
+},
+"src": [
+[
+"Wikipedia: Chamartín",
+"https://es.wikipedia.org/wiki/Chamart%C3%ADn"
+]
+]
+},
+"Chamberí": {
+"origin": "The origin is unclear. The name first appears on Chalmandrier's map of 1761. Antonio Ponz wrote in 1782 that it was named when troops returned from the war in Italy, where they had occupied Savoy, whose capital is Chambéry. The popular story of a Napoleonic camp called \"Chambéry\" cannot be verified (legend).",
+"text": "In the Middle Ages these lands belonged to the Knights Templar.",
+"es": {
+"origin": "Origen poco claro. El nombre aparece por primera vez en el plano de Chalmandrier de 1761. Antonio Ponz escribió en 1782 que se le dio al volver las tropas de la guerra de Italia, en la que ocuparon Saboya, cuya capital es Chambéry. La extendida teoría de un campamento napoleónico llamado «Chambéry» es incomprobable (leyenda).",
+"text": "En la Edad Media estas tierras pertenecieron a la Orden del Temple."
+},
+"src": [
+[
+"Wikipedia: Chamberí",
+"https://es.wikipedia.org/wiki/Chamber%C3%AD"
+]
+]
+},
+"Ciudad Lineal": {
+"origin": "From Arturo Soria's \"linear city\" project of 1886.",
+"text": "Soria planned a long city along a transport axis (today Arturo Soria and Hermanos García Noblejas streets), with a tram and family houses with gardens. Only one segment was ever built of a plan meant to ring Madrid.",
+"es": {
+"origin": "Del proyecto de «ciudad lineal» de Arturo Soria, de 1886.",
+"text": "Soria proyectó una ciudad alargada a lo largo de un eje de transporte (hoy las calles de Arturo Soria y Hermanos García Noblejas), con tranvía y casas unifamiliares. Solo se construyó un tramo del proyecto, que debía rodear Madrid."
+},
+"src": [
+[
+"Wikipedia: Ciudad Lineal",
+"https://es.wikipedia.org/wiki/Ciudad_Lineal"
+]
+]
+},
+"Fuencarral-El Pardo": {
+"origin": "From the old town of Fuencarral and the royal site of El Pardo.",
+"text": "Both were municipalities until they were incorporated into Madrid in 1949. It is Madrid's largest district by area, much of it the Monte de El Pardo.",
+"created": "Set up in the 1970 division and kept unchanged in the 1987 one.",
+"es": {
+"origin": "De la antigua villa de Fuencarral y el real sitio de El Pardo.",
+"text": "Ambos fueron municipios hasta su incorporación a Madrid en 1949. Es el distrito más extenso de Madrid, en buena parte el monte de El Pardo.",
+"created": "Se consolidó en la división de 1970 y se mantuvo igual en la de 1987."
+},
+"src": [
+[
+"Wikipedia: Fuencarral-El Pardo",
+"https://es.wikipedia.org/wiki/Fuencarral-El_Pardo"
+]
+]
+},
+"Hortaleza": {
+"origin": "From the plentiful vegetables (hortalizas) grown here for the capital's markets.",
+"text": "The district covers the old municipality of Hortaleza and part of Canillas. Prehistoric tools have been found along the Valdebebas stream and in the old village.",
+"created": "Both towns were annexed by decrees of 1949.",
+"es": {
+"origin": "De las abundantes hortalizas que se cultivaban aquí para los mercados de la capital.",
+"text": "Comprende el antiguo municipio de Hortaleza y parte del de Canillas. Se han hallado útiles prehistóricos en el arroyo de Valdebebas y en el casco histórico.",
+"created": "Ambos se anexionaron por decretos de 1949."
+},
+"src": [
+[
+"Wikipedia: Hortaleza",
+"https://es.wikipedia.org/wiki/Hortaleza"
+]
+]
+},
+"Latina": {
+"origin": "From the popular name of the old Hospital de la Concepción, \"La Latina\", which was the nickname of its founder Beatriz Galindo, close friend of Isabella the Catholic.",
+"text": "A monument to Beatriz Galindo stands at Puerta del Ángel.",
+"created": "The name dates from Madrid's 1845 division into ten districts.",
+"es": {
+"origin": "Del nombre popular del antiguo Hospital de la Concepción, «La Latina», apodo de su fundadora Beatriz Galindo, amiga íntima de Isabel la Católica.",
+"text": "En la Puerta del Ángel hay un monumento a Beatriz Galindo.",
+"created": "El nombre procede de la división de Madrid de 1845 en diez distritos."
+},
+"src": [
+[
+"Wikipedia: Latina (Madrid)",
+"https://es.wikipedia.org/wiki/Latina_%28Madrid%29"
+]
+]
+},
+"Moncloa-Aravaca": {
+"origin": "Joins the names of Moncloa and Aravaca with a hyphen.",
+"text": "It merged barrios next to the centre, the old municipality of Aravaca and new barrios such as Valdezarza and Valdemarín.",
+"created": "First appears in the 1980s decentralisation under mayors Enrique Tierno Galván and Juan Barranco.",
+"es": {
+"origin": "Une con un guion los nombres de Moncloa y Aravaca.",
+"text": "Reunió barrios junto al centro, el antiguo municipio de Aravaca y barrios nuevos como Valdezarza y Valdemarín.",
+"created": "Aparece en la descentralización de los años ochenta, con los alcaldes Tierno Galván y Barranco."
+},
+"src": [
+[
+"Wikipedia: Moncloa-Aravaca",
+"https://es.wikipedia.org/wiki/Moncloa-Aravaca"
+]
+]
+},
+"Moratalaz": {
+"origin": "The name is first found in 1206 as \"Morat Alfaz\", in a deed for a farm.",
+"text": "Until 1959 it was country houses and sheep. In January 1957 the Urbis company bought most of the land; the district grew in the 1960s as a dormitory suburb.",
+"es": {
+"origin": "El nombre aparece por primera vez en 1206 como «Morat Alfaz», en una escritura sobre una finca.",
+"text": "Hasta 1959 eran casas de campo y rebaños. En enero de 1957 la inmobiliaria Urbis compró la mayor parte del terreno; creció en los años sesenta como barrio dormitorio."
+},
+"src": [
+[
+"Wikipedia: Moratalaz",
+"https://es.wikipedia.org/wiki/Moratalaz"
+]
+]
+},
+"Puente de Vallecas": {
+"origin": "\"Bridge of Vallecas\": an old bridge over the Abroñigal stream on the road from Vallecas to central Madrid, not today's M-30 bridge.",
+"text": "It came from the annexation of the municipality of Vallecas to Madrid. The Rayo Vallecano football club and bands like Obús and Ska-P come from here.",
+"es": {
+"origin": "«Puente de Vallecas»: un antiguo puente sobre el arroyo Abroñigal en el camino de Vallecas al centro, no el actual de la M-30.",
+"text": "Surge de la anexión del municipio de Vallecas a Madrid. De aquí son el Rayo Vallecano y grupos como Obús y Ska-P."
+},
+"src": [
+[
+"Wikipedia: Puente de Vallecas",
+"https://es.wikipedia.org/wiki/Puente_de_Vallecas"
+]
+]
+},
+"Retiro": {
+"origin": "Named after the Retiro park.",
+"es": {
+"origin": "Toma el nombre del parque del Retiro."
+},
+"src": [
+[
+"Wikipedia: Retiro (Madrid)",
+"https://es.wikipedia.org/wiki/Retiro_%28Madrid%29"
+]
+]
+},
+"Salamanca": {
+"origin": "Named after José de Salamanca y Mayol, Marquis of Salamanca, who promoted and built part of it in the 19th century.",
+"text": "Its oldest part was laid out under the Plan Castro of 1860, Madrid's first Ensanche, and it was fully built up by 1927. Today it has the city's luxury shopping area around the \"Golden Mile\".",
+"es": {
+"origin": "Debe su nombre a José de Salamanca y Mayol, marqués de Salamanca, que lo promovió y construyó en parte en el siglo XIX.",
+"text": "Su parte más antigua se ordenó con el Plan Castro de 1860, el primer ensanche, y en 1927 ya estaba urbanizado. Hoy alberga la Milla de Oro."
+},
+"src": [
+[
+"Wikipedia: Salamanca (Madrid)",
+"https://es.wikipedia.org/wiki/Salamanca_%28Madrid%29"
+]
+]
+},
+"San Blas - Canillejas": {
+"origin": "From the San Blas barrio and the old town of Canillejas.",
+"text": "Canillejas, an ancient village, was annexed by decree on 24 June 1949. In the 1987 division the district was called just San Blas.",
+"created": "Renamed San Blas-Canillejas in September 2012 to restore the old town's name.",
+"es": {
+"origin": "Del barrio de San Blas y del antiguo pueblo de Canillejas.",
+"text": "Canillejas, pueblo muy antiguo, se anexionó por decreto de 24 de junio de 1949. En la división de 1987 el distrito se llamó solo San Blas.",
+"created": "En septiembre de 2012 pasó a llamarse San Blas-Canillejas para recuperar el nombre del antiguo municipio."
+},
+"src": [
+[
+"Wikipedia: San Blas-Canillejas",
+"https://es.wikipedia.org/wiki/San_Blas-Canillejas"
+]
+]
+},
+"Tetuán": {
+"origin": "From \"Tetuán de las Victorias\", after the battle of Tetuán in the 1860 African War.",
+"text": "The victorious army camped in the Dehesa de Amaniel north of Madrid, waiting for a triumphal entry that never happened. Traders settled round the camp, which became permanent.",
+"es": {
+"origin": "De «Tetuán de las Victorias», por la batalla de Tetuán en la guerra de África de 1860.",
+"text": "El ejército vencedor acampó en la dehesa de Amaniel esperando una entrada triunfal que nunca llegó. Alrededor se instalaron comerciantes y el campamento se hizo permanente."
+},
+"src": [
+[
+"Wikipedia: Tetuán (Madrid)",
+"https://es.wikipedia.org/wiki/Tetu%C3%A1n_%28Madrid%29"
+]
+]
+},
+"Usera": {
+"origin": "From the Usera neighbourhood, on land of a farmer known as \"Tío Sordillo\", whose daughter Carmen del Río married Colonel Marcelo Usera.",
+"text": "Most of the district was part of Villaverde until Villaverde joined Madrid on 31 July 1954.",
+"created": "Created in the 1987 municipal restructuring.",
+"es": {
+"origin": "De la barriada de Usera, en terrenos del agricultor «Tío Sordillo», cuya hija Carmen del Río se casó con el coronel Marcelo Usera.",
+"text": "La mayor parte del distrito perteneció a Villaverde hasta su integración en Madrid el 31 de julio de 1954.",
+"created": "Creado en la reestructuración municipal de 1987."
+},
+"src": [
+[
+"Wikipedia: Usera",
+"https://es.wikipedia.org/wiki/Usera"
+]
+]
+},
+"Vicálvaro": {
+"origin": "From the old town of Vicálvaro; the origin of the word itself is not known for certain.",
+"text": "In 1854 Vicálvaro saw General O'Donnell's military uprising, the \"Vicalvarada\". The town ceased to be a municipality in 1950.",
+"created": "Annexed to Madrid in 1951.",
+"es": {
+"origin": "Del antiguo pueblo de Vicálvaro; el origen del topónimo no se conoce con seguridad.",
+"text": "En 1854 fue escenario del levantamiento de O'Donnell, la «Vicalvarada». Dejó de ser municipio en 1950.",
+"created": "Anexionado a Madrid en 1951."
+},
+"src": [
+[
+"Wikipedia: Vicálvaro",
+"https://es.wikipedia.org/wiki/Vic%C3%A1lvaro"
+]
+]
+},
+"Villa de Vallecas": {
+"origin": "\"Town of Vallecas\", the old village of Vallecas.",
+"text": "Vallecas was an independent municipality until its annexation by decree of 10 November 1950. Until 1988 it was a barrio of the Mediodía district.",
+"created": "Created in the 1987 division, when Mediodía disappeared.",
+"es": {
+"origin": "«Villa de Vallecas», el antiguo pueblo de Vallecas.",
+"text": "Vallecas fue municipio independiente hasta su anexión por decreto de 10 de noviembre de 1950. Hasta 1988 fue barrio del distrito de Mediodía.",
+"created": "Creado en la división de 1987, al desaparecer Mediodía."
+},
+"src": [
+[
+"Wikipedia: Villa de Vallecas",
+"https://es.wikipedia.org/wiki/Villa_de_Vallecas"
+]
+]
+},
+"Villaverde": {
+"origin": "From the old town of Villaverde, which grew from a settlement called Vado de Santiago el Verde.",
+"text": "Its origins go back to the conquest of Madrid by Alfonso VI in 1085, helped by the Order of Santiago.",
+"created": "The last municipality absorbed by Madrid, on 31 July 1954.",
+"es": {
+"origin": "Del antiguo pueblo de Villaverde, surgido del núcleo llamado Vado de Santiago el Verde.",
+"text": "Sus orígenes se remontan a la conquista de Madrid por Alfonso VI en 1085, con ayuda de la Orden de Santiago.",
+"created": "Último municipio absorbido por Madrid, el 31 de julio de 1954."
+},
+"src": [
+[
+"Wikipedia: Villaverde",
+"https://es.wikipedia.org/wiki/Villaverde"
+]
+]
+}
+},
+"barrios": {
+"Abrantes": {
+"origin": "Shares its name with its main street, Avenida de Abrantes.",
+"es": {
+"origin": "Su nombre coincide con su vía principal, la avenida de Abrantes."
+},
+"src": [
+[
+"Wikipedia: Abrantes (Madrid)",
+"https://es.wikipedia.org/wiki/Abrantes_%28Madrid%29"
+]
+]
+},
+"Adelfas": {
+"origin": "Named after the street of the same name that ran through it.",
+"text": "The newest-built barrio of Retiro.",
+"es": {
+"origin": "Se atribuye a la calle homónima que lo vertebraba.",
+"text": "El barrio con la arquitectura más nueva del distrito."
+},
+"src": [
+[
+"Wikipedia: Adelfas",
+"https://es.wikipedia.org/wiki/Adelfas"
+]
+]
+},
+"Aeropuerto": {
+"origin": "\"Airport\": it covers the land around Madrid-Barajas airport.",
+"text": "It includes the village of Los Berrocales del Jarama.",
+"created": "Its boundaries were redrawn by the city council on 29 June 2021.",
+"es": {
+"origin": "«Aeropuerto»: abarca el territorio alrededor del aeropuerto de Madrid-Barajas.",
+"text": "Incluye el núcleo de Los Berrocales del Jarama.",
+"created": "El 29 de junio de 2021 el Pleno aprobó una nueva delimitación."
+},
+"src": [
+[
+"Wikipedia: Aeropuerto (Madrid)",
+"https://es.wikipedia.org/wiki/Aeropuerto_%28Madrid%29"
+]
+]
+},
+"Alameda de Osuna": {
+"origin": "From the old village of La Alameda.",
+"text": "Its origin is tied to the Castle of the Zapatas on a small hill overlooking the Jarama. By 1579 the village had its own church of Saint Catherine.",
+"es": {
+"origin": "Del antiguo pueblo de La Alameda.",
+"text": "Su origen está unido al castillo de los Zapata, sobre un promontorio que dominaba hasta el Jarama. En 1579 la villa ya tenía iglesia de Santa Catalina."
+},
+"src": [
+[
+"Wikipedia: Alameda de Osuna",
+"https://es.wikipedia.org/wiki/Alameda_de_Osuna"
+]
+]
+},
+"Almenara": {
+"text": "In the early 20th century writers mentioned a \"barrio de la Almenara\" near Bellas Vistas and Tetuán.",
+"es": {
+"text": "A principios del siglo XX se citaba un «barrio de la Almenara» junto a Bellas Vistas y Tetuán."
+},
+"src": [
+[
+"Wikipedia: Almenara (Madrid)",
+"https://es.wikipedia.org/wiki/Almenara_%28Madrid%29"
+]
+]
+},
+"Almendrales": {
+"origin": "From the Colonia de los Almendrales.",
+"text": "The colony was begun in 1941 to house working families arriving in Madrid, with homes, a chapel, a clinic and schools. Almendrales Alto followed in 1958.",
+"es": {
+"origin": "De la Colonia de los Almendrales.",
+"text": "La colonia se inició en 1941 para alojar a familias trabajadoras, con viviendas, capilla, centro médico y escuelas. Almendrales Alto surgió en 1958."
+},
+"src": [
+[
+"Wikipedia: Almendrales",
+"https://es.wikipedia.org/wiki/Almendrales"
+]
+]
+},
+"Aluche": {
+"origin": "From the Luche stream, a tributary of the Manzanares that watered the area's farms.",
+"text": "The railway from Goya station to Almorox ran nearby until 1 July 1970. Until 1970 Aluche belonged to Carabanchel Alto.",
+"es": {
+"origin": "Del arroyo Luche, afluente del Manzanares que regaba sus huertas.",
+"text": "Cerca pasaba el tren de la estación de Goya a Almorox, que dejó de funcionar el 1 de julio de 1970."
+},
+"src": [
+[
+"Wikipedia: Aluche",
+"https://es.wikipedia.org/wiki/Aluche"
+]
+]
+},
+"Apóstol Santiago": {
+"origin": "Saint James the Apostle; locally it is better known as Manoteras.",
+"es": {
+"origin": "El apóstol Santiago; popularmente se conoce como Manoteras."
+},
+"src": [
+[
+"Wikipedia: Apóstol Santiago (Madrid)",
+"https://es.wikipedia.org/wiki/Ap%C3%B3stol_Santiago_%28Madrid%29"
+]
+]
+},
+"Arapiles": {
+"origin": "Commemorates the battle of Arapiles (Salamanca) of 1812.",
+"es": {
+"origin": "Conmemora la batalla de los Arapiles de 1812."
+},
+"src": [
+[
+"Wikipedia: Arapiles (Madrid)",
+"https://es.wikipedia.org/wiki/Arapiles_%28Madrid%29"
+]
+]
+},
+"Aravaca": {
+"origin": "From the old village of Aravaca.",
+"text": "During the Civil War the front ran through Aravaca and the Casa de Campo.",
+"es": {
+"origin": "Del antiguo pueblo de Aravaca.",
+"text": "En la Guerra Civil fue escenario de duros combates, como la Casa de Campo."
+},
+"src": [
+[
+"Wikipedia: Aravaca",
+"https://es.wikipedia.org/wiki/Aravaca"
+]
+]
+},
+"Argüelles": {
+"origin": "Named after Agustín Argüelles, the Asturian politician.",
+"text": "The first blocks and streets were laid out in 1855, and plots went on sale from 1859.",
+"es": {
+"origin": "Lleva el nombre de Agustín Argüelles, político asturiano.",
+"text": "Las primeras manzanas se trazaron en 1855 y los solares se vendieron desde 1859."
+},
+"src": [
+[
+"Wikipedia: Argüelles (Madrid)",
+"https://es.wikipedia.org/wiki/Arg%C3%BCelles_%28Madrid%29"
+]
+]
+},
+"Atalaya": {
+"text": "The smallest administrative barrio in Madrid (about 25 hectares). The Club Stella pool, opened in 1947, became a symbol of 1960s social life.",
+"es": {
+"text": "El barrio administrativo más pequeño de Madrid (unas 25 ha). La piscina Club Stella, inaugurada en 1947, fue un símbolo de la vida social de los sesenta."
+},
+"src": [
+[
+"Wikipedia: Atalaya (Madrid)",
+"https://es.wikipedia.org/wiki/Atalaya_%28Madrid%29"
+]
+]
+},
+"Atocha": {
+"text": "Home to Atocha station, Spain's most important railway station.",
+"es": {
+"text": "Aquí está la estación de Atocha, la más importante de España."
+},
+"src": [
+[
+"Wikipedia: Atocha (Madrid)",
+"https://es.wikipedia.org/wiki/Atocha_%28Madrid%29"
+]
+]
+},
+"Bellas Vistas": {
+"text": "Grew from the 1860 African War camp in the Dehesa de Amaniel that became Tetuán de las Victorias.",
+"es": {
+"text": "Surgió del campamento de la guerra de África de 1860 en la dehesa de Amaniel, origen de Tetuán de las Victorias."
+},
+"src": [
+[
+"Wikipedia: Bellas Vistas",
+"https://es.wikipedia.org/wiki/Bellas_Vistas"
+]
+]
+},
+"Berruguete": {
+"origin": "Named after Calle de Berruguete, in honour of the sculptor Alonso Berruguete.",
+"es": {
+"origin": "Por la calle de Berruguete, en honor del escultor Alonso Berruguete."
+},
+"src": [
+[
+"Wikipedia: Berruguete (Madrid)",
+"https://es.wikipedia.org/wiki/Berruguete_%28Madrid%29"
+]
+]
+},
+"Buenavista": {
+"text": "The old municipality of Carabanchel Alto, joined to Madrid in 1948, became the Buenavista barrio. An urban expansion plan for some 35,000 more residents began in 1997.",
+"es": {
+"text": "El antiguo municipio de Carabanchel Alto, unido a Madrid en 1948, pasó a llamarse barrio de Buenavista. En 1997 comenzó un plan de ampliación para unos 35.000 vecinos más."
+},
+"src": [
+[
+"Wikipedia: Buenavista (Madrid)",
+"https://es.wikipedia.org/wiki/Buenavista_%28Madrid%29"
+]
+]
+},
+"Butarque": {
+"text": "Near the Manzanares, with notable archaeological and natural areas. The second-largest barrio of Villaverde.",
+"es": {
+"text": "Junto al Manzanares, con importantes zonas arqueológicas y naturales."
+},
+"src": [
+[
+"Wikipedia: Butarque",
+"https://es.wikipedia.org/wiki/Butarque"
+]
+]
+},
+"Campamento": {
+"origin": "\"Camp\": named after the military barracks here, now disused and being redeveloped (Operación Campamento).",
+"es": {
+"origin": "«Campamento»: por los cuarteles militares, hoy en desuso y en recalificación."
+},
+"src": [
+[
+"Wikipedia: Campamento (Madrid)",
+"https://es.wikipedia.org/wiki/Campamento_%28Madrid%29"
+]
+]
+},
+"Canillas": {
+"origin": "From the old municipality of Canillas. The name may come from the Arabic plural of qanat, the water channels brought to Spain by the Arabs (Óliver Asín).",
+"text": "The annexation was approved by decree on 17 August 1949; Canillas finally joined Madrid on 30 March 1950.",
+"es": {
+"origin": "Del antiguo municipio de Canillas. El topónimo podría venir del plural de qanat, los canales de agua introducidos por los árabes (Óliver Asín).",
+"text": "La anexión se aprobó por decreto de 17 de agosto de 1949 y se hizo efectiva el 30 de marzo de 1950."
+},
+"src": [
+[
+"Wikipedia: Canillas (municipio)",
+"https://es.wikipedia.org/wiki/Canillas_%28municipio%29"
+]
+]
+},
+"Canillejas": {
+"origin": "From the old town of Canillejas.",
+"text": "One of the oldest villages in the Madrid region, noted for its wheat. It belonged to the Alcalá de Henares judicial district until annexation.",
+"created": "Annexed to Madrid by decree of 24 June 1949.",
+"es": {
+"origin": "Del antiguo pueblo de Canillejas.",
+"text": "Uno de los pueblos más antiguos de la región, conocido por su trigo. Perteneció al partido judicial de Alcalá de Henares.",
+"created": "Anexionado a Madrid por decreto de 24 de junio de 1949."
+},
+"src": [
+[
+"Wikipedia: Canillejas",
+"https://es.wikipedia.org/wiki/Canillejas"
+]
+]
+},
+"Casa de Campo": {
+"origin": "From the Casa de Campo park.",
+"es": {
+"origin": "Del parque de la Casa de Campo."
+},
+"src": [
+[
+"Wikipedia: Casa de Campo (Madrid)",
+"https://es.wikipedia.org/wiki/Casa_de_Campo_%28Madrid%29"
+]
+]
+},
+"Casco Histórico de Barajas": {
+"origin": "\"Historic quarter of Barajas\": the old town of Barajas.",
+"text": "It follows the layout of the original municipality.",
+"es": {
+"origin": "«Casco Histórico de Barajas»: la antigua villa de Barajas.",
+"text": "Corresponde al trazado del municipio original."
+},
+"src": [
+[
+"Wikipedia: Casco Histórico de Barajas",
+"https://es.wikipedia.org/wiki/Casco_Hist%C3%B3rico_de_Barajas"
+]
+]
+},
+"Casco Histórico de Vallecas": {
+"origin": "\"Historic quarter of Vallecas\": the old village of Vallecas.",
+"es": {
+"origin": "«Casco Histórico de Vallecas»: el casco antiguo del pueblo de Vallecas."
+},
+"src": [
+[
+"Wikipedia: Casco Histórico de Vallecas",
+"https://es.wikipedia.org/wiki/Casco_Hist%C3%B3rico_de_Vallecas"
+]
+]
+},
+"Casco Histórico de Vicálvaro": {
+"origin": "\"Historic quarter of Vicálvaro\": the old village of Vicálvaro.",
+"text": "It also includes the San Juan, Mil Viviendas, Las Cruces and Anillo Verde neighbourhoods.",
+"es": {
+"origin": "«Casco Histórico de Vicálvaro»: el casco antiguo del pueblo de Vicálvaro.",
+"text": "Incluye también San Juan, Mil Viviendas, Las Cruces y Anillo Verde."
+},
+"src": [
+[
+"Wikipedia: Casco Histórico de Vicálvaro",
+"https://es.wikipedia.org/wiki/Casco_Hist%C3%B3rico_de_Vic%C3%A1lvaro"
+]
+]
+},
+"Castellana": {
+"origin": "Named after one of its boundary streets, the Paseo de la Castellana.",
+"es": {
+"origin": "Debe su nombre al paseo de la Castellana, uno de sus límites."
+},
+"src": [
+[
+"Wikipedia: Castellana (Madrid)",
+"https://es.wikipedia.org/wiki/Castellana_%28Madrid%29"
+]
+]
+},
+"Castilla": {
+"origin": "Named in honour of the historic region of Castile; its centre is Plaza de Castilla.",
+"text": "Building began in the late 1950s.",
+"es": {
+"origin": "En honor de la región histórica de Castilla; su centro es la plaza de Castilla.",
+"text": "Se urbanizó desde finales de los años cincuenta."
+},
+"src": [
+[
+"Wikipedia: Castilla (Madrid)",
+"https://es.wikipedia.org/wiki/Castilla_%28Madrid%29"
+]
+]
+},
+"Castillejos": {
+"text": "Its land once belonged to the Barrio de las Victorias and the municipality of Chamartín de la Rosa.",
+"es": {
+"text": "Antiguamente perteneció al barrio de las Victorias y al municipio de Chamartín de la Rosa."
+},
+"src": [
+[
+"Wikipedia: Castillejos (Madrid)",
+"https://es.wikipedia.org/wiki/Castillejos_%28Madrid%29"
+]
+]
+},
+"Chopera": {
+"origin": "\"Poplar grove\".",
+"text": "It lies between two of the old tree-lined avenues that led from today's Glorieta de Carlos V towards the river, on what was the Dehesa de la Arganzuela pasture.",
+"es": {
+"origin": "«La Chopera».",
+"text": "Está entre dos de los antiguos paseos arbolados que salían de la actual glorieta de Carlos V hacia el río, en la antigua dehesa de la Arganzuela."
+},
+"src": [
+[
+"Wikipedia: Chopera (Madrid)",
+"https://es.wikipedia.org/wiki/Chopera_%28Madrid%29"
+]
+]
+},
+"Ciudad Jardín": {
+"origin": "\"Garden City\".",
+"text": "Historically part of the Prosperidad suburb, founded in 1862; it joined Madrid with Chamartín de la Rosa in 1955.",
+"created": "A 1987 municipal decree split Prosperidad in two, with López de Hoyos as the boundary.",
+"es": {
+"origin": "«Ciudad Jardín».",
+"text": "Históricamente formó parte del suburbio de la Prosperidad, nacido en 1862; pasó a Madrid con Chamartín de la Rosa en 1955.",
+"created": "Un decreto municipal de 1987 dividió la Prosperidad en dos, con López de Hoyos como límite."
+},
+"src": [
+[
+"Wikipedia: Ciudad Jardín (Madrid)",
+"https://es.wikipedia.org/wiki/Ciudad_Jard%C3%ADn_%28Madrid%29"
+]
+]
+},
+"Ciudad Universitaria": {
+"origin": "\"University City\": home to several universities.",
+"text": "On 17 May 1927, largely at the urging of King Alfonso XIII, a board was set up to bring the university's scattered faculties together on one campus.",
+"es": {
+"origin": "«Ciudad Universitaria»: alberga varias universidades.",
+"text": "El 17 de mayo de 1927, a instancias de Alfonso XIII, se constituyó la Junta para reunir en un campus las facultades dispersas."
+},
+"src": [
+[
+"Wikipedia: Ciudad Universitaria (Madrid)",
+"https://es.wikipedia.org/wiki/Ciudad_Universitaria_%28Madrid%29"
+]
+]
+},
+"Comillas": {
+"text": "Before the Civil War, in 1935, a famous rally by Manuel Azaña was held on land of today's Comillas park. It was built up in the 1940s on land of Carabanchel Bajo.",
+"es": {
+"text": "En 1935, en los terrenos del actual parque de Comillas, se celebró un histórico mitin de Manuel Azaña. Se urbanizó en los años cuarenta en terrenos de Carabanchel Bajo."
+},
+"src": [
+[
+"Wikipedia: Comillas (Madrid)",
+"https://es.wikipedia.org/wiki/Comillas_%28Madrid%29"
+]
+]
+},
+"Corralejos": {
+"origin": "Also known as Coronales.",
+"es": {
+"origin": "También conocido como Coronales."
+},
+"src": [
+[
+"Wikipedia: Corralejos",
+"https://es.wikipedia.org/wiki/Corralejos"
+]
+]
+},
+"Cortes": {
+"origin": "Named after the Congress of Deputies, the lower house of the Cortes, which is here.",
+"text": "It includes the Barrio de las Letras, also called Huertas after the old market gardens of the Prado.",
+"es": {
+"origin": "Por el Congreso de los Diputados, que está en el barrio.",
+"text": "Incluye el barrio de las Letras o Huertas, por las antiguas huertas del Prado."
+},
+"src": [
+[
+"Wikipedia: Cortes (Madrid)",
+"https://es.wikipedia.org/wiki/Cortes_%28Madrid%29"
+]
+]
+},
+"Costillares": {
+"origin": "Better known as Pinar de Chamartín.",
+"text": "Built in the 1970s with tall residential towers of up to 22 floors.",
+"es": {
+"origin": "Más conocido como Pinar de Chamartín.",
+"text": "Se construyó en los años setenta con grandes torres de hasta veintidós pisos."
+},
+"src": [
+[
+"Wikipedia: Costillares (Madrid)",
+"https://es.wikipedia.org/wiki/Costillares_%28Madrid%29"
+]
+]
+},
+"Cuatro Caminos": {
+"origin": "Named after the Cuatro Caminos roundabout, a major Madrid road junction.",
+"es": {
+"origin": "Por la glorieta de Cuatro Caminos, gran nudo de comunicaciones."
+},
+"src": [
+[
+"Wikipedia: Cuatro Caminos (Madrid)",
+"https://es.wikipedia.org/wiki/Cuatro_Caminos_%28Madrid%29"
+]
+]
+},
+"Delicias": {
+"origin": "From the old Paseo de las Delicias, named after the place it led to, the \"Delicias del río\" beside the Manzanares canal.",
+"es": {
+"origin": "Del antiguo paseo de las Delicias, que tomó el nombre del lugar al que conducía, las «Delicias del río», junto al canal del Manzanares."
+},
+"src": [
+[
+"Wikipedia: Delicias (Madrid)",
+"https://es.wikipedia.org/wiki/Delicias_%28Madrid%29"
+]
+]
+},
+"El Cañaveral": {
+"origin": "Originally the name of the housing development.",
+"created": "Created as a barrio in 2017; before that it was part of Casco Histórico de Vicálvaro.",
+"es": {
+"origin": "Era el nombre del desarrollo urbanístico.",
+"created": "Creado en 2017; antes formaba parte del Casco Histórico de Vicálvaro."
+},
+"src": [
+[
+"Wikipedia: El Cañaveral",
+"https://es.wikipedia.org/wiki/El_Ca%C3%B1averal"
+]
+]
+},
+"El Goloso": {
+"origin": "Named after the El Goloso military base.",
+"es": {
+"origin": "Por la base militar de El Goloso."
+},
+"src": [
+[
+"Wikipedia: El Goloso (Madrid)",
+"https://es.wikipedia.org/wiki/El_Goloso_%28Madrid%29"
+]
+]
+},
+"El Pardo": {
+"origin": "From the royal site of El Pardo.",
+"text": "Home of the Royal Palace of El Pardo, residence of kings up to Alfonso XIII and later of the dictator Franco, and of the Zarzuela Palace. Alfonso XII died here on 25 November 1885.",
+"created": "Its own municipality until 1950, when it was annexed to Madrid.",
+"es": {
+"origin": "Del real sitio de El Pardo.",
+"text": "Alberga el Palacio Real de El Pardo, residencia de los reyes hasta Alfonso XIII y luego de Franco, y el Palacio de la Zarzuela. Alfonso XII murió aquí el 25 de noviembre de 1885.",
+"created": "Municipio propio hasta 1950, cuando se anexionó a Madrid."
+},
+"src": [
+[
+"Wikipedia: El Pardo (Madrid)",
+"https://es.wikipedia.org/wiki/El_Pardo_%28Madrid%29"
+]
+]
+},
+"El Plantío": {
+"text": "The colony was founded in 1909 on land given to the Railwaymen's Society, thanks to a halt opened in 1906.",
+"es": {
+"text": "La colonia se creó en 1909 en terrenos cedidos a la Sociedad de Ferroviarios, gracias a un apeadero abierto en 1906."
+},
+"src": [
+[
+"Wikipedia: El Plantío",
+"https://es.wikipedia.org/wiki/El_Plant%C3%ADo"
+]
+]
+},
+"El Viso": {
+"origin": "From the historic colony built in 1933–1936 by architect Rafael Bergamín.",
+"text": "Built under the 1925 Cheap Housing Law near the old Castellana racecourse; today it is the wealthiest barrio in Spain by income.",
+"es": {
+"origin": "De la colonia histórica construida en 1933-1936 por Rafael Bergamín.",
+"text": "Se levantó al amparo de la Ley de Casas Económicas de 1925, cerca del hipódromo de la Castellana; hoy es el barrio de mayor renta de España."
+},
+"src": [
+[
+"Wikipedia: El Viso (Madrid)",
+"https://es.wikipedia.org/wiki/El_Viso_%28Madrid%29"
+]
+]
+},
+"Embajadores": {
+"text": "It includes the Lavapiés area. The second-largest barrio of the Centro district.",
+"es": {
+"text": "Incluye la zona de Lavapiés. Es el segundo barrio más extenso del distrito Centro."
+},
+"src": [
+[
+"Wikipedia: Embajadores (Madrid)",
+"https://es.wikipedia.org/wiki/Embajadores_%28Madrid%29"
+]
+]
+},
+"Ensanche de Vallecas": {
+"origin": "\"Vallecas extension\", also called PAU de Vallecas.",
+"text": "Planned in the 1990s to expand the city; the first residents arrived in November 2006.",
+"created": "Officially recognised as a barrio in 2017.",
+"es": {
+"origin": "«Ensanche de Vallecas», también llamado PAU de Vallecas.",
+"text": "Planteado en los noventa para ampliar la ciudad; los primeros vecinos llegaron en noviembre de 2006.",
+"created": "Reconocido administrativamente en 2017."
+},
+"src": [
+[
+"Wikipedia: Ensanche de Vallecas",
+"https://es.wikipedia.org/wiki/Ensanche_de_Vallecas"
+]
+]
+},
+"Entrevías": {
+"origin": "\"Between the tracks\": it is largely surrounded by railway lines that form its borders.",
+"es": {
+"origin": "«Entre vías»: está en buena parte rodeado por las vías del tren, que forman sus límites."
+},
+"src": [
+[
+"Wikipedia: Entrevías",
+"https://es.wikipedia.org/wiki/Entrev%C3%ADas"
+]
+]
+},
+"Estrella": {
+"origin": "Named after the La Estrella insurance company, which owned the land.",
+"es": {
+"origin": "Debe su nombre a la compañía de seguros La Estrella, propietaria de los terrenos."
+},
+"src": [
+[
+"Wikipedia: Estrella (Madrid)",
+"https://es.wikipedia.org/wiki/Estrella_%28Madrid%29"
+]
+]
+},
+"Fuente del Berro": {
+"origin": "\"Watercress spring\".",
+"text": "It contains the Colonia de Fuente del Berro, small houses built in the early 20th century for the middle class.",
+"es": {
+"origin": "«Fuente del Berro».",
+"text": "Incluye la Colonia de Fuente del Berro, chalés de principios del siglo XX para la clase media."
+},
+"src": [
+[
+"Wikipedia: Fuente del Berro",
+"https://es.wikipedia.org/wiki/Fuente_del_Berro"
+]
+]
+},
+"Gaztambide": {
+"text": "It grew from the northern Ensanche of the 1860 Plan Castro. It includes Secundino Zuazo's Casa de las Flores (1931), named for its balcony planters.",
+"es": {
+"text": "Nació del Ensanche Norte del Plan Castro de 1860. Aquí está la Casa de las Flores de Zuazo (1931), llamada así por sus jardineras."
+},
+"src": [
+[
+"Wikipedia: Gaztambide (Madrid)",
+"https://es.wikipedia.org/wiki/Gaztambide_%28Madrid%29"
+]
+]
+},
+"Goya": {
+"text": "It includes the Palacio de los Deportes and the Royal Mint.",
+"es": {
+"text": "Incluye el Palacio de los Deportes y la Real Casa de la Moneda."
+},
+"src": [
+[
+"Wikipedia: Goya (Madrid)",
+"https://es.wikipedia.org/wiki/Goya_%28Madrid%29"
+]
+]
+},
+"Guindalera": {
+"origin": "Probably from a popular cherry orchard (guindos) watered by the Abroñigal stream.",
+"text": "It began to fill in the mid-19th century as a satellite of the Ensanche; the first houses went up between 1874 and 1900.",
+"es": {
+"origin": "Probablemente de un huerto de guindos regado por el arroyo Abroñigal.",
+"text": "Empezó a poblarse a mediados del siglo XIX junto al Ensanche; las primeras casas son de 1874-1900."
+},
+"src": [
+[
+"Wikipedia: La Guindalera",
+"https://es.wikipedia.org/wiki/La_Guindalera"
+]
+]
+},
+"Hispanoamérica": {
+"origin": "\"Spanish America\".",
+"text": "It was part of Chamartín de la Rosa and was formed by three small settlements before being built up from the mid-1970s.",
+"es": {
+"origin": "«Hispanoamérica».",
+"text": "Perteneció a Chamartín de la Rosa; eran tres pequeños núcleos hasta su urbanización desde mediados de los setenta."
+},
+"src": [
+[
+"Wikipedia: Hispanoamérica (Madrid)",
+"https://es.wikipedia.org/wiki/Hispanoam%C3%A9rica_%28Madrid%29"
+]
+]
+},
+"Ibiza": {
+"origin": "From Calle de Ibiza; the area paid tribute to the Balearic Islands with streets named after Mallorca, Menorca and Ibiza.",
+"text": "Most of its streets keep the names registered on 21 July 1880.",
+"es": {
+"origin": "De la calle de Ibiza; la zona homenajeaba al archipiélago balear con calles dedicadas a Mallorca, Menorca e Ibiza.",
+"text": "La mayoría de sus calles conservan los nombres registrados el 21 de julio de 1880."
+},
+"src": [
+[
+"Wikipedia: Ibiza (Madrid)",
+"https://es.wikipedia.org/wiki/Ibiza_%28Madrid%29"
+]
+]
+},
+"Imperial": {
+"origin": "From the old \"imperial\" avenues (paseos imperiales), already called that in early documents according to Pedro de Répide.",
+"es": {
+"origin": "De los antiguos «paseos imperiales», así llamados ya en documentos antiguos según Pedro de Répide."
+},
+"src": [
+[
+"Wikipedia: Imperial (Madrid)",
+"https://es.wikipedia.org/wiki/Imperial_%28Madrid%29"
+]
+]
+},
+"Jerónimos": {
+"origin": "Named after the Jerónimos church.",
+"text": "Built from 1865 on land of the vanished Buen Retiro palace sold by Isabella II. Part of the \"Paisaje de la Luz\" World Heritage Site since 25 July 2021.",
+"es": {
+"origin": "Por la iglesia de los Jerónimos.",
+"text": "Se creó desde 1865 en terrenos del desaparecido palacio del Buen Retiro vendidos por Isabel II. Forma parte del Paisaje de la Luz, Patrimonio Mundial desde el 25 de julio de 2021."
+},
+"src": [
+[
+"Wikipedia: Jerónimos (Madrid)",
+"https://es.wikipedia.org/wiki/Jer%C3%B3nimos_%28Madrid%29"
+]
+]
+},
+"Justicia": {
+"origin": "\"Justice\": it has historically housed the Supreme Court and the Court of Auditors.",
+"text": "It includes Chueca, Madrid's gay neighbourhood since the mid-1990s, and Salesas.",
+"es": {
+"origin": "«Justicia»: históricamente ha acogido el Tribunal Supremo y el Tribunal de Cuentas.",
+"text": "Incluye Chueca, barrio gay de Madrid desde mediados de los noventa, y Salesas."
+},
+"src": [
+[
+"Wikipedia: Justicia (Madrid)",
+"https://es.wikipedia.org/wiki/Justicia_%28Madrid%29"
+]
+]
+},
+"La Paz": {
+"origin": "Named after La Paz hospital at one end of it.",
+"es": {
+"origin": "Por el hospital La Paz, situado en un extremo."
+},
+"src": [
+[
+"Wikipedia: La Paz (Madrid)",
+"https://es.wikipedia.org/wiki/La_Paz_%28Madrid%29"
+]
+]
+},
+"Las Acacias": {
+"origin": "From the old tree-lined avenues, some named after their trees, like the Paseo de las Acacias.",
+"es": {
+"origin": "De los antiguos paseos arbolados, algunos llamados por sus árboles, como el de las Acacias."
+},
+"src": [
+[
+"Wikipedia: Acacias (Madrid)",
+"https://es.wikipedia.org/wiki/Acacias_%28Madrid%29"
+]
+]
+},
+"Las Águilas": {
+"text": "The first homes were finished in the 1960s, for young couples who could buy a new home.",
+"es": {
+"text": "Las primeras viviendas se acabaron en los años sesenta, para parejas jóvenes con capacidad de compra."
+},
+"src": [
+[
+"Wikipedia: Las Águilas",
+"https://es.wikipedia.org/wiki/Las_%C3%81guilas"
+]
+]
+},
+"Legazpi": {
+"origin": "Named after the conquistador Miguel López de Legazpi.",
+"text": "From 1860, with the circular railway and later the Delicias station (1880), it filled with factories and warehouses. The Princesa bridge, opened by Alfonso XIII in 1909, crossed the river here.",
+"es": {
+"origin": "Debe su nombre al conquistador Miguel López de Legazpi.",
+"text": "Desde 1860, con el ferrocarril de circunvalación y la estación de Delicias (1880), se llenó de fábricas y almacenes. El puente de la Princesa, inaugurado por Alfonso XIII en 1909, cruzaba aquí el río."
+},
+"src": [
+[
+"Wikipedia: Legazpi (Madrid)",
+"https://es.wikipedia.org/wiki/Legazpi_%28Madrid%29"
+]
+]
+},
+"Lista": {
+"origin": "Named after Alberto Lista, Sevillian intellectual.",
+"text": "The smallest barrio of Salamanca, triangular because of the diagonal of Francisco Silvela.",
+"es": {
+"origin": "Por Alberto Lista, intelectual sevillano.",
+"text": "El más pequeño de Salamanca, triangular por la diagonal de Francisco Silvela."
+},
+"src": [
+[
+"Wikipedia: Lista (Madrid)",
+"https://es.wikipedia.org/wiki/Lista_%28Madrid%29"
+]
+]
+},
+"Los Rosales": {
+"text": "It includes the residential area of Villaverde Bajo.",
+"es": {
+"text": "Incluye la zona residencial de Villaverde Bajo."
+},
+"src": [
+[
+"Wikipedia: Los Rosales (Madrid)",
+"https://es.wikipedia.org/wiki/Los_Rosales_%28Madrid%29"
+]
+]
+},
+"Los Ángeles": {
+"origin": "Popularly \"Ciudad de los Ángeles\". The name was chosen in a public competition in 1958, after the nearby Cerro de los Ángeles.",
+"text": "Since 1983 most of its streets are named after Spanish zarzuelas.",
+"es": {
+"origin": "Popularmente «Ciudad de los Ángeles», nombre elegido en un concurso en 1958 por la cercanía del Cerro de los Ángeles.",
+"text": "Desde 1983 la mayoría de sus calles llevan títulos de zarzuelas."
+},
+"src": [
+[
+"Wikipedia: Los Ángeles (Madrid)",
+"https://es.wikipedia.org/wiki/Los_%C3%81ngeles_%28Madrid%29"
+]
+]
+},
+"Lucero": {
+"text": "After the war it grew with state-built housing for workers mostly from the south and south-east of Spain.",
+"es": {
+"text": "En la posguerra creció con viviendas del Estado para trabajadores del sur y sureste de España."
+},
+"src": [
+[
+"Wikipedia: Lucero (Madrid)",
+"https://es.wikipedia.org/wiki/Lucero_%28Madrid%29"
+]
+]
+},
+"Marroquina": {
+"origin": "Apparently a small stream that flowed into the Media Legua stream, marked on an 1862 map.",
+"text": "Building began in the 1960s.",
+"es": {
+"origin": "Al parecer un pequeño arroyo que desembocaba en el de la Media Legua, que aparece en un mapa de 1862.",
+"text": "Su urbanización se remonta a los años sesenta."
+},
+"src": [
+[
+"Wikipedia: Marroquina",
+"https://es.wikipedia.org/wiki/Marroquina"
+]
+]
+},
+"Mirasierra": {
+"origin": "\"Look at the mountains\": from the mountain views from its higher parts.",
+"text": "Founded as Colonia Mirasierra in 1950. Developer José Banús used over 2,000 prisoners on its construction from 1954 to 1970.",
+"es": {
+"origin": "«Mira sierra»: por las vistas de la sierra desde sus zonas altas.",
+"text": "Fundado como Colonia Mirasierra en 1950. José Banús empleó a más de 2.000 presos en su construcción entre 1954 y 1970."
+},
+"src": [
+[
+"Wikipedia: Mirasierra",
+"https://es.wikipedia.org/wiki/Mirasierra"
+]
+]
+},
+"Moscardó": {
+"origin": "Named in the 1940s after the soldier José Moscardó; it was originally the \"Salud y Ahorro\" colony.",
+"text": "The colony was planned in 1929 and built in the 1930s. In 2015 the district board proposed renaming it \"Salud y Ahorro\", but this was never carried out.",
+"es": {
+"origin": "Recibió en los años cuarenta el nombre del militar José Moscardó; antes era la colonia «Salud y Ahorro».",
+"text": "La colonia se proyectó en 1929 y se construyó en los años treinta. En 2015 la junta de distrito propuso llamarlo «Salud y Ahorro», pero no se llevó a cabo."
+},
+"src": [
+[
+"Wikipedia: Moscardó (Madrid)",
+"https://es.wikipedia.org/wiki/Moscard%C3%B3_%28Madrid%29"
+]
+]
+},
+"Niño Jesús": {
+"origin": "From the old Niño Jesús station, terminus of the Tajuña railway.",
+"text": "When the line's start moved to Vicálvaro in 1964, the railway land was freed and built over with flats.",
+"es": {
+"origin": "De la antigua estación de Niño Jesús, cabecera del ferrocarril del Tajuña.",
+"text": "Cuando en 1964 el inicio de la línea se trasladó a Vicálvaro, los terrenos se liberaron y se llenaron de viviendas."
+},
+"src": [
+[
+"Wikipedia: Niño Jesús (Madrid)",
+"https://es.wikipedia.org/wiki/Ni%C3%B1o_Jes%C3%BAs_%28Madrid%29"
+]
+]
+},
+"Nueva España": {
+"origin": "\"New Spain\".",
+"es": {
+"origin": "«Nueva España»."
+},
+"src": [
+[
+"Wikipedia: Nueva España (Madrid)",
+"https://es.wikipedia.org/wiki/Nueva_Espa%C3%B1a_%28Madrid%29"
+]
+]
+},
+"Numancia": {
+"origin": "From the old Numancia colony.",
+"text": "After a bridge was built over the Abroñigal in the late 19th century, colonies such as Doña Carlota, Picazo and Numancia grew up; the last gave the barrio its name.",
+"es": {
+"origin": "De la antigua colonia de Numancia.",
+"text": "Tras construirse un puente sobre el Abroñigal a finales del siglo XIX surgieron colonias como Doña Carlota, Picazo o Numancia, que dio nombre al barrio."
+},
+"src": [
+[
+"Wikipedia: Numancia (Madrid)",
+"https://es.wikipedia.org/wiki/Numancia_%28Madrid%29"
+]
+]
+},
+"Orcasitas": {
+"origin": "From the Orcasitas family, who owned most of the land.",
+"text": "Migrant workers settled here in 1940–1960. A long neighbourhood campaign won a Supreme Court ruling in 1977 that let residents shape the area's rebuilding.",
+"es": {
+"origin": "De la familia Orcasitas, propietaria de la mayor parte de los terrenos.",
+"text": "Entre 1940 y 1960 se asentaron inmigrantes. Tras una larga lucha vecinal, el Supremo les dio la razón en 1977 para dirigir la remodelación."
+},
+"src": [
+[
+"Wikipedia: Orcasitas",
+"https://es.wikipedia.org/wiki/Orcasitas"
+]
+]
+},
+"Orcasur": {
+"text": "Most of its streets are named after towns in the province of Granada.",
+"es": {
+"text": "La mayoría de sus calles llevan nombres de pueblos de Granada."
+},
+"src": [
+[
+"Wikipedia: Orcasur",
+"https://es.wikipedia.org/wiki/Orcasur"
+]
+]
+},
+"Pacífico": {
+"origin": "Named after Calle del Pacífico, the main street running through it.",
+"text": "Its old barracks (today the Daoiz y Velarde sports centre) made it a hot spot during the Civil War.",
+"es": {
+"origin": "De la calle del Pacífico, su vía principal.",
+"text": "Sus antiguos cuarteles (hoy polideportivo Daoiz y Velarde) lo convirtieron en un punto caliente en la Guerra Civil."
+},
+"src": [
+[
+"Wikipedia: Pacífico (Madrid)",
+"https://es.wikipedia.org/wiki/Pac%C3%ADfico_%28Madrid%29"
+]
+]
+},
+"Palacio": {
+"origin": "\"Palace\": it contains the Royal Palace.",
+"text": "The largest barrio of Centro, with the Teatro Real, the old Moorish quarter, the Plaza de la Villa and much of the Madrid of the Habsburgs.",
+"es": {
+"origin": "«Palacio»: aquí está el Palacio Real.",
+"text": "El mayor barrio de Centro, con el Teatro Real, la antigua morería, la plaza de la Villa y parte del Madrid de los Austrias."
+},
+"src": [
+[
+"Wikipedia: Palacio (Madrid)",
+"https://es.wikipedia.org/wiki/Palacio_%28Madrid%29"
+]
+]
+},
+"Palomas": {
+"origin": "Named after the Colonia Palomas, one of its colonies.",
+"text": "Popularly called \"La Piovera\" after another colony. It began in the 1930s as holiday homes with small gardens, and belonged to Canillejas until 1949.",
+"created": "Moved from Canillejas to the Hortaleza district in the 1987 restructuring.",
+"es": {
+"origin": "Por la Colonia Palomas, una de sus colonias.",
+"text": "Popularmente «La Piovera». Nació en los años treinta como colonia de recreo y perteneció a Canillejas hasta 1949.",
+"created": "En la reestructuración de 1987 pasó al distrito de Hortaleza."
+},
+"src": [
+[
+"Wikipedia: Palomas (Madrid)",
+"https://es.wikipedia.org/wiki/Palomas_%28Madrid%29"
+]
+]
+},
+"Palomeras Sureste": {
+"origin": "\"South-east Palomeras\", from its position in the south-east of the district.",
+"es": {
+"origin": "«Palomeras Sureste», por ocupar el sureste del distrito."
+},
+"src": [
+[
+"Wikipedia: Palomeras Sureste",
+"https://es.wikipedia.org/wiki/Palomeras_Sureste"
+]
+]
+},
+"Palos de la Frontera": {
+"origin": "From the metro station, opened in 1947 as \"Palos de Moguer\", which took its name from the street. The original name mixed up the neighbouring towns of Palos de la Frontera and Moguer.",
+"text": "The street layout goes back to the 1860 Plan Castro. The station was later renamed correctly, but the barrio kept the old name for a time.",
+"created": "The barrio's boundaries date from 1971.",
+"es": {
+"origin": "De la estación de metro, inaugurada en 1947 como «Palos de Moguer», que a su vez tomó el nombre de la calle. El nombre original confundía los pueblos vecinos de Palos de la Frontera y Moguer.",
+"text": "El trazado viene del Plan Castro de 1860. La estación se rebautizó después correctamente.",
+"created": "Su delimitación data de 1971."
+},
+"src": [
+[
+"Wikipedia: Palos de la Frontera (Madrid)",
+"https://es.wikipedia.org/wiki/Palos_de_la_Frontera_%28Madrid%29"
+]
+]
+},
+"Pavones": {
+"text": "It houses the Moratalaz district offices and the main Mormon temple in Europe, finished on 15 September 1998.",
+"es": {
+"text": "Alberga la Junta Municipal de Moratalaz y el principal templo mormón de Europa, terminado el 15 de septiembre de 1998."
+},
+"src": [
+[
+"Wikipedia: Pavones",
+"https://es.wikipedia.org/wiki/Pavones"
+]
+]
+},
+"Pilar": {
+"origin": "Developer José Banús named it after his wife, Pilar Calvo.",
+"text": "Built from the early 1960s with modest subsidised flats for workers arriving from rural Spain, on land that had belonged to the Jesuits.",
+"es": {
+"origin": "El promotor José Banús le puso el nombre de su esposa, Pilar Calvo.",
+"text": "Se construyó desde principios de los sesenta con pisos modestos para la inmigración obrera, en terrenos que habían sido de los jesuitas."
+},
+"src": [
+[
+"Wikipedia: El Pilar (Madrid)",
+"https://es.wikipedia.org/wiki/El_Pilar_%28Madrid%29"
+]
+]
+},
+"Pinar del Rey": {
+"origin": "\"King's pine wood\": originally home to one of the finest pine woods around Madrid.",
+"text": "It includes the old village of Hortaleza.",
+"es": {
+"origin": "«Pinar del Rey»: en sus orígenes albergaba uno de los pinares más frondosos de los alrededores de Madrid.",
+"text": "Incluye el casco antiguo de Hortaleza."
+},
+"src": [
+[
+"Wikipedia: Pinar del Rey (Madrid)",
+"https://es.wikipedia.org/wiki/Pinar_del_Rey_%28Madrid%29"
+]
+]
+},
+"Piovera": {
+"origin": "From an old estate, the Quinta or Finca de la Piovera.",
+"text": "Earlier it was called Portugalete Panderón, after its owner, the Marquis of Portugalete.",
+"es": {
+"origin": "De una antigua propiedad, la Quinta o Finca de la Piovera.",
+"text": "Antes se llamó Portugalete Panderón, por su propietario, el marqués de Portugalete."
+},
+"src": [
+[
+"Wikipedia: Piovera (Madrid)",
+"https://es.wikipedia.org/wiki/Piovera_%28Madrid%29"
+]
+]
+},
+"Portazgo": {
+"origin": "\"Toll\".",
+"text": "Unlike other parts of Vallecas, it had few people before the 20th century.",
+"es": {
+"origin": "«Portazgo».",
+"text": "A diferencia de otras zonas de Vallecas, apenas tuvo población antes del siglo XX."
+},
+"src": [
+[
+"Wikipedia: Portazgo (Madrid)",
+"https://es.wikipedia.org/wiki/Portazgo_%28Madrid%29"
+]
+]
+},
+"Pradolongo": {
+"origin": "\"Long meadow\".",
+"es": {
+"origin": "«Prado largo»."
+},
+"src": [
+[
+"Wikipedia: Pradolongo (Madrid)",
+"https://es.wikipedia.org/wiki/Pradolongo_%28Madrid%29"
+]
+]
+},
+"Prosperidad": {
+"origin": "Named after Próspero Soynard, who bought and divided the original estates in 1862.",
+"text": "The plots were bought by migrant workers. It joined the Buenavista district in 1898 and Chamartín in 1955.",
+"created": "Split from Ciudad Jardín by a 1987 municipal decree.",
+"es": {
+"origin": "Debe su nombre a Próspero Soynard, que compró y parceló las fincas originales en 1862.",
+"text": "Las compraron obreros inmigrantes. En 1898 pasó al distrito de Buenavista y en 1955 al de Chamartín.",
+"created": "Un decreto de 1987 la separó de Ciudad Jardín."
+},
+"src": [
+[
+"Wikipedia: Prosperidad (Madrid)",
+"https://es.wikipedia.org/wiki/Prosperidad_%28Madrid%29"
+]
+]
+},
+"Pueblo Nuevo": {
+"origin": "\"New Village\".",
+"text": "Until 1951 the area was part of Canillejas and Vicálvaro. Calle de Alcalá here was then the Aragon road.",
+"es": {
+"origin": "«Pueblo Nuevo».",
+"text": "Hasta 1951 formaba parte de Canillejas y Vicálvaro. La calle de Alcalá era entonces la carretera de Aragón."
+},
+"src": [
+[
+"Wikipedia: Pueblo Nuevo (Madrid)",
+"https://es.wikipedia.org/wiki/Pueblo_Nuevo_%28Madrid%29"
+]
+]
+},
+"Puerta Bonita": {
+"origin": "\"Pretty Gate\".",
+"text": "Its population multiplied with subsidised housing in the 1950s.",
+"es": {
+"origin": "«Puerta Bonita».",
+"text": "En los años cincuenta se multiplicó su población con viviendas de protección oficial."
+},
+"src": [
+[
+"Wikipedia: Puerta Bonita (Madrid)",
+"https://es.wikipedia.org/wiki/Puerta_Bonita_%28Madrid%29"
+]
+]
+},
+"Puerta del Ángel": {
+"origin": "\"Angel's Gate\".",
+"text": "Goya station was built in 1882–1883 on the site of Goya's country house, the Quinta del Sordo, to connect Madrid with towns to the west.",
+"es": {
+"origin": "«Puerta del Ángel».",
+"text": "En 1882-1883 se construyó la estación de Goya sobre la Quinta del Sordo para unir Madrid con los pueblos del oeste."
+},
+"src": [
+[
+"Wikipedia: Puerta del Ángel (Madrid)",
+"https://es.wikipedia.org/wiki/Puerta_del_%C3%81ngel_%28Madrid%29"
+]
+]
+},
+"Recoletos": {
+"origin": "From the Paseo de Recoletos on its western edge.",
+"text": "It holds the National Library and the National Archaeological Museum.",
+"es": {
+"origin": "Del paseo de Recoletos, su límite oeste.",
+"text": "Aquí están la Biblioteca Nacional y el Museo Arqueológico Nacional."
+},
+"src": [
+[
+"Wikipedia: Recoletos (Madrid)",
+"https://es.wikipedia.org/wiki/Recoletos_%28Madrid%29"
+]
+]
+},
+"Rejas": {
+"text": "Its people first lived in the west of the barrio, in the so-called Ciudad Pegaso.",
+"es": {
+"text": "La población se concentró al principio en la llamada Ciudad Pegaso."
+},
+"src": [
+[
+"Wikipedia: Rejas (Madrid)",
+"https://es.wikipedia.org/wiki/Rejas_%28Madrid%29"
+]
+]
+},
+"Rosas": {
+"origin": "From the Las Rosas development (the eastern Ensanche of San Blas).",
+"text": "It contains the Las Musas colony and the Metropolitano stadium.",
+"es": {
+"origin": "Del ámbito de Las Rosas (Ensanche Este de San Blas).",
+"text": "Incluye la colonia de Las Musas y el Estadio Metropolitano."
+},
+"src": [
+[
+"Wikipedia: Rosas (Madrid)",
+"https://es.wikipedia.org/wiki/Rosas_%28Madrid%29"
+]
+]
+},
+"Ríos Rosas": {
+"origin": "Named after its main street, which honours the politician Antonio de los Ríos Rosas.",
+"text": "Originally semi-rural, it filled with homes for the middle classes and civil servants.",
+"es": {
+"origin": "De la calle que lo vertebra, dedicada al político Antonio de los Ríos Rosas.",
+"text": "Inicialmente semirrural, se llenó de viviendas para clases medias y funcionarios."
+},
+"src": [
+[
+"Wikipedia: Ríos Rosas (Madrid)",
+"https://es.wikipedia.org/wiki/R%C3%ADos_Rosas_%28Madrid%29"
+]
+]
+},
+"Salvador": {
+"origin": "Better known as El Salvador.",
+"text": "It contains the Quinta de los Molinos park, which became public in 1980.",
+"es": {
+"origin": "Más conocido como El Salvador.",
+"text": "Incluye el parque de la Quinta de los Molinos, de titularidad pública desde 1980."
+},
+"src": [
+[
+"Wikipedia: Salvador (Madrid)",
+"https://es.wikipedia.org/wiki/Salvador_%28Madrid%29"
+]
+]
+},
+"San Cristóbal": {
+"origin": "Full name San Cristóbal de los Ángeles.",
+"es": {
+"origin": "Nombre completo: San Cristóbal de los Ángeles."
+},
+"src": [
+[
+"Wikipedia: San Cristóbal (Madrid)",
+"https://es.wikipedia.org/wiki/San_Crist%C3%B3bal_%28Madrid%29"
+]
+]
+},
+"San Diego": {
+"origin": "Named after Avenida de San Diego, one of its main streets.",
+"text": "Together with Numancia, part of the original core of Puente de Vallecas.",
+"es": {
+"origin": "Toma su nombre de la avenida de San Diego.",
+"text": "Con Numancia, forma parte del núcleo original del Puente de Vallecas."
+},
+"src": [
+[
+"Wikipedia: San Diego (Madrid)",
+"https://es.wikipedia.org/wiki/San_Diego_%28Madrid%29"
+]
+]
+},
+"San Fermín": {
+"text": "The Alfonso XIII colony, built in 1929–1930 under the Cheap Houses scheme, was destroyed in the Civil War; new homes were built on the site in 1946.",
+"created": "Part of the municipality of Villaverde until 31 July 1954.",
+"es": {
+"text": "La colonia Alfonso XIII, construida en 1929-1930, fue destruida en la Guerra Civil; en 1946 se levantaron nuevas viviendas.",
+"created": "Perteneció al municipio de Villaverde hasta el 31 de julio de 1954."
+},
+"src": [
+[
+"Wikipedia: San Fermín (Madrid)",
+"https://es.wikipedia.org/wiki/San_Ferm%C3%ADn_%28Madrid%29"
+]
+]
+},
+"San Isidro": {
+"origin": "Named after the Pradera de San Isidro, where Madrid's patron saint's festival is held every year.",
+"es": {
+"origin": "Por la pradera de San Isidro, donde se celebra cada año la fiesta del patrón de Madrid."
+},
+"src": [
+[
+"Wikipedia: San Isidro (Madrid)",
+"https://es.wikipedia.org/wiki/San_Isidro_%28Madrid%29"
+]
+]
+},
+"San Juan Bautista": {
+"origin": "Saint John the Baptist.",
+"text": "Built up in the early 1960s.",
+"es": {
+"origin": "San Juan Bautista.",
+"text": "Se urbanizó a principios de los años sesenta."
+},
+"src": [
+[
+"Wikipedia: San Juan Bautista (Madrid)",
+"https://es.wikipedia.org/wiki/San_Juan_Bautista_%28Madrid%29"
+]
+]
+},
+"San Pascual": {
+"origin": "Saint Paschal.",
+"text": "Part of the municipality of Canillas until 1949.",
+"es": {
+"origin": "San Pascual.",
+"text": "Perteneció al término de Canillas hasta 1949."
+},
+"src": [
+[
+"Wikipedia: San Pascual (Madrid)",
+"https://es.wikipedia.org/wiki/San_Pascual_%28Madrid%29"
+]
+]
+},
+"Santa Eugenia": {
+"origin": "Saint Eugenia; long called Ciudad Residencial Santa Eugenia.",
+"text": "Begun in 1970 as a private development. All its streets are named after villages in Burgos, because the builders came from there.",
+"es": {
+"origin": "Santa Eugenia; durante años, Ciudad Residencial Santa Eugenia.",
+"text": "Nació en 1970 como urbanización privada. Sus calles llevan nombres de pueblos de Burgos, por el origen de sus constructores."
+},
+"src": [
+[
+"Wikipedia: Santa Eugenia (Madrid)",
+"https://es.wikipedia.org/wiki/Santa_Eugenia_%28Madrid%29"
+]
+]
+},
+"Sol": {
+"origin": "From the Puerta del Sol.",
+"text": "It contains the regional government building and kilometre zero of Spain's six radial roads.",
+"es": {
+"origin": "De la Puerta del Sol.",
+"text": "Aquí están la sede del Gobierno regional y el kilómetro cero de las carreteras radiales."
+},
+"src": [
+[
+"Wikipedia: Sol (Madrid)",
+"https://es.wikipedia.org/wiki/Sol_%28Madrid%29"
+]
+]
+},
+"Timón": {
+"text": "Streets in its oldest part start with the letter A; the newer part has streets named after Spanish beaches.",
+"created": "Its boundaries were redrawn by the city council on 29 June 2021.",
+"es": {
+"text": "Las calles más antiguas empiezan por la letra A; las del ensanche llevan nombres de playas españolas.",
+"created": "El 29 de junio de 2021 el Pleno aprobó su nueva delimitación."
+},
+"src": [
+[
+"Wikipedia: Timón (Madrid)",
+"https://es.wikipedia.org/wiki/Tim%C3%B3n_%28Madrid%29"
+]
+]
+},
+"Trafalgar": {
+"origin": "Named after the naval battle of Trafalgar (1805).",
+"text": "Its street names have many military and naval references.",
+"es": {
+"origin": "Por la batalla naval de Trafalgar (1805).",
+"text": "Su callejero tiene muchas referencias militares y marinas."
+},
+"src": [
+[
+"Wikipedia: Trafalgar (Madrid)",
+"https://es.wikipedia.org/wiki/Trafalgar_%28Madrid%29"
+]
+]
+},
+"Universidad": {
+"origin": "Named after the old University of Madrid building on Calle de San Bernardo. Originally called the Maravillas barrio, after a Carmelite convent.",
+"text": "It is associated with the Malasaña area.",
+"es": {
+"origin": "Por la antigua sede de la Universidad en la calle de San Bernardo. En origen se llamó barrio de Maravillas, por un convento de carmelitas.",
+"text": "Se asocia con la zona de Malasaña."
+},
+"src": [
+[
+"Wikipedia: Universidad (Madrid)",
+"https://es.wikipedia.org/wiki/Universidad_%28Madrid%29"
+]
+]
+},
+"Valdebernardo": {
+"created": "Became a barrio in 1995, when the city redrew the district's internal boundaries.",
+"es": {
+"created": "Constituido como barrio en 1995, tras cambiar la delimitación interna del distrito."
+},
+"src": [
+[
+"Wikipedia: Valdebernardo",
+"https://es.wikipedia.org/wiki/Valdebernardo"
+]
+]
+},
+"Valdefuentes": {
+"text": "It covers Sanchinarro, Valdebebas, Virgen del Cortijo, Las Cárcavas and Encinar de los Reyes.",
+"es": {
+"text": "Abarca Sanchinarro, Valdebebas, Virgen del Cortijo, Las Cárcavas y el Encinar de los Reyes."
+},
+"src": [
+[
+"Wikipedia: Valdefuentes (Madrid)",
+"https://es.wikipedia.org/wiki/Valdefuentes_%28Madrid%29"
+]
+]
+},
+"Valderrivas": {
+"origin": "Named after the Portland Valderrivas cement works.",
+"created": "Became a barrio in 2017.",
+"es": {
+"origin": "Por la fábrica cementera Portland Valderrivas.",
+"created": "Constituido como barrio en 2017."
+},
+"src": [
+[
+"Wikipedia: Valderrivas",
+"https://es.wikipedia.org/wiki/Valderrivas"
+]
+]
+},
+"Vallehermoso": {
+"origin": "\"Beautiful valley\".",
+"text": "It has the most green space and sports facilities in Chamberí, and the Colonia Metropolitana.",
+"es": {
+"origin": "«Valle hermoso».",
+"text": "Es el barrio con más zonas verdes de Chamberí e incluye la Colonia Metropolitana."
+},
+"src": [
+[
+"Wikipedia: Vallehermoso (Madrid)",
+"https://es.wikipedia.org/wiki/Vallehermoso_%28Madrid%29"
+]
+]
+},
+"Valverde": {
+"text": "It includes the old village of Fuencarral and areas such as Tres Olivos and Las Tablas.",
+"es": {
+"text": "Incluye el barrio de Fuencarral, Tres Olivos y Las Tablas."
+},
+"src": [
+[
+"Wikipedia: Valverde (Madrid)",
+"https://es.wikipedia.org/wiki/Valverde_%28Madrid%29"
+]
+]
+},
+"Ventas": {
+"text": "Despite the name, the Las Ventas bullring is not here but in La Guindalera, just across the bridge.",
+"es": {
+"text": "Pese al nombre, la plaza de toros de Las Ventas no está aquí sino en La Guindalera."
+},
+"src": [
+[
+"Wikipedia: Ventas (Madrid)",
+"https://es.wikipedia.org/wiki/Ventas_%28Madrid%29"
+]
+]
+},
+"Villaverde Alto, Casco Histórico de Villaverde": {
+"origin": "The old village of Villaverde.",
+"text": "Called Villaverde Alto from 1954, as opposed to Villaverde Bajo by the railway works.",
+"created": "In the district division it was named San Andrés; the city council approved the current name in October 2017.",
+"es": {
+"origin": "El casco antiguo del pueblo de Villaverde.",
+"text": "Desde 1954 se llamó Villaverde Alto, frente a Villaverde Bajo.",
+"created": "En la división de distritos se llamó San Andrés; el Pleno aprobó el nombre actual en octubre de 2017."
+},
+"src": [
+[
+"Wikipedia: Villaverde Alto, Casco Histórico de Villaverde",
+"https://es.wikipedia.org/wiki/Villaverde_Alto%2C_Casco_Hist%C3%B3rico_de_Villaverde"
+]
+]
+},
+"Vista Alegre": {
+"origin": "\"Cheerful view\".",
+"text": "The most populous barrio of Carabanchel.",
+"es": {
+"origin": "«Vista Alegre».",
+"text": "El barrio más poblado de Carabanchel."
+},
+"src": [
+[
+"Wikipedia: Vista Alegre (Madrid)",
+"https://es.wikipedia.org/wiki/Vista_Alegre_%28Madrid%29"
+]
+]
+},
+"Zofío": {
+"text": "It replaced flats on the Cerro del Basurero (now Olof Palme park), torn down after residents campaigned. The area was the Usera front during the defence of Madrid.",
+"created": "The current barrio has stood since 1982.",
+"es": {
+"text": "Sustituyó a pisos del Cerro del Basurero (hoy parque Olof Palme), derribados tras la movilización vecinal. Fue el frente de Usera en la defensa de Madrid.",
+"created": "En pie desde 1982."
+},
+"src": [
+[
+"Wikipedia: Zofío",
+"https://es.wikipedia.org/wiki/Zof%C3%ADo"
+]
+]
+}
+}
+}

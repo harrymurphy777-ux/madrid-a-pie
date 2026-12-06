@@ -131,6 +131,8 @@ a.btn[aria-disabled]{opacity:.6;pointer-events:none}
 .hist .story{color:var(--ink);font-size:16px;margin:0 0 8px}
 .hist .origin{color:var(--ink);font-size:15px;background:var(--bg);border-radius:8px;padding:8px 10px;margin:6px 0 10px}
 .hist .note{font-size:14px;font-style:italic}
+.dhist{margin:10px 0}
+.dhist summary{cursor:pointer;font-weight:600;color:var(--sel);padding:4px 0}
 .hist .src{font-size:13px;margin-top:8px}
 .hist .council{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
 .hist .council p{font-size:15px;margin:0 0 4px;color:var(--ink)}
@@ -215,6 +217,7 @@ en: {
   noteOSM:'Name origin from OpenStreetMap and Wikidata, not from a source about the street itself.', noteWiki:'Name origin is a match on the name in Wikipedia, not from a source about the street itself.',
   cSince:y=>`On the city's official street register under this name since ${y}.`, cOld:'Earlier official names: ', cChanged:'changed in ', cRec:'City records:', src:'Source:',
   yourMadrid:'Your Madrid so far', ofLength:'of street length', ofKm:t=>`of ${t} km`, streetsDone:t=>`of ${t} streets done`, nothingYet:'Nothing marked yet. Tap any street on the map, then “Mark whole street walked”.',
+  aboutB:n=>`About ${n}`, aboutD:n=>`About the ${n} district`, createdL:'Created:', noAreaStory:'No sourced story about this name yet.',
   appH:'Phone app with live GPS', appHelp:'The phone app follows you as you walk and marks streets by itself. This link copies your progress and notes into it (photos stay here).', appOpen:'Open the phone app with my progress ↗', appWait:'Preparing your link…',
   tipStretch:'Tip: on a long street like Calle de Alcalá, tap the part you walked and use “Mark just this stretch”.', byDistrict:'By district', tapBarrio:'Tap a district to see its barrios, and a barrio to see what’s left to walk there.',
   barrioIn:(d,l)=>`Barrio in ${d} · ${l} of streets`, ofX:n=>`of ${n} walked`, walkedHere:'walked here', leftH:n=>`Still to walk in ${n}`, leftNone:'You’ve walked every street here. ¡Enhorabuena!', tapArea:'Tap a street to mark it. Use ▦ to switch between district and barrio borders.', toWalk:l=>`${l} to walk`, partly:'partly walked',
@@ -255,6 +258,7 @@ es: {
   noteOSM:'Origen del nombre según OpenStreetMap y Wikidata, no según una fuente sobre la propia calle.', noteWiki:'Origen del nombre por coincidencia con el nombre en Wikipedia, no según una fuente sobre la propia calle.',
   cSince:y=>`Figura con este nombre en el callejero oficial desde ${y}.`, cOld:'Nombres oficiales anteriores: ', cChanged:'cambió en ', cRec:'Registro municipal:', src:'Fuente:',
   yourMadrid:'Tu Madrid hasta ahora', ofLength:'de la longitud de calles', ofKm:t=>`de ${t} km`, streetsDone:t=>`de ${t} calles completas`, nothingYet:'Aún no has marcado nada. Toca una calle del mapa y luego «Marcar la calle entera».',
+  aboutB:n=>`Sobre ${n}`, aboutD:n=>`Sobre el distrito de ${n}`, createdL:'Creación:', noAreaStory:'Aún no hay una historia con fuentes sobre este nombre.',
   appH:'App para el móvil con GPS en directo', appHelp:'La app del móvil te sigue mientras caminas y marca las calles sola. Este enlace copia tu progreso y tus notas en ella (las fotos se quedan aquí).', appOpen:'Abrir la app del móvil con mi progreso ↗', appWait:'Preparando tu enlace…',
   tipStretch:'Consejo: en una calle larga como la de Alcalá, toca la parte que recorriste y usa «Marcar solo este tramo».', byDistrict:'Por distrito', tapBarrio:'Toca un distrito para ver sus barrios, y un barrio para ver lo que te queda por recorrer.',
   barrioIn:(d,l)=>`Barrio de ${d} · ${l} de calles`, ofX:n=>`de ${n} recorrido`, walkedHere:'recorridos aquí', leftH:n=>`Te queda por recorrer en ${n}`, leftNone:'Has recorrido todas las calles de aquí. ¡Enhorabuena!', tapArea:'Toca una calle para marcarla. Usa ▦ para alternar entre límites de distritos y de barrios.', toWalk:l=>`faltan ${l}`, partly:'recorrida en parte',
@@ -612,10 +616,27 @@ function showArea(bi, fly){
   openSheet(B.n, `<p class="meta">${esc(T('barrioIn', D.n, km(B.len)))}</p>
     <div class="stats"><div><b>${pctTxt(pct(B))}</b><span>${esc(T('ofX', B.n))}</span></div><div><b>${km(B.wlen)}</b><span>${T('walkedHere')}</span></div><div><b>${pctTxt(pct(D))}</b><span>${esc(T('ofX', D.n))}</span></div></div>
     <div class="bar"><i style="width:${Math.min(100,pct(B)).toFixed(1)}%"></i></div>
+    ${areaHist(B.n, D.n)}
     <h3 class="sub">${esc(T('leftH', B.n))}</h3>
     ${left.length ? leftRows(left.slice(0,40), e=>T('toWalk', km(e.left))) : `<p class="help">${T('leftNone')}</p>`}
     <p class="help">${T('tapArea')}</p>`);
   wirePicks(); draw();
+}
+let AHIST = null;
+fetch('history_areas.json').then(r=>r.json()).then(d => { AHIST = d; if(selArea !== null && reopen && !sheet.hidden) reopen(); }).catch(()=>{ AHIST = {districts:{}, barrios:{}}; });
+function areaBlock(h){
+  if(!h) return `<p>${T('noAreaStory')}</p>`;
+  const es = LANG==='es' && h.es, o = es ? h.es.origin : h.origin, t = es ? h.es.text : h.text, c = es ? h.es.created : h.created;
+  return `${o?`<p class="origin"><b>${T('nameL')}</b> ${esc(o)}</p>`:''}${t?`<p class="story">${esc(t)}</p>`:''}${c?`<p><b>${T('createdL')}</b> ${esc(c)}</p>`:''}
+    ${(h.src||[]).length?`<p class="src">${T('sources')} ${h.src.map(([l,u])=>`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${esc(l)}</a>`).join(' · ')}</p>`:''}`;
+}
+function areaHist(bn, dn){
+  if(!AHIST) return '';
+  const b = (AHIST.barrios||{})[bn], d = (AHIST.districts||{})[dn], n = AHIST.note;
+  if(!b && !d) return '';
+  return `<div class="hist"><h3>${esc(T('aboutB', bn))}</h3>${areaBlock(b)}
+    ${d?`<details class="dhist"><summary>${esc(T('aboutD', dn))}</summary>${areaBlock(d)}</details>`:''}
+    ${n?`<p class="note">${esc(LANG==='es' && n.es ? n.es : n.text)}${(n.src||[]).length?` <a href="${esc(safeUrl(n.src[0][1]))}" target="_blank" rel="noopener">↗</a>`:''}</p>`:''}</div>`;
 }
 function areasList(){
   if(!AREAS) return '';
