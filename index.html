@@ -18,7 +18,7 @@
    COLOUR pale plaster ground, graphite streets, Madrid crimson for walked, tile blue for the selected street
    TYPE Archivo 800 for the name and the big percentage, Inter for text
    LAYOUT one screen: slim header with the % counter, map fills, bottom sheet for the chosen street */
-:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#121418);--panel:light-dark(#ffffff,#1c1f25);--ink:light-dark(#16171a,#eef0f3);--mute:light-dark(#5d6168,#a2a8b2);--line:light-dark(#dcd8d0,#2c313a);--street:light-dark(#a9a49a,#4a505c);--major:light-dark(#7c776d,#6b7280);--walk:light-dark(#c8102e,#ff4d5e);--sel:light-dark(#1f5fbf,#6aa8ff);--edge:light-dark(#cfc9be,#2a2f38);--area:light-dark(#6a4c9c,#b9a2ee)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#121418);--panel:light-dark(#ffffff,#1c1f25);--ink:light-dark(#16171a,#eef0f3);--mute:light-dark(#5d6168,#a2a8b2);--line:light-dark(#dcd8d0,#2c313a);--street:light-dark(#a9a49a,#4a505c);--major:light-dark(#7c776d,#6b7280);--walk:light-dark(#c8102e,#ff4d5e);--sel:light-dark(#1f5fbf,#6aa8ff);--edge:light-dark(#cfc9be,#2a2f38);--area:light-dark(#6a4c9c,#b9a2ee);--park:light-dark(#dfe8d2,#1b2a1f);--water:light-dark(#cfe0ee,#16273a)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -137,6 +137,16 @@ a.btn[aria-disabled]{opacity:.6;pointer-events:none}
 .why p{margin:0;color:var(--ink);font-size:16px}
 .why.who{border-left-color:var(--sel)}
 .why.who h4{color:var(--sel)}
+.why.fam{border-left-color:var(--area)}
+.why.fam h4{color:var(--area)}
+.hist h3{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hist h3 .link{font:600 14px Inter,system-ui,sans-serif}
+#sotd{position:absolute;left:max(12px,env(safe-area-inset-left,0px));right:max(68px,calc(56px + env(safe-area-inset-right,0px)));top:12px;z-index:5;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--walk);border-radius:12px;padding:10px 10px 10px 12px;box-shadow:0 6px 20px rgb(0 0 0/.15);display:flex;gap:8px;align-items:center}
+#sotd div{flex:1;line-height:1.3}
+#sotd small{display:block;color:var(--mute);font-size:13px}
+#sotd .btn{flex:0 0 auto;min-height:38px;padding:4px 12px}
+.sotdcard{background:var(--bg);border-radius:12px;padding:10px 12px;margin:4px 0 6px}
+.sotdcard p{margin:2px 0 8px;color:var(--mute);font-size:15px}
 .dhist summary{cursor:pointer;font-weight:600;color:var(--sel);padding:4px 0}
 .hist .src{font-size:13px;margin-top:8px}
 .hist .council{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
@@ -190,7 +200,7 @@ a.btn[aria-disabled]{opacity:.6;pointer-events:none}
   <section class="sheet" id="sheet" hidden></section>
   <div id="lightbox" hidden><img id="lbImg" alt=""></div>
 </main>
-<div class="probe"><i id="c-street" style="color:var(--street)"></i><i id="c-major" style="color:var(--major)"></i><i id="c-walk" style="color:var(--walk)"></i><i id="c-sel" style="color:var(--sel)"></i><i id="c-edge" style="color:var(--edge)"></i><i id="c-bg" style="color:var(--bg)"></i><i id="c-ink" style="color:var(--ink)"></i><i id="c-area" style="color:var(--area)"></i></div>
+<div class="probe"><i id="c-street" style="color:var(--street)"></i><i id="c-major" style="color:var(--major)"></i><i id="c-walk" style="color:var(--walk)"></i><i id="c-sel" style="color:var(--sel)"></i><i id="c-edge" style="color:var(--edge)"></i><i id="c-bg" style="color:var(--bg)"></i><i id="c-ink" style="color:var(--ink)"></i><i id="c-area" style="color:var(--area)"></i><i id="c-park" style="color:var(--park)"></i><i id="c-water" style="color:var(--water)"></i></div>
 
 <script>
 {
@@ -211,6 +221,7 @@ en: {
   liveWalk:d=>`Walk on ${d}`, nearMe:'Unwalked streets near you', imported:n=>`Progress moved over: ${n} stretches`, importBad:'That progress link didn’t work. Ask Claude for a new one.',
   backupH:'Keep your progress safe', backupHelp:'Your walks are saved on this phone only. Save a backup file now and then, for example to Google Drive.', backup:'Save a backup file', restore:'Restore from a file', restored:'Backup restored',
   photoOff:'Photos are saved on this phone.', resumeQ:'You have an unfinished walk.',
+  shareBtn:'Share my Madrid', shareTitle:'My Madrid on foot', shareText:(p,k)=>`I've walked ${p} of Madrid's streets (${k}).`, speakOn:'Read stories aloud: on', speakOff:'Read stories aloud: off', nowStory:n=>`🔊 ${n}`,
   find:'Find a street', ofMadrid:"of Madrid's streets walked", loading:'Loading Madrid…', fetching:mb=>`Fetching streets · ${mb} MB`, loadFail:'Couldn’t load the map', loadFailSub:'Check your connection and reopen the page.',
   walkedL:'Walked', notYet:'Not yet', modes:['Borders off','Districts','Barrios'], undo:'Undo', close:'Close', noStreet:'No street by that name',
   zin:'Zoom in', zout:'Zoom out', home:'Show all of Madrid', gpxAria:'Import a walk (GPX file)', exploreAria:'Explore: story walks, streets near you, notes', langAria:'Cambiar a español',
@@ -222,7 +233,7 @@ en: {
   noteOSM:'Name origin from OpenStreetMap and Wikidata, not from a source about the street itself.', noteWiki:'Name origin is a match on the name in Wikipedia, not from a source about the street itself.',
   cSince:y=>`On the city's official street register under this name since ${y}.`, cOld:'Earlier official names: ', cChanged:'changed in ', cRec:'City records:', src:'Source:',
   yourMadrid:'Your Madrid so far', ofLength:'of street length', ofKm:t=>`of ${t} km`, streetsDone:t=>`of ${t} streets done`, nothingYet:'Nothing marked yet. Tap any street on the map, then “Mark whole street walked”.',
-  whyH:'Why this name', whoH:'Who they were', aboutB:n=>`About ${n}`, aboutD:n=>`About the ${n} district`, createdL:'Created:', noAreaStory:'No sourced story about this name yet.',
+  whyH:'Why this name', whoH:'Who they were', famousH:'Famous for', listen:'🔊 Listen', stopL:'■ Stop', sotdH:'Street of the day', sotdT:n=>`Street of the day: ${n}`, open:'Open', sotdHelp:'A new street with a story every day, picked from ones you haven’t walked yet.', aboutB:n=>`About ${n}`, aboutD:n=>`About the ${n} district`, createdL:'Created:', noAreaStory:'No sourced story about this name yet.',
   appH:'Phone app with live GPS', appHelp:'The phone app follows you as you walk and marks streets by itself. This link copies your progress and notes into it (photos stay here).', appOpen:'Open the phone app with my progress ↗', appWait:'Preparing your link…',
   tipStretch:'Tip: on a long street like Calle de Alcalá, tap the part you walked and use “Mark just this stretch”.', byDistrict:'By district', tapBarrio:'Tap a district to see its barrios, and a barrio to see what’s left to walk there.',
   barrioIn:(d,l)=>`Barrio in ${d} · ${l} of streets`, ofX:n=>`of ${n} walked`, walkedHere:'walked here', leftH:n=>`Still to walk in ${n}`, leftNone:'You’ve walked every street here. ¡Enhorabuena!', tapArea:'Tap a street to mark it. Use ▦ to switch between district and barrio borders.', toWalk:l=>`${l} to walk`, partly:'partly walked',
@@ -252,6 +263,7 @@ es: {
   liveWalk:d=>`Paseo del ${d}`, nearMe:'Calles sin recorrer cerca de ti', imported:n=>`Progreso traspasado: ${n} tramos`, importBad:'Ese enlace de progreso no funcionó. Pide uno nuevo a Claude.',
   backupH:'Protege tu progreso', backupHelp:'Tus paseos se guardan solo en este móvil. Guarda de vez en cuando una copia, por ejemplo en Google Drive.', backup:'Guardar una copia', restore:'Restaurar desde un archivo', restored:'Copia restaurada',
   photoOff:'Las fotos se guardan en este móvil.', resumeQ:'Tienes un paseo sin terminar.',
+  shareBtn:'Compartir mi Madrid', shareTitle:'Mi Madrid a pie', shareText:(p,k)=>`He recorrido el ${p} de las calles de Madrid (${k}).`, speakOn:'Leer historias en voz alta: sí', speakOff:'Leer historias en voz alta: no', nowStory:n=>`🔊 ${n}`,
   find:'Busca una calle', ofMadrid:'de las calles de Madrid recorridas', loading:'Cargando Madrid…', fetching:mb=>`Descargando calles · ${mb} MB`, loadFail:'No se pudo cargar el mapa', loadFailSub:'Comprueba tu conexión y vuelve a abrir la página.',
   walkedL:'Recorrida', notYet:'Pendiente', modes:['Sin límites','Distritos','Barrios'], undo:'Deshacer', close:'Cerrar', noStreet:'No hay ninguna calle con ese nombre',
   zin:'Acercar', zout:'Alejar', home:'Ver todo Madrid', gpxAria:'Importar un paseo (archivo GPX)', exploreAria:'Explorar: paseos con historia, calles cerca, notas', langAria:'Switch to English',
@@ -263,7 +275,7 @@ es: {
   noteOSM:'Origen del nombre según OpenStreetMap y Wikidata, no según una fuente sobre la propia calle.', noteWiki:'Origen del nombre por coincidencia con el nombre en Wikipedia, no según una fuente sobre la propia calle.',
   cSince:y=>`Figura con este nombre en el callejero oficial desde ${y}.`, cOld:'Nombres oficiales anteriores: ', cChanged:'cambió en ', cRec:'Registro municipal:', src:'Fuente:',
   yourMadrid:'Tu Madrid hasta ahora', ofLength:'de la longitud de calles', ofKm:t=>`de ${t} km`, streetsDone:t=>`de ${t} calles completas`, nothingYet:'Aún no has marcado nada. Toca una calle del mapa y luego «Marcar la calle entera».',
-  whyH:'Por qué se llama así', whoH:'Quién fue', aboutB:n=>`Sobre ${n}`, aboutD:n=>`Sobre el distrito de ${n}`, createdL:'Creación:', noAreaStory:'Aún no hay una historia con fuentes sobre este nombre.',
+  whyH:'Por qué se llama así', whoH:'Quién fue', famousH:'Lo más destacado', listen:'🔊 Escuchar', stopL:'■ Parar', sotdH:'La calle del día', sotdT:n=>`La calle del día: ${n}`, open:'Abrir', sotdHelp:'Cada día, una calle con historia que aún no has recorrido.', aboutB:n=>`Sobre ${n}`, aboutD:n=>`Sobre el distrito de ${n}`, createdL:'Creación:', noAreaStory:'Aún no hay una historia con fuentes sobre este nombre.',
   appH:'App para el móvil con GPS en directo', appHelp:'La app del móvil te sigue mientras caminas y marca las calles sola. Este enlace copia tu progreso y tus notas en ella (las fotos se quedan aquí).', appOpen:'Abrir la app del móvil con mi progreso ↗', appWait:'Preparando tu enlace…',
   tipStretch:'Consejo: en una calle larga como la de Alcalá, toca la parte que recorriste y usa «Marcar solo este tramo».', byDistrict:'Por distrito', tapBarrio:'Toca un distrito para ver sus barrios, y un barrio para ver lo que te queda por recorrer.',
   barrioIn:(d,l)=>`Barrio de ${d} · ${l} de calles`, ofX:n=>`de ${n} recorrido`, walkedHere:'recorridos aquí', leftH:n=>`Te queda por recorrer en ${n}`, leftNone:'Has recorrido todas las calles de aquí. ¡Enhorabuena!', tapArea:'Toca una calle para marcarla. Usa ▦ para alternar entre límites de distritos y de barrios.', toWalk:l=>`faltan ${l}`, partly:'recorrida en parte',
@@ -368,7 +380,7 @@ const cv = $('map'), ctx = cv.getContext('2d');
 let W=0, H=0, dpr=1, view = {cx:0, cy:0, s:0.05};
 let paths = {};
 let C = {};
-function readColors(){ for(const k of ['street','major','walk','sel','edge','bg','ink','area']) C[k] = getComputedStyle($('c-'+k)).color; }
+function readColors(){ for(const k of ['street','major','walk','sel','edge','bg','ink','area','park','water']) C[k] = getComputedStyle($('c-'+k)).color; }
 function addWay(path, w){ const p=w.pts; path.moveTo(p[0],p[1]); for(let k=2;k<p.length;k+=2) path.lineTo(p[k],p[k+1]); }
 function buildPaths(){
   const P = {minor:new Path2D(), major:new Path2D(), wMinor:new Path2D(), wMajor:new Path2D()};
@@ -400,6 +412,7 @@ function paint(){
   ctx.lineCap='round'; ctx.lineJoin='round';
   const px = v => v/s;
   const zoomW = Math.max(0.5, Math.min(4, s*2.2));   // street width in px grows with zoom
+  if(BG){ ctx.fillStyle = C.park; ctx.fill(BG.park, 'evenodd'); ctx.fillStyle = C.water; ctx.fill(BG.water, 'evenodd'); }
   ctx.strokeStyle = C.edge; ctx.lineWidth = px(1.5); ctx.setLineDash([px(6),px(5)]); ctx.stroke(paths.boundary); ctx.setLineDash([]);
   if(selArea !== null && AREAS){ const B = AREAS.barrios[selArea]; if(!B.path){ B.path = new Path2D(); ringsPath(B.path, B.r); } ctx.fillStyle = C.area; ctx.globalAlpha = .08; ctx.fill(B.path, 'evenodd'); ctx.globalAlpha = 1; }
   ctx.strokeStyle = C.street; ctx.lineWidth = px(zoomW*0.8); ctx.stroke(paths.minor);
@@ -662,12 +675,12 @@ function councilHtml(c){
   if(!parts.length) return '';
   return `<div class="council"><p><b>${T('cRec')}</b> ${parts.join(' ')}</p><p class="src">${T('src')} <a href="https://datos.madrid.es/dataset/213605-0-callejero-oficial-madrid" target="_blank" rel="noopener">Ayuntamiento de Madrid, Callejero oficial</a></p></div>`;
 }
-const histOf = name => { const h = HIST && HIST.streets[name]; if(!h) return null; const es = LANG==='es' && h.es; return {who: es ? (h.es.who || '') : (h.who || ''), story: es ? (h.es.story || '') : (h.story || ''), origin: es ? h.es.origin : h.origin, text: es ? h.es.text : h.text, note: !h.note ? '' : /OpenStreetMap/.test(h.note) ? T('noteOSM') : /match on the name in Wikipedia/.test(h.note) ? T('noteWiki') : (es && h.es.note) || h.note, src: h.src}; };
+const histOf = name => { const h = HIST && HIST.streets[name]; if(!h) return null; const es = LANG==='es' && h.es; return {famous: es ? (h.es.famous || '') : (h.famous || ''), who: es ? (h.es.who || '') : (h.who || ''), story: es ? (h.es.story || '') : (h.story || ''), origin: es ? h.es.origin : h.origin, text: es ? h.es.text : h.text, note: !h.note ? '' : /OpenStreetMap/.test(h.note) ? T('noteOSM') : /match on the name in Wikipedia/.test(h.note) ? T('noteWiki') : (es && h.es.note) || h.note, src: h.src}; };
 function histHtml(name, wiki){
   const more = `<a href="${wiki}" target="_blank" rel="noopener">${T('searchWiki')}</a>`;
   if(!HIST) return `<p>${T('loadingS')}</p>`;
   const h = histOf(name), c = councilHtml((HIST.council||{})[name]);
-  if(h) return `${h.story?`<div class="why"><h4>${T('whyH')}</h4><p>${esc(h.story)}</p></div>`:''}${h.who?`<div class="why who"><h4>${T('whoH')}</h4><p>${esc(h.who)}</p></div>`:''}${h.origin?`<p class="origin"><b>${T('nameL')}</b> ${esc(h.origin)}</p>`:''}${h.text?h.text.split('\n').map(t=>`<p class="story">${esc(t)}</p>`).join(''):''}
+  if(h) return `${h.story?`<div class="why"><h4>${T('whyH')}</h4><p>${esc(h.story)}</p></div>`:''}${h.who?`<div class="why who"><h4>${T('whoH')}</h4><p>${esc(h.who)}</p></div>`:''}${h.famous?`<div class="why fam"><h4>${T('famousH')}</h4><p>${esc(h.famous)}</p></div>`:''}${h.origin?`<p class="origin"><b>${T('nameL')}</b> ${esc(h.origin)}</p>`:''}${h.text?h.text.split('\n').map(t=>`<p class="story">${esc(t)}</p>`).join(''):''}
     ${h.note?`<p class="note">${esc(h.note)}</p>`:''}
     <p class="src">${T('sources')} ${h.src.map(([l,u])=>`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${esc(l)}</a>`).join(' · ')}</p>${c}`;
   if((HIST.covered||[]).includes(name)) return `${c}<p>${T('noStory')}</p>${more}`;
@@ -698,7 +711,8 @@ function renderSheet(){
       ${stretch?`<button class="btn sel" id="mOne">${T('markOne', sDone, km(stretch.len))}</button>`:''}
     </div>
     ${notesHtml(st.name)}
-    <div class="hist"><h3>${T('histH')}</h3>${histHtml(st.name, wiki)}</div>`);
+    <div class="hist"><h3>${T('histH')}${canSpeak && histOf(st.name) ? `<button class="link" id="listen">${speaking===st.name?T('stopL'):T('listen')}</button>`:''}</h3>${histHtml(st.name, wiki)}</div>`);
+  if($('listen')) $('listen').onclick = () => { if(speaking===st.name){ speechSynthesis.cancel(); speaking=null; renderSheet(); } else say(st.name, () => { if(sel!==null && streets[sel].name===st.name) renderSheet(); }); renderSheet(); };
   $('mAll').onclick=()=>setWalked(st.ways.map(wi=>ways[wi].id), !all, st.name);
   if(stretch) $('mOne').onclick=()=>setWalked([stretch.id], !sDone, st.name+T('stretch'));
   if($('backWalk')) $('backWalk').onclick=()=>{ sel=null; selWay=null; showWalk(WALK, false); };
@@ -713,10 +727,11 @@ $('scoreBtn').onclick = () => {
     ${badgesHtml()}
     ${areasList()}
     <p class="help">${T('tipStretch')}</p>
+    <div class="row" style="margin-top:14px"><button class="btn main" id="shareMe">↗ ${T('shareBtn')}</button></div>
     <h3 class="sub">${T('backupH')}</h3><p class="help" style="margin-top:0">${T('backupHelp')}</p>
     <div class="row"><button class="btn" id="bkSave">${T('backup')}</button><button class="btn" id="bkLoad">${T('restore')}</button></div>
     ${APP_URL.startsWith('https://') ? `<h3 class="sub">${T('appH')}</h3><p class="help" style="margin-top:0">${T('appHelp')}</p><div class="row"><a class="btn main" id="appLink" target="_blank" rel="noopener" aria-disabled="true">${T('appWait')}</a></div>` : ''}`);
-  $('bkSave').onclick = backupFile; $('bkLoad').onclick = () => $('restoreFile').click();
+  $('shareMe').onclick = shareImage; $('bkSave').onclick = backupFile; $('bkLoad').onclick = () => $('restoreFile').click();
   if($('appLink')) appLink().then(u => { const a = $('appLink'); if(a && u){ a.href = u; a.textContent = T('appOpen'); a.removeAttribute('aria-disabled'); } }).catch(e=>console.error(e));
   sheet.querySelectorAll('.row2[data-bi]').forEach(b => b.onclick = () => showArea(+b.dataset.bi, true));
 };
@@ -764,7 +779,9 @@ function nearby(){
 $('exploreBtn').onclick = () => {
   sel=null; selWay=null; selArea=null; GPX=null; WALK=null; draw(); reopen = () => $('exploreBtn').onclick();
   const near = nearby().slice(0,12), noted = Object.keys(NOTES).filter(n => (NOTES[n].n||[]).length || (NOTES[n].p||[]).length).sort();
-  openSheet(T('explore'), `<h3 class="sub" style="margin-top:4px">${T('storyWalks')}</h3><p class="help" style="margin-top:0">${T('storyIntro')}</p>
+  const sd = sotd();
+  openSheet(T('explore'), `${sd>=0?`<h3 class="sub" style="margin-top:4px">${T('sotdH')}</h3><div class="sotdcard"><b>${esc(streets[sd].name)}</b><p>${esc(sotdLine(sd))}</p><button class="btn main" id="sotdGo">${T('open')}</button></div>`:''}
+    <h3 class="sub" style="margin-top:4px">${T('storyWalks')}</h3><p class="help" style="margin-top:0">${T('storyIntro')}</p>
     <ul class="log picks">${WALKS.map((w,i)=>`<li><button data-w="${i}"><span>${esc(walkTitle(w))}<small> · ${esc(w.district)}</small></span><time>${km(w.len)} · ${pctTxt(walkPct(w))}</time></button></li>`).join('')}</ul>
     <h3 class="sub">${ME && Date.now()-ME.t < 120000 ? T('nearMe') : T('nearH')}</h3>
     ${near.length ? leftRows(near, e=>`${T('away', km(e.d))} · ${T('toWalk', km(e.left))}`) : `<p class="help">${T('nearNone')}</p>`}
@@ -774,6 +791,7 @@ $('exploreBtn').onclick = () => {
     <div class="row" style="margin-top:14px"><button class="btn" id="langRow">${LANG==='es'?'Switch to English':'Ver en español'}</button></div>`);
   $('langRow').onclick = () => $('langBtn').onclick();
   sheet.querySelectorAll('button[data-w]').forEach(b => b.onclick = () => showWalk(WALKS[+b.dataset.w]));
+  if($('sotdGo')) $('sotdGo').onclick = () => { flyTo(sd); choose(sd); };
   wirePicks();
 };
 
@@ -885,6 +903,46 @@ function badgesHtml(){
   return `<h3 class="sub">${T('ms')} <small>${got}/${MS.length}</small></h3><div class="badges">${MS.map(([id])=>`<div class="${ms[id]?'got':''}"><b>${ms[id]?'🏅':'○'}</b><span>${esc(names[id])}${ms[id]?`<small>${dateFmt(ms[id])}</small>`:''}</span></div>`).join('')}</div>`;
 }
 
+// ---------- background, read aloud, street of the day ----------
+let BG = null;
+const canSpeak = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+let speaking = null;
+function speechText(name){
+  const h = histOf(name); if(!h) return '';
+  const parts = [name, h.story, h.who, h.story ? '' : (h.origin ? (LANG==='es' ? 'Nombre: ' : 'Named after: ') + h.origin : ''), h.text, h.famous].filter(Boolean);
+  return parts.join('. ').replace(/\.\./g, '.').slice(0, 1200);
+}
+function say(name, done){
+  if(!canSpeak) return false; const text = speechText(name); if(!text) return false;
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = LANG==='es' ? 'es-ES' : 'en-GB';
+  const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(LANG)); if(v) u.voice = v;
+  u.rate = 0.98; speaking = name; u.onend = u.onerror = () => { if(speaking===name) speaking = null; if(done) done(); };
+  speechSynthesis.speak(u); return true;
+}
+const todayKey = () => { const d = new Date(); return d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate(); };
+function sotd(){
+  if(!HIST || !streets.length) return -1;
+  const cand = []; streets.forEach((s, i) => { const h = HIST.streets[s.name]; if(h && (h.story || h.who || h.text) && s.len > 80) cand.push(i); });
+  if(!cand.length) return -1;
+  cand.sort((a,b) => streets[a].name.localeCompare(streets[b].name) || a-b);
+  let k = (todayKey() * 2654435761) % cand.length;
+  for(let n=0; n<cand.length; n++){ const si = cand[(k+n) % cand.length]; if(streetWalked(si) < streets[si].len*0.999) return si; }
+  return cand[k];
+}
+function sotdLine(si){ const h = histOf(streets[si].name) || {}; return firstSentence(h.story || h.who || h.text || h.origin || ''); }
+function sotdBanner(){
+  if(!HIST){ setTimeout(sotdBanner, 1500); return; }
+  let seen = null; try{ seen = localStorage.getItem('madrid-a-pie-sotd'); }catch(e){}
+  if(seen === String(todayKey())) return; const si = sotd(); if(si < 0) return;
+  try{ localStorage.setItem('madrid-a-pie-sotd', String(todayKey())); }catch(e){}
+  const el = document.createElement('div'); el.id = 'sotd';
+  el.innerHTML = `<div><b>${esc(T('sotdT', streets[si].name))}</b><small>${esc(sotdLine(si))}</small></div><button class="btn main" id="sotdOpen">${T('open')}</button><button class="x" id="sotdX" aria-label="${T('close')}">×</button>`;
+  $('main').appendChild(el);
+  $('sotdOpen').onclick = () => { el.remove(); flyTo(si); choose(si); };
+  $('sotdX').onclick = () => el.remove();
+  setTimeout(() => el.remove(), 20000);
+}
+
 // ---------- hand progress over to the phone app ----------
 const APP_URL = '';
 async function appLink(){
@@ -949,6 +1007,42 @@ function meDot(){
   ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fillStyle = C.sel; ctx.globalAlpha = .13; ctx.fill(); ctx.globalAlpha = 1;
   ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI*2); ctx.fillStyle = C.sel; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke();
 }
+let speakOn = true; try{ speakOn = localStorage.getItem('madrid-a-pie-speak') !== '0'; }catch(e){}
+function liveSpeak(x, y, acc){
+  if(!speakOn || !canSpeak || acc > 30 || speechSynthesis.speaking) return;
+  const wi = hit(x, y, 18); if(wi === null) return;
+  const name = streets[ways[wi].street].name; LIVE.spoken = LIVE.spoken || [];
+  if(LIVE.spoken.includes(name) || !speechText(name)) return;
+  LIVE.spoken.push(name); if(say(name)) toast(T('nowStory', name), false);
+}
+async function shareImage(){
+  const W2 = 1080, H2 = 1350, c = document.createElement('canvas'); c.width = W2; c.height = H2; const g = c.getContext('2d');
+  try{ await document.fonts.ready; }catch(e){}
+  g.fillStyle = '#f4f2ee'; g.fillRect(0, 0, W2, H2);
+  const {l, done, p} = score();
+  // map box: walked area (at least 3 km across), or all of Madrid if nothing yet
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; walked.forEach(id => { const wi = wayById.get(id); if(wi===undefined) return; const q = ways[wi].pts; for(let k=0;k<q.length;k+=2){ x0=Math.min(x0,q[k]); x1=Math.max(x1,q[k]); y0=Math.min(y0,q[k+1]); y1=Math.max(y1,q[k+1]); } });
+  if(x0 > x1){ x0=-12000; x1=12000; y0=-12000; y1=12000; }
+  const cx = (x0+x1)/2, cy = (y0+y1)/2, span = Math.max(3000, (x1-x0)*1.15, (y1-y0)*1.15), M = {x:60, y:300, w:960, h:860}, k = Math.min(M.w, M.h)/span;
+  g.save(); g.beginPath(); g.roundRect ? g.roundRect(M.x, M.y, M.w, M.h, 28) : g.rect(M.x, M.y, M.w, M.h); g.clip();
+  g.fillStyle = '#ffffff'; g.fillRect(M.x, M.y, M.w, M.h);
+  g.setTransform(k, 0, 0, k, M.x + M.w/2 - cx*k, M.y + M.h/2 - cy*k); g.lineCap = g.lineJoin = 'round';
+  if(BG){ g.fillStyle = '#dfe8d2'; g.fill(BG.park, 'evenodd'); g.fillStyle = '#cfe0ee'; g.fill(BG.water, 'evenodd'); }
+  const lw = v => v/k;
+  g.strokeStyle = '#b9b4aa'; g.lineWidth = lw(Math.max(1, k*6)); g.stroke(paths.minor); g.lineWidth = lw(Math.max(1.4, k*9)); g.stroke(paths.major);
+  g.strokeStyle = '#c8102e'; g.lineWidth = lw(Math.max(2.5, k*9)); g.stroke(paths.wMinor); g.lineWidth = lw(Math.max(3, k*12)); g.stroke(paths.wMajor);
+  g.restore();
+  g.fillStyle = '#16171a'; g.font = '800 64px Archivo, system-ui, sans-serif'; g.fillText('Madrid', 60, 120); const mw = g.measureText('Madrid ').width; g.fillStyle = '#c8102e'; g.fillText('a pie', 60+mw, 120);
+  g.fillStyle = '#c8102e'; g.font = '800 120px Archivo, system-ui, sans-serif'; const pt = (p<10 ? p.toFixed(p<1?2:1) : Math.round(p)).toString().replace('.', LANG==='es'?',':'.') + '%'; g.fillText(pt, 60, 255);
+  const pw = g.measureText(pt).width; g.fillStyle = '#5d6168'; g.font = '500 34px Inter, system-ui, sans-serif';
+  g.fillText(T('ofMadrid'), 80+pw, 205); g.fillText(`${km(l)} · ${done.toLocaleString(LANG==='es'?'es-ES':'en-GB')} ${LANG==='es'?'calles completas':'streets done'}`, 80+pw, 250);
+  g.font = '500 30px Inter, system-ui, sans-serif'; g.fillText(dateFmt(Date.now(), {day:'numeric', month:'long', year:'numeric'}), 60, 1230);
+  g.fillText('© OpenStreetMap', W2-60-g.measureText('© OpenStreetMap').width, 1230);
+  const blob = await new Promise(r => c.toBlob(r, 'image/png')), file = new File([blob], 'my-madrid.png', {type:'image/png'});
+  const text = T('shareText', pt, km(l));
+  try{ if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:T('shareTitle'), text}); return; } }catch(e){ if(e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-madrid.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
 function persistLive(){ try{ if(LIVE) localStorage.setItem(LIVE_LS, JSON.stringify({track:LIVE.track, ids:LIVE.ids, start:LIVE.start, km:LIVE.km})); else localStorage.removeItem(LIVE_LS); }catch(e){} }
 function gpsOn(){
   if(!('geolocation' in navigator)){ toast(T('noGps'), false); return false; }
@@ -962,6 +1056,7 @@ function onPos(p){
   if(LIVE){
     if(accuracy <= 35){ const tr = LIVE.track, q = tr[tr.length-1];
       if(!q || Math.hypot(x-q[0], y-q[1]) >= 4){ tr.push([Math.round(x*10)/10, Math.round(y*10)/10, Date.now()]); LIVE.dirty = true; if(tr.length % 10 === 0) persistLive(); } }
+    liveSpeak(x, y, accuracy);
     if(LIVE.follow){ view.cx = x; view.cy = y + (!sheet.hidden && W < 760 ? H*0.34/view.s : 0); if(view.s < 1.2) view.s = 2.4; }
     liveBar();
   }
@@ -1018,7 +1113,8 @@ function liveBar(){
   const fresh = ME && Date.now()-ME.t < 15000;
   const status = !fresh ? T('gpsWait') : ME.acc > 35 ? T('gpsWeak', Math.round(ME.acc)) : T('liveStats', km(LIVE.km||0), new Set(LIVE.ids.map(id=>{ const wi=wayById.get(id); return wi===undefined ? -1 : ways[wi].street; })).size);
   bar.classList.add('on');
-  bar.innerHTML = `<div><b><i class="pulse"></i>${T('walking')}</b><span>${esc(status)}</span></div><button class="btn" id="liveCenter" aria-label="${T('locate')}">◎</button><button class="btn main" id="liveStop">■ ${T('finish')}</button>`;
+  bar.innerHTML = `<div><b><i class="pulse"></i>${T('walking')}</b><span>${esc(status)}</span></div>${canSpeak?`<button class="btn" id="liveSpeak" aria-label="${speakOn?T('speakOn'):T('speakOff')}">${speakOn?'🔊':'🔇'}</button>`:''}<button class="btn" id="liveCenter" aria-label="${T('locate')}">◎</button><button class="btn main" id="liveStop">■ ${T('finish')}</button>`;
+  if($('liveSpeak')) $('liveSpeak').onclick = () => { speakOn = !speakOn; try{ localStorage.setItem('madrid-a-pie-speak', speakOn?'1':'0'); }catch(e){} if(!speakOn) speechSynthesis.cancel(); toast(speakOn?T('speakOn'):T('speakOff'), false); liveBar(); };
   $('liveStop').onclick = () => stopLive(true);
   $('liveCenter').onclick = () => { LIVE.follow = true; if(ME){ view.cx = ME.x; view.cy = ME.y; draw(); } };
 }
@@ -1070,6 +1166,9 @@ new ResizeObserver(resize).observe(cv);
 resize();
 load().then(() => {
   loadAreas().catch(e=>console.error(e));
+  fetch('bg.json').then(r=>r.json()).then(d => { const mk = rings => { const p = new Path2D(); rings.forEach(r => { let x=r[0], y=r[1]; p.moveTo(x*KX, -y*KY); for(let k=2;k<r.length;k+=2){ x+=r[k]; y+=r[k+1]; p.lineTo(x*KX, -y*KY); } p.closePath(); }); return p; };
+    BG = {park: mk(d.park), water: mk(d.water)}; draw(); }).catch(()=>{});
+  setTimeout(sotdBanner, 1500);
   $('status').hidden = true; fitAll(); zoomAt(W/2+(0-view.cx)*view.s, H/2+(0-view.cy)*view.s, 3.2); view.cx=0; view.cy=0; draw(); loadLocal(); score(); checkMilestones(true); showSave(T('savedPhone')); importFromHash(); resumeLive(); if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
 }).catch(e => { $('status').innerHTML = `<div><b>${T('loadFail')}</b>${T('loadFailSub')}</div>`; console.error(e); });
 }
